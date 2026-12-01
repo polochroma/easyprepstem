@@ -159,6 +159,8 @@ canvas{display:block;width:100%;height:auto}
 .panel input.okin{border-color:#3FA39A;background:#E6F8EF}
 .panel input.badin{border-color:#E2533A;background:#FDECE8}
 @media(max-width:640px){.panel{grid-template-columns:1fr}}
+:root{--muted:#6B5F86}
+@media(max-width:640px){.col-right{order:0}.col-left{order:1}}
 .pick{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 .pick button{border:2px solid var(--line);background:#fff;border-radius:10px;padding:5px 9px;font-weight:800;font-size:12.5px;cursor:pointer}
 .pick button.on{border-color:#E2533A;background:#FDECE8}
@@ -389,36 +391,37 @@ function carSVG(p){
 }
 function sceneSVG(){
   const P=PATH.pts, m=part===1?P1M:myM();
-  let s='<svg viewBox="0 0 900 408" role="img" aria-label="A roller coaster track with a lift hill, speed gates and a car">';
+  let s='<svg viewBox="0 0 900 426" role="img" aria-label="A roller coaster track with a lift hill, speed gates and a car">';
   s+='<defs><linearGradient id="sky" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#DCEBFB"/><stop offset="1" stop-color="#F6F1FF"/></linearGradient></defs>';
-  s+='<rect width="900" height="408" fill="url(#sky)"/><circle cx="'+(part===3?820:610)+'" cy="56" r="26" fill="#F3B62F" opacity=".85"/><ellipse cx="330" cy="60" rx="46" ry="13" fill="#fff" opacity=".9"/><ellipse cx="366" cy="52" rx="30" ry="11" fill="#fff" opacity=".9"/>';
-  s+='<rect y="'+BY+'" width="900" height="60" fill="#CFE3C4"/><rect y="'+BY+'" width="900" height="5" fill="#9DBF8C"/>';
+  s+='<rect width="900" height="426" fill="url(#sky)"/><circle cx="'+(part===3?820:644)+'" cy="56" r="26" fill="#F3B62F" opacity=".85"/><ellipse cx="330" cy="60" rx="46" ry="13" fill="#fff" opacity=".9"/><ellipse cx="366" cy="52" rx="30" ry="11" fill="#fff" opacity=".9"/>';
+  s+='<rect y="'+BY+'" width="900" height="78" fill="#CFE3C4"/><rect y="'+BY+'" width="900" height="5" fill="#9DBF8C"/>';
   // supports
   for(let i=0;i<P.length;i+=part===3?9:12){ const p=P[i]; if(p.h>1.5&&!(part===3&&p.x>540)) s+='<line x1="'+p.x.toFixed(1)+'" y1="'+p.y.toFixed(1)+'" x2="'+p.x.toFixed(1)+'" y2="'+BY+'" stroke="#B9B2C6" stroke-width="3"/>'; }
   const d=P.map((p,i)=>(i?"L":"M")+p.x.toFixed(1)+","+p.y.toFixed(1)).join(" ");
   s+='<path d="'+d+'" fill="none" stroke="#6B5F80" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><path d="'+d+'" fill="none" stroke="#FFF9F1" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round"/>';
   // lift chain label and height ruler
-  s+='<text x="92" y="'+(BY-PATH.H*PATH.sc/2-14).toFixed(0)+'" font-size="12.5" font-weight="900" fill="#6B5F80" transform="rotate('+(-Math.atan2(PATH.H*PATH.sc,120)*180/Math.PI).toFixed(0)+' 92 '+(BY-PATH.H*PATH.sc/2-14).toFixed(0)+')">LIFT</text>';
+  s+='<text x="92" y="'+(BY-PATH.H*PATH.sc/2-14).toFixed(0)+'" font-size="19" font-weight="900" fill="#6B5F80" transform="rotate('+(-Math.atan2(PATH.H*PATH.sc,120)*180/Math.PI).toFixed(0)+' 92 '+(BY-PATH.H*PATH.sc/2-14).toFixed(0)+')">LIFT</text>';
   s+='<line x1="26" y1="'+BY+'" x2="26" y2="'+(BY-PATH.H*PATH.sc).toFixed(1)+'" stroke="#2E2A3A" stroke-width="2.5"/><line x1="20" y1="'+(BY-PATH.H*PATH.sc).toFixed(1)+'" x2="32" y2="'+(BY-PATH.H*PATH.sc).toFixed(1)+'" stroke="#2E2A3A" stroke-width="2.5"/><line x1="20" y1="'+BY+'" x2="32" y2="'+BY+'" stroke="#2E2A3A" stroke-width="2.5"/>';
   // gates
   PATH.gates.forEach((g,gi)=>{
     const passed=live&&live.pass[gi]!==undefined, shown=passed|| (part===1&&p1.ran) || (part===2&&p2.ran);
     const up=g.h>PATH.H*0.5||g.name==="E"||g.name==="Hill"||g.name==="Loop top";
-    const lx=g.x+(g.name==="B"||g.name==="C"?30:0), ly=up?g.y-44:g.y+26;
+    const isC=g.name==="C", lx=isC?g.x-88:g.x+(g.name==="B"?30:0), ly=isC?g.y+2:(up?g.y-58:g.y+36);
     s+='<circle cx="'+g.x.toFixed(1)+'" cy="'+g.y.toFixed(1)+'" r="7" fill="'+(passed?"#3FA39A":"#F3B62F")+'" stroke="#2E2A3A" stroke-width="2.5"/>';
-    const lab=g.name+" · "+f1(g.h)+" m", w=lab.length*7.2+16;
-    const bx=Math.max(4,Math.min(896-w,lx-w/2));
-    s+='<rect x="'+bx.toFixed(1)+'" y="'+(ly-15).toFixed(1)+'" width="'+w.toFixed(0)+'" height="'+(shown?38:21)+'" rx="8" fill="#1F2A44" opacity=".93"/><text x="'+(bx+w/2).toFixed(1)+'" y="'+ly.toFixed(1)+'" font-size="12.5" font-weight="900" text-anchor="middle" fill="#F5EEDF">'+lab+'</text>';
-    if(shown){ const v= passed?live.pass[gi]:gateSpeed(g); s+='<text x="'+(bx+w/2).toFixed(1)+'" y="'+(ly+16).toFixed(1)+'" font-size="12.5" font-weight="900" text-anchor="middle" fill="#F3B62F">'+f1(v)+' m/s</text>'; }
+    const lab=g.name+" · "+f1(g.h)+" m", w=lab.length*11+22;
+    const bx=(gi===0&&part!==3)?g.x+14:Math.max(4,Math.min(896-w,lx-w/2));
+    s+='<rect x="'+bx.toFixed(1)+'" y="'+(ly-21).toFixed(1)+'" width="'+w.toFixed(0)+'" height="'+(shown?54:30)+'" rx="8" fill="#1F2A44" opacity=".93"/><text x="'+(bx+w/2).toFixed(1)+'" y="'+ly.toFixed(1)+'" font-size="19" font-weight="900" text-anchor="middle" fill="#F5EEDF">'+lab+'</text>';
+    if(shown){ const v= passed?live.pass[gi]:gateSpeed(g); s+='<text x="'+(bx+w/2).toFixed(1)+'" y="'+(ly+23).toFixed(1)+'" font-size="19" font-weight="900" text-anchor="middle" fill="#F3B62F">'+f1(v)+' m/s</text>'; }
   });
   // energy bars (no numbers)
   const cur=live?live.pos:posAt(PATH.sCrest*0), sNow=live?live.s:0;
   const Etot=PATH.H, pe=cur.h/Etot, th=part===3?(1-effAt(sNow)):0, ke=live&&live.rolling?Math.max(0,1-pe-th):0;
-  const bx=part===3?400:690, by=24, bh=96;
-  s+='<rect x="'+bx+'" y="'+by+'" width="'+(part===3?176:132)+'" height="'+(bh+38)+'" rx="14" fill="#fff" stroke="#6B5F80" stroke-width="2.5" opacity=".96"/>';
-  [["PE","#3D74C9",pe],["KE","#E2533A",ke]].concat(part===3?[["Heat","#F3B62F",th]]:[]).forEach((b,i)=>{ const x=bx+18+i*52, hh=Math.max(0,Math.min(1,b[2]))*bh;
-    s+='<rect x="'+x+'" y="'+(by+10)+'" width="30" height="'+bh+'" rx="6" fill="#F4F1EC"/><rect x="'+x+'" y="'+(by+10+bh-hh).toFixed(1)+'" width="30" height="'+hh.toFixed(1)+'" rx="6" fill="'+b[1]+'"/><text x="'+(x+15)+'" y="'+(by+bh+27)+'" font-size="12.5" font-weight="900" text-anchor="middle" fill="#2E2A3A">'+b[0]+'</text>'; });
-  s+='<text x="450" y="396" font-size="13" font-weight="800" text-anchor="middle" fill="#4a5a44">Car mass '+m+' kg · lift hill '+f1(PATH.H)+' m'+(part===3?' · loop top '+f1(myLoop())+' m':'')+'</text>';
+  const bx=part===3?400:690, by=part===3?14:24, bh=part===3?70:96;
+  s+='<rect x="'+bx+'" y="'+by+'" width="'+(part===3?254:196)+'" height="'+(bh+(part===3?66:42))+'" rx="14" fill="#fff" stroke="#6B5F80" stroke-width="2.5" opacity=".96"/>';
+  [["PE","#3D74C9",pe],["KE","#E2533A",ke]].concat(part===3?[["Heat","#F3B62F",th]]:[]).concat([["Total","#2E2A3A",pe+ke+th]]).forEach((b,i)=>{ const x=bx+22+i*58, hh=Math.max(0,Math.min(1,b[2]))*bh;
+    s+='<rect x="'+x+'" y="'+(by+10)+'" width="30" height="'+bh+'" rx="6" fill="#F4F1EC"/><rect x="'+x+'" y="'+(by+10+bh-hh).toFixed(1)+'" width="30" height="'+hh.toFixed(1)+'" rx="6" fill="'+b[1]+'"/><text x="'+(x+15)+'" y="'+(by+bh+27)+'" font-size="19" font-weight="900" text-anchor="middle" fill="#2E2A3A">'+b[0]+'</text>'; });
+  if(part===3) s+='<text x="'+(bx+127)+'" y="'+(by+bh+54)+'" font-size="19" font-weight="800" text-anchor="middle" fill="#2E2A3A">Total = PE + KE + heat</text>';
+  s+='<text x="'+(part===3?450:16)+'" y="400" font-size="19" font-weight="800" text-anchor="'+(part===3?"middle":"start")+'" fill="#4a5a44">Car mass '+m+' kg · lift hill '+f1(PATH.H)+' m'+(part===3?' · loop top '+f1(myLoop())+' m':'')+'</text>';
   s+=carSVG(live?live.pos:posAt(0));
   s+='</svg>'; return s;
 }

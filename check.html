@@ -129,6 +129,11 @@ const LABS=[
    const k=+m[1], j=+m[2], a=+m[3], b=+m[4]; if(k!==h31(name)%10||j!==h37(name)%16) return null;
    if(L(k*7+j*3+a*11+b*5+h31(name)+67)!==m[5] || L2(name,k*1009+j*31+a*7+b+919)!==m[6]) return null;
    return "Found six resistances in "+a+(a>=9?"+":"")+(a===1?" check":" checks")+". Wired "+(10+2*k)+" Ω and "+(15+5*(j%8))+" Ω lamps on "+(j<8?12:24)+" V both ways, then lit a "+(6+k)+" Ω dock lamp from "+(12+3*(j%5))+" V with "+(b-1)+(b>=9?"+":"")+" extra "+(b===2?"try":"tries")+"."; }},
+ {lab:"Harbor Swell", re:/^WAVE-(\d{2})(\d{2})([1-9])([1-9])-([A-Z])([A-Z])$/, f(m,name){
+   const k=+m[1], j=+m[2], a=+m[3], b=+m[4]; if(k!==h31(name)%10||j!==h37(name)%16) return null;
+   if(L(k*7+j*3+a*11+b*5+h31(name)+79)!==m[5] || L2(name,k*1009+j*31+a*7+b+1033)!==m[6]) return null;
+   const d=0.6+0.2*k, v=Math.sqrt(9.8*d), fa=0.10+0.02*(j%4); let ft=10+((3*k+j)%15); if(ft===Math.round(fa*100)) ft+=3; const X=Math.max(5,Math.round(v/2/(ft/100))), ok=[]; for(let f=5;f<=40;f++) if(Math.abs(v/2/(f/100)-X)/X<=0.05+1e-9) ok.push((f/100).toFixed(2));
+   return "Timed four swells in "+a+(a>=9?"+":"")+(a===1?" check":" checks")+". Channel "+d.toFixed(1)+" m deep at "+v.toFixed(2)+" m/s, shelf at "+(v/2).toFixed(2)+" m/s, posts "+X+" m apart (paddle "+ok.join(" or ")+" Hz), with "+(b-1)+(b>=9?"+":"")+" extra "+(b===2?"try":"tries")+"."; }},
  {lab:"Harbor Launch", re:/^LAUNCH-(\d{2})(\d{2})([1-9])([1-9])-([A-Z])([A-Z])$/, f(m,name){
    const k=+m[1], j=+m[2], a=+m[3], b=+m[4]; if(k!==h31(name)%10||j!==h37(name)%16) return null;
    if(L(k*7+j*3+a*11+b*5+h31(name)+53)!==m[5] || L2(name,k*1009+j*31+a*7+b+808)!==m[6]) return null;

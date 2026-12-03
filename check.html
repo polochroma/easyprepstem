@@ -125,6 +125,10 @@ const LABS=[
    const adv=m[1]==="A"?5:0, cc=+m[2], ft=+m[3]; if(cc<8||ft>8||cc<16-ft) return null;
    if(L(adv+cc*7+ft*3+h31(name)+9)!==m[4] || L2(name,cc*31+ft*7+adv+400)!==m[5]) return null;
    return (adv?"Advanced":"On-Level")+": all 8 reactions balanced. Pressed Check "+cc+(cc===99?" or more":"")+" times. Balanced on the first check: "+ft+" of 8."; }},
+ {lab:"Harbor Lights", re:/^OHM-(\d{2})(\d{2})([1-9])([1-9])-([A-Z])([A-Z])$/, f(m,name){
+   const k=+m[1], j=+m[2], a=+m[3], b=+m[4]; if(k!==h31(name)%10||j!==h37(name)%16) return null;
+   if(L(k*7+j*3+a*11+b*5+h31(name)+67)!==m[5] || L2(name,k*1009+j*31+a*7+b+919)!==m[6]) return null;
+   return "Found six resistances in "+a+(a>=9?"+":"")+(a===1?" check":" checks")+". Wired "+(10+2*k)+" Ω and "+(15+5*(j%8))+" Ω lamps on "+(j<8?12:24)+" V both ways, then lit a "+(6+k)+" Ω dock lamp from "+(12+3*(j%5))+" V with "+(b-1)+(b>=9?"+":"")+" extra "+(b===2?"try":"tries")+"."; }},
  {lab:"Harbor Launch", re:/^LAUNCH-(\d{2})(\d{2})([1-9])([1-9])-([A-Z])([A-Z])$/, f(m,name){
    const k=+m[1], j=+m[2], a=+m[3], b=+m[4]; if(k!==h31(name)%10||j!==h37(name)%16) return null;
    if(L(k*7+j*3+a*11+b*5+h31(name)+53)!==m[5] || L2(name,k*1009+j*31+a*7+b+808)!==m[6]) return null;

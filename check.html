@@ -129,6 +129,11 @@ const LABS=[
    const k=+m[1], j=+m[2], a=+m[3], b=+m[4]; if(k!==h31(name)%10||j!==h37(name)%16) return null;
    if(L(k*7+j*3+a*11+b*5+h31(name)+67)!==m[5] || L2(name,k*1009+j*31+a*7+b+919)!==m[6]) return null;
    return "Found six resistances in "+a+(a>=9?"+":"")+(a===1?" check":" checks")+". Wired "+(10+2*k)+" Ω and "+(15+5*(j%8))+" Ω lamps on "+(j<8?12:24)+" V both ways, then lit a "+(6+k)+" Ω dock lamp from "+(12+3*(j%5))+" V with "+(b-1)+(b>=9?"+":"")+" extra "+(b===2?"try":"tries")+"."; }},
+ {lab:"Harbor Ramp", re:/^RAMP-(\d{2})(\d{2})([1-9])([1-9])-([A-Z])([A-Z])$/, f(m,name){
+   const k=+m[1], j=+m[2], a=+m[3], b=+m[4]; if(k!==h31(name)%10||j!==h37(name)%16) return null;
+   if(L(k*7+j*3+a*11+b*5+h31(name)+89)!==m[5] || L2(name,k*1009+j*31+a*7+b+1277)!==m[6]) return null;
+   const mu=Math.round((0.30+0.02*j)*100)/100, th=Math.round(Math.atan(mu)*1800/Math.PI)/10, W=Math.round((20+5*k)*9.8), W3=Math.round((30+5*((k+j)%8))*9.8), F3=Math.round((0.28+0.03*((3*k+j)%12))*W3), t3=Math.atan(F3/W3)*180/Math.PI, ok=[]; for(let d=0;d<=45;d++) if(Math.tan(d*Math.PI/180)<=F3/W3+1e-12&&d>=t3-2) ok.push(d+"°");
+   return "Found three coefficients in "+a+(a>=9?"+":"")+(a===1?" check":" checks")+". Coating slips at "+th.toFixed(1)+"° (μ "+Math.tan(th*Math.PI/180).toFixed(2)+"), crate "+W+" N, normal "+Math.round(W*Math.cos(th*Math.PI/180))+" N, friction "+Math.round(W*Math.sin(th*Math.PI/180))+" N. Pull test "+F3+" N on "+W3+" N, slip angle "+t3.toFixed(1)+"° (ramp "+ok.join(" or ")+"), with "+(b-1)+(b>=9?"+":"")+" extra "+(b===2?"try":"tries")+"."; }},
  {lab:"Harbor Ferry", re:/^GRAPH-(\d{2})(\d{2})([1-9])([1-9])-([A-Z])([A-Z])$/, f(m,name){
    const k=+m[1], j=+m[2], a=+m[3], b=+m[4]; if(k!==h31(name)%10||j!==h37(name)%16) return null;
    if(L(k*7+j*3+a*11+b*5+h31(name)+83)!==m[5] || L2(name,k*1009+j*31+a*7+b+1151)!==m[6]) return null;

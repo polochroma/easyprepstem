@@ -410,13 +410,13 @@ function pill(x,y,label,anchor,dark){ const w=label.length*8.6+20, x0=anchor==="
 function nice(span){ const r=span/5, p=Math.pow(10,Math.floor(Math.log10(r))), m=r/p; return (m<1.5?1:m<3.5?2:m<7.5?5:10)*p; }
 /* one graph panel: fn(t) plotted up to tNow, one dot per second */
 function graph(x0,y0,w,h,title,fn,Tax,ymin,ymax,tNow,on,hide,ylab){
-  const L=x0+46, R=x0+w-12, Tp=y0+30, B=y0+h-30, X=t=>L+(R-L)*t/Tax, Y=v=>B-(B-Tp)*(v-ymin)/(ymax-ymin);
-  let s='<rect x="'+x0+'" y="'+y0+'" width="'+w+'" height="'+h+'" rx="12" fill="#F5EEDF"/><text x="'+(x0+12)+'" y="'+(y0+20)+'" font-size="14" font-weight="800" fill="#1B2440">'+title+'</text>';
+  const L=x0+56, R=x0+w-14, Tp=y0+38, B=y0+h-46, X=t=>L+(R-L)*t/Tax, Y=v=>B-(B-Tp)*(v-ymin)/(ymax-ymin);
+  let s='<rect x="'+x0+'" y="'+y0+'" width="'+w+'" height="'+h+'" rx="12" fill="#F5EEDF"/><text x="'+(x0+12)+'" y="'+(y0+24)+'" font-size="19" font-weight="800" fill="#1B2440">'+title+'</text>';
   const ts=nice(Tax), ys=nice(ymax-ymin);
-  for(let t=0;t<=Tax+1e-9;t+=ts) s+='<line x1="'+X(t).toFixed(1)+'" y1="'+Tp+'" x2="'+X(t).toFixed(1)+'" y2="'+B+'" stroke="#D9CDB8" stroke-width="1"/><text x="'+X(t).toFixed(1)+'" y="'+(B+15)+'" font-size="11.5" font-weight="700" fill="#3A3350" text-anchor="middle">'+t+'</text>';
-  for(let v=Math.ceil(ymin/ys)*ys;v<=ymax+1e-9;v+=ys) s+='<line x1="'+L+'" y1="'+Y(v).toFixed(1)+'" x2="'+R+'" y2="'+Y(v).toFixed(1)+'" stroke="'+(Math.abs(v)<1e-9?"#1B2440":"#D9CDB8")+'" stroke-width="'+(Math.abs(v)<1e-9?1.6:1)+'"/><text x="'+(L-6)+'" y="'+(Y(v)+4).toFixed(1)+'" font-size="11.5" font-weight="700" fill="#3A3350" text-anchor="end">'+(Math.round(v*10)/10)+'</text>';
-  s+='<line x1="'+L+'" y1="'+Tp+'" x2="'+L+'" y2="'+B+'" stroke="#1B2440" stroke-width="1.6"/><text x="'+((L+R)/2)+'" y="'+(y0+h-4)+'" font-size="11.5" font-weight="700" fill="#6B5F86" text-anchor="middle">time (s)</text><text x="'+(R)+'" y="'+(y0+20)+'" font-size="11.5" font-weight="700" fill="#6B5F86" text-anchor="end">'+ylab+'</text>';
-  if(hide){ s+='<rect x="'+((L+R)/2-128)+'" y="'+((Tp+B)/2-22)+'" width="256" height="52" rx="10" fill="#F5EEDF"/><text x="'+((L+R)/2)+'" y="'+((Tp+B)/2)+'" font-size="13.5" font-weight="800" fill="#6B5F86" text-anchor="middle">Find this run\'s velocity from the</text><text x="'+((L+R)/2)+'" y="'+((Tp+B)/2+18)+'" font-size="13.5" font-weight="800" fill="#6B5F86" text-anchor="middle">position graph. Then it plots here.</text>'; return s; }
+  for(let t=0;t<=Tax+1e-9;t+=ts) s+='<line x1="'+X(t).toFixed(1)+'" y1="'+Tp+'" x2="'+X(t).toFixed(1)+'" y2="'+B+'" stroke="#D9CDB8" stroke-width="1"/><text x="'+X(t).toFixed(1)+'" y="'+(B+20)+'" font-size="17" font-weight="800" fill="#3A3350" text-anchor="middle">'+t+'</text>';
+  for(let v=Math.ceil(ymin/ys)*ys;v<=ymax+1e-9;v+=ys) s+='<line x1="'+L+'" y1="'+Y(v).toFixed(1)+'" x2="'+R+'" y2="'+Y(v).toFixed(1)+'" stroke="'+(Math.abs(v)<1e-9?"#1B2440":"#D9CDB8")+'" stroke-width="'+(Math.abs(v)<1e-9?1.6:1)+'"/><text x="'+(L-6)+'" y="'+(Y(v)+6).toFixed(1)+'" font-size="17" font-weight="800" fill="#3A3350" text-anchor="end">'+(Math.round(v*10)/10)+'</text>';
+  s+='<line x1="'+L+'" y1="'+Tp+'" x2="'+L+'" y2="'+B+'" stroke="#1B2440" stroke-width="1.6"/><text x="'+((L+R)/2)+'" y="'+(y0+h-7)+'" font-size="16" font-weight="800" fill="#6B5F86" text-anchor="middle">time (s)</text><text x="'+(R)+'" y="'+(y0+24)+'" font-size="16" font-weight="800" fill="#6B5F86" text-anchor="end">'+ylab+'</text>';
+  if(hide){ s+='<rect x="'+((L+R)/2-150)+'" y="'+((Tp+B)/2-24)+'" width="300" height="56" rx="10" fill="#F5EEDF"/><text x="'+((L+R)/2)+'" y="'+((Tp+B)/2)+'" font-size="16" font-weight="800" fill="#6B5F86" text-anchor="middle">Find this run\'s velocity from the</text><text x="'+((L+R)/2)+'" y="'+((Tp+B)/2+18)+'" font-size="16" font-weight="800" fill="#6B5F86" text-anchor="middle">position graph. Then it plots here.</text>'; return s; }
   if(on){ let d=""; for(let t=0;t<=tNow+1e-9;t+=Math.min(0.25,Tax/200)) d+=(d?" L":"M")+X(t).toFixed(1)+" "+Y(fn(t)).toFixed(1);
     d+=" L"+X(tNow).toFixed(1)+" "+Y(fn(tNow)).toFixed(1);
     s+='<path d="'+d+'" fill="none" stroke="#3D74C9" stroke-width="3" stroke-linejoin="round"/>';
@@ -430,8 +430,8 @@ function sceneSVG(){
   s+='<defs><linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F2A4C"/><stop offset=".6" stop-color="#4A5488"/><stop offset="1" stop-color="#F2B58A"/></linearGradient></defs>';
   s+='<rect width="900" height="92" fill="url(#sky2)"/><rect y="92" width="900" height="34" fill="#2F5FA8"/><rect y="126" width="900" height="300" fill="#1B2440"/>';
   // ruler
-  const rs=nice(W.xmax)/ (W.xmax<=70?1:1); for(let m=0;m<=W.xmax+1e-9;m+=rs){ s+='<line x1="'+PX(m).toFixed(1)+'" y1="126" x2="'+PX(m).toFixed(1)+'" y2="136" stroke="#C9A86A" stroke-width="2"/><text x="'+PX(m).toFixed(1)+'" y="150" font-size="12.5" font-weight="800" fill="#F5EEDF" text-anchor="middle">'+m+(m===0?" m":"")+'</text>'; }
-  s+='<rect x="'+(PX(0)-34)+'" y="78" width="30" height="48" fill="#6B5560"/><text x="'+(PX(0)-19)+'" y="72" font-size="11.5" font-weight="800" fill="#F5EEDF" text-anchor="middle">Dock</text>';
+  const rs=nice(W.xmax)/ (W.xmax<=70?1:1); for(let m=0;m<=W.xmax+1e-9;m+=rs){ s+='<line x1="'+PX(m).toFixed(1)+'" y1="126" x2="'+PX(m).toFixed(1)+'" y2="136" stroke="#C9A86A" stroke-width="2"/><text x="'+PX(m).toFixed(1)+'" y="153" font-size="17" font-weight="800" fill="#F5EEDF" text-anchor="middle">'+m+(m===0?" m":"")+'</text>'; }
+  s+='<rect x="'+(PX(0)-34)+'" y="78" width="30" height="48" fill="#6B5560"/><text x="'+(PX(0)-19)+'" y="72" font-size="16" font-weight="800" fill="#F5EEDF" text-anchor="middle">Dock</text>';
   if(W.pier!==undefined){ s+='<rect x="'+PX(W.pier-W.zone).toFixed(1)+'" y="118" width="'+(PX(W.pier+W.zone)-PX(W.pier-W.zone)).toFixed(1)+'" height="8" fill="#F3B62F"/><rect x="'+(PX(W.pier)-3).toFixed(1)+'" y="70" width="6" height="56" fill="#6B5560"/>'+pill(PX(W.pier),62,"Pier "+f1(W.pier)+" m","middle"); }
   // ferry (bow at its position)
   const fx=PX(bx);

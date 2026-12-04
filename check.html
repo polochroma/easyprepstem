@@ -129,6 +129,11 @@ const LABS=[
    const k=+m[1], j=+m[2], a=+m[3], b=+m[4]; if(k!==h31(name)%10||j!==h37(name)%16) return null;
    if(L(k*7+j*3+a*11+b*5+h31(name)+67)!==m[5] || L2(name,k*1009+j*31+a*7+b+919)!==m[6]) return null;
    return "Found six resistances in "+a+(a>=9?"+":"")+(a===1?" check":" checks")+". Wired "+(10+2*k)+" Ω and "+(15+5*(j%8))+" Ω lamps on "+(j<8?12:24)+" V both ways, then lit a "+(6+k)+" Ω dock lamp from "+(12+3*(j%5))+" V with "+(b-1)+(b>=9?"+":"")+" extra "+(b===2?"try":"tries")+"."; }},
+ {lab:"Harbor Ferry", re:/^GRAPH-(\d{2})(\d{2})([1-9])([1-9])-([A-Z])([A-Z])$/, f(m,name){
+   const k=+m[1], j=+m[2], a=+m[3], b=+m[4]; if(k!==h31(name)%10||j!==h37(name)%16) return null;
+   if(L(k*7+j*3+a*11+b*5+h31(name)+83)!==m[5] || L2(name,k*1009+j*31+a*7+b+1151)!==m[6]) return null;
+   const acc=Math.round((0.4+0.1*k)*10)/10, t1=4+j%3, vc=Math.round(acc*t1*100)/100, tc=6+(3*k+j)%10, X=Math.round(vc*(t1/2+tc+2.5)*10)/10;
+   return "Found four velocities in "+a+(a>=9?"+":"")+(a===1?" check":" checks")+". Acceleration "+acc.toFixed(1)+" m/s², area to "+(j%2===0?6:8)+" s, cruising at "+vc.toFixed(1)+" m/s after "+t1+" s, pier at "+X.toFixed(1)+" m (cruise "+tc+" s), with "+(b-1)+(b>=9?"+":"")+" extra "+(b===2?"try":"tries")+"."; }},
  {lab:"Harbor Swell", re:/^WAVE-(\d{2})(\d{2})([1-9])([1-9])-([A-Z])([A-Z])$/, f(m,name){
    const k=+m[1], j=+m[2], a=+m[3], b=+m[4]; if(k!==h31(name)%10||j!==h37(name)%16) return null;
    if(L(k*7+j*3+a*11+b*5+h31(name)+79)!==m[5] || L2(name,k*1009+j*31+a*7+b+1033)!==m[6]) return null;

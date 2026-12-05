@@ -129,6 +129,11 @@ const LABS=[
    const k=+m[1], j=+m[2], a=+m[3], b=+m[4]; if(k!==h31(name)%10||j!==h37(name)%16) return null;
    if(L(k*7+j*3+a*11+b*5+h31(name)+67)!==m[5] || L2(name,k*1009+j*31+a*7+b+919)!==m[6]) return null;
    return "Found six resistances in "+a+(a>=9?"+":"")+(a===1?" check":" checks")+". Wired "+(10+2*k)+" Ω and "+(15+5*(j%8))+" Ω lamps on "+(j<8?12:24)+" V both ways, then lit a "+(6+k)+" Ω dock lamp from "+(12+3*(j%5))+" V with "+(b-1)+(b>=9?"+":"")+" extra "+(b===2?"try":"tries")+"."; }},
+ {lab:"Weather Balloon", re:/^GAS-(\d{2})(\d{2})([1-9])([1-9])-([A-Z])([A-Z])$/, f(m,name){
+   const k=+m[1], j=+m[2], a=+m[3], b=+m[4]; if(k!==h31(name)%10||j!==h37(name)%16) return null;
+   if(L(k*7+j*3+a*11+b*5+h31(name)+97)!==m[5] || L2(name,k*1009+j*31+a*7+b+1409)!==m[6]) return null;
+   const c=Math.round((0.20+0.02*k)*100)/100, tp=[-33,-23,-13,-3][j%4], T1=[12,17,22,27][k%4], ly=[[12,19,-56],[16,10,-56],[20,5.5,-56],[24,3.0,-52]][j%4], fac=100/ly[1]*(ly[2]+273)/(T1+273), fill=(10+(3*k+j)%12)/10, vr=Number((fill*fac).toPrecision(3));
+   return "Found four P × V products in "+a+(a>=9?"+":"")+(a===1?" check":" checks")+". Sample "+c.toFixed(2)+" mL/K, cold bath "+tp+" °C gives "+(Math.round(c*(tp+273)*10)/10).toFixed(1)+" mL. Flight from "+T1+" °C to "+ly[0]+" km: 1.00 m³ becomes "+fac.toFixed(2)+" m³, release size "+vr+" m³, fill "+fill.toFixed(1)+" m³, with "+(b-1)+(b>=9?"+":"")+" extra "+(b===2?"try":"tries")+"."; }},
  {lab:"Harbor Ramp", re:/^RAMP-(\d{2})(\d{2})([1-9])([1-9])-([A-Z])([A-Z])$/, f(m,name){
    const k=+m[1], j=+m[2], a=+m[3], b=+m[4]; if(k!==h31(name)%10||j!==h37(name)%16) return null;
    if(L(k*7+j*3+a*11+b*5+h31(name)+89)!==m[5] || L2(name,k*1009+j*31+a*7+b+1277)!==m[6]) return null;

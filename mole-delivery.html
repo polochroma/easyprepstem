@@ -157,6 +157,21 @@
   .hidden{display:none !important}
   .p{color:#3BAF7A;font-weight:800}.f{color:#E0556C;font-weight:800}
 </style>
+<style id="design-polish">
+/* Design polish (Dec 5): the chibi look stays. Darker muted text for contrast (#9A8FB0 fails for small text; #6B5F86 passes),
+   and phone layout fixes so step and button words stop breaking into three lines. CSS only; ids, checks and code untouched. */
+:root{--muted:#6B5F86}
+.orderbar .ob-l,.ticket .t1,.ticket .t4,.ticket .empty,.jar .fm,summary,th{color:#6B5F86}
+@media(max-width:640px){
+  .steps{grid-template-columns:1fr 1fr;gap:6px}
+  .step{font-size:12.5px;padding:8px 10px}
+  .controls{gap:6px}
+  .ctl{font-size:13px;padding:10px 4px}
+  .ctl small{font-size:10px;line-height:1.25}
+  .orderbar{grid-template-columns:1fr;gap:8px}
+  .orderbar .ob-arrow{display:none}
+}
+</style>
 </head>
 <body>
 <div class="app">

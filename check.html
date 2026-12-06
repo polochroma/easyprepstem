@@ -134,6 +134,25 @@ const LABS=[
    if(L(k*7+j*3+a*11+b*5+h31(name)+97)!==m[5] || L2(name,k*1009+j*31+a*7+b+1409)!==m[6]) return null;
    const c=Math.round((0.20+0.02*k)*100)/100, tp=[-33,-23,-13,-3][j%4], T1=[12,17,22,27][k%4], ly=[[12,19,-56],[16,10,-56],[20,5.5,-56],[24,3.0,-52]][j%4], fac=100/ly[1]*(ly[2]+273)/(T1+273), fill=(10+(3*k+j)%12)/10, vr=Number((fill*fac).toPrecision(3));
    return "Found four P × V products in "+a+(a>=9?"+":"")+(a===1?" check":" checks")+". Sample "+c.toFixed(2)+" mL/K, cold bath "+tp+" °C gives "+(Math.round(c*(tp+273)*10)/10).toFixed(1)+" mL. Flight from "+T1+" °C to "+ly[0]+" km: 1.00 m³ becomes "+fac.toFixed(2)+" m³, release size "+vr+" m³, fill "+fill.toFixed(1)+" m³, with "+(b-1)+(b>=9?"+":"")+" extra "+(b===2?"try":"tries")+"."; }},
+ {lab:"Crystal Grower", re:/^SOLU-(\d{2})(\d{2})([1-9])([1-9])-([A-Z])([A-Z])$/, f(m,name){
+   const k=+m[1], j=+m[2], a=+m[3], b=+m[4]; if(k!==h31(name)%10||j!==h37(name)%16) return null;
+   if(L(k*7+j*3+a*11+b*5+h31(name)+101)!==m[5] || L2(name,k*1009+j*31+a*7+b+1543)!==m[6]) return null;
+   const sa=[["potassium chloride",[34.0,40.0,45.5,51.1]],["ammonium chloride",[37.2,45.8,55.2,65.6]],["alum",[5.9,11.7,24.8,71.0]],["sodium nitrate",[88,104,124,148]]][j%4], S=sa[1], W=[20,25,40,80][k%4], ci=k%2, per=Math.round((S[3]-S[ci])*10)/10, ws=(6+(3*k+j)%12)*10, ord=Math.round(per*ws/10)/10;
+   return "Found four solubilities in "+a+(a>=9?"+":"")+(a===1?" check":" checks")+". Salt: "+sa[0]+" in "+W+" g of water ("+S.join(", ")+" g per 100 g at 20, 40, 60, 80 °C). Cooling 80 °C to "+[20,40][ci]+" °C: "+per.toFixed(1)+" g of crystals per 100 g of water, order "+ord.toFixed(1)+" g, water "+ws+" g, with "+(b-1)+(b>=9?"+":"")+" extra "+(b===2?"try":"tries")+"."; }},
+ {lab:"Reaction Bench", re:/^RXN-(\d{2})(\d{2})([1-9])([1-9])-([A-Z])([A-Z])$/, f(m,name){
+   const k=+m[1], j=+m[2], a=+m[3], b=+m[4]
+ if(k!==h31(name)%10||j!==h37(name)%16) return null
+
+   if(L(k*7+j*3+a*11+b*5+h31(name)+107)!==m[5] || L2(name,k*1009+j*31+a*7+b+1787)!==m[6]) return null
+
+   const E=(l,r,c)=>({L:l.split(" "),R:r.split(" "),c}), POOL=[[E("Al O2","Al2O3",[4,3,2]),E("Na Cl2","NaCl",[2,1,2]),E("N2 H2","NH3",[1,3,2]),E("Fe Cl2","FeCl3",[2,3,2])],[E("KClO3","KCl O2",[2,2,3]),E("H2O","H2 O2",[2,2,1]),E("NaN3","Na N2",[2,2,3]),E("HgO","Hg O2",[2,2,1])],[E("Al CuCl2","AlCl3 Cu",[2,3,2,3]),E("Mg HCl","MgCl2 H2",[1,2,1,1]),E("Zn AgNO3","Zn(NO3)2 Ag",[1,2,1,2]),E("Na H2O","NaOH H2",[2,2,2,1])],[E("Pb(NO3)2 KI","PbI2 KNO3",[1,2,1,2]),E("BaCl2 Na2SO4","BaSO4 NaCl",[1,1,1,2]),E("AgNO3 CaCl2","AgCl Ca(NO3)2",[2,1,2,1]),E("NaOH CuSO4","Cu(OH)2 Na2SO4",[2,1,1,1])],[E("C3H8 O2","CO2 H2O",[1,5,3,4]),E("C2H4 O2","CO2 H2O",[1,3,2,2]),E("C2H6O O2","CO2 H2O",[1,3,2,3]),E("C5H12 O2","CO2 H2O",[1,8,5,6])]]
+   const P3=["CaO","CaO + CO2","NaCl + Br2","FeSO4 + Cu","CO2 + H2O","NaCl + H2O","CaCO3 + NaCl","CuO"]
+   const sub=f=>f.replace(/\d+/g,d=>d.split("").map(x=>"₀₁₂₃₄₅₆₇₈₉"[+x]).join(""))
+   const eqs=[]; for(let i=0;i<5;i++){ const t=(i+j)%5, e=POOL[t][(k*(t+1)+j+t)%4]; const f=e.L.concat(e.R).map((x,n)=>(e.c[n]>1?e.c[n]+" ":"")+sub(x)); eqs.push(f.slice(0,e.L.length).join(" + ")+" → "+f.slice(e.L.length).join(" + ")) }
+   const s=(3*k+j)%8, p3=[0,1,2].map(i=>sub(P3[(s+3*i)%8]))
+   return "Sorted the five Part 1 reactions in "+a+(a>=9?"+":"")+(a===1?" check":" checks")+". Balanced: "+eqs.join("; ")+". Part 3 products: "+p3.join("; ")+". "+(b-1)+(b>=9?"+":"")+(b-1===1?" extra try":" extra tries")+" in Parts 2 and 3."
+ }},
+
  {lab:"Harbor Ramp", re:/^RAMP-(\d{2})(\d{2})([1-9])([1-9])-([A-Z])([A-Z])$/, f(m,name){
    const k=+m[1], j=+m[2], a=+m[3], b=+m[4]; if(k!==h31(name)%10||j!==h37(name)%16) return null;
    if(L(k*7+j*3+a*11+b*5+h31(name)+89)!==m[5] || L2(name,k*1009+j*31+a*7+b+1277)!==m[6]) return null;

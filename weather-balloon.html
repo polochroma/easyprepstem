@@ -244,6 +244,7 @@ body{background-image:radial-gradient(#EFE2CC 1px,transparent 1px)}
 #card3 .setrow .amt{font-size:20px;min-width:68px!important}
 #card3 .setrow button.adj{font-size:12px;padding:7px 3px;min-width:42px}
 </style>
+<style id="build-readout">.readout{display:none}@media(max-width:640px){.readout{display:flex;flex-wrap:wrap;gap:5px;padding:7px 8px;background:#0F2E24;line-height:1.2}.readout span{font-size:13px;font-weight:800;color:#F3B62F;background:#0B2219;border:1.5px solid #C9A86A;border-radius:999px;padding:3px 9px;white-space:nowrap}.readout span.n{color:#123B2E;background:#F5EEDF;border-color:#F5EEDF}}</style>
 <style id="design-chem">
 /* D16 (Design, Dec 4): chemistry simulator look. Same shell as physics; forest green takes navy's job in the actions */
 :root{--chem:#1F5C46;--chem-lip:#0F2E24}
@@ -294,6 +295,7 @@ header h1 span,.modal h2 span{color:#2E8A63}
 <section class="col-mid">
   <div class="stage">
     <div class="scene" id="scene"></div>
+    <div class="readout" id="readout" aria-hidden="true"></div>
     <div class="hud"><span class="tag" id="hudTag">Ready</span></div>
   </div>
   <div class="radio" id="radio"><span class="av">N</span><span id="radioTxt"></span></div>
@@ -412,7 +414,8 @@ function save(){ try{ localStorage.setItem(LS, JSON.stringify({studentName,part,
 function load(){ try{ return JSON.parse(localStorage.getItem(LS)||"null"); }catch(e){ return null; } }
 
 /* ---------- drawing ---------- */
-function pill(x,y,label,anchor,dark){ const w=label.length*10.1+24, x0=anchor==="end"?x-w:anchor==="middle"?x-w/2:x;
+let RO=[];
+function pill(x,y,label,anchor,dark){ if(anchor==="end") RO.push([label,dark]); const w=label.length*10.1+24, x0=anchor==="end"?x-w:anchor==="middle"?x-w/2:x;
   return '<rect x="'+x0.toFixed(1)+'" y="'+(y-21)+'" width="'+w.toFixed(1)+'" height="30" rx="15" fill="'+(dark?"#0F2E24":"#F5EEDF")+'" fill-opacity=".96" stroke="#C9A86A" stroke-width="'+(dark?1.5:0)+'"/><text x="'+(x0+12).toFixed(1)+'" y="'+y+'" font-size="19" font-weight="800" fill="'+(dark?"#F3B62F":"#123B2E")+'">'+label+'</text>'; }
 const DOTS=Array.from({length:34},(_,i)=>[((i*61+17)%97)/97,((i*37+29)%89)/89]);
 function mix(a,b,t){ const h=x=>parseInt(x,16), A=[1,3,5].map(i=>h(a.substr(i,2))), B=[1,3,5].map(i=>h(b.substr(i,2))); return "rgb("+A.map((v,i)=>Math.round(v+(B[i]-v)*t)).join(",")+")"; }
@@ -474,7 +477,7 @@ function view(){
   if(vis3&&w) return {k:"s",h:w.h,V:w.vEnd,o:{P:f1(w.P),T:Math.round(w.T),ghost:true,burst:w.r==="burst",note:w.r==="burst"?"Burst at "+f1(w.h)+" km":w.r==="ok"?"Release size reached":"Too small to release"},tag:"Filled with "+f1(w.fill)+" m³"};
   return {k:"s",h:0,V:fill,o:{P:100,T:myT1(),ghost:p3.pre,note:"On the ground"},tag:"Fill "+f1(fill)+" m³"};
 }
-function drawScene(){ const v=live||view(); $("scene").innerHTML = v.k==="b" ? benchSVG(v.V,v.vmax,v.o) : skySVG(v.h,v.V,v.o); }
+function drawScene(){ const v=live||view(); RO=[]; $("scene").innerHTML = v.k==="b" ? benchSVG(v.V,v.vmax,v.o) : skySVG(v.h,v.V,v.o); const ro=$("readout"); if(ro) ro.innerHTML=RO.map(([t,d])=>'<span'+(d?'':' class="n"')+'>'+t+'</span>').join(""); }
 
 /* ---------- animation ---------- */
 function tween(from,to,mk,done,dur){
@@ -510,7 +513,7 @@ function check1(){
   if(p1.ran.some(r=>!r)){ fbMsg={c:"warn",t:"Run all four pressures first. Each one gives a new volume."}; render(); return; }
   if(p1.v.some(x=>!String(x).trim())||!p1.qa||!p1.qb){ fbMsg={c:"warn",t:"Type P × V for every run and answer both questions under the table."}; render(); return; }
   p1.checks++; let hint="";
-  R1.forEach(([P,V],i)=>{ const u=parseNum(p1.v[i]); p1.ok[i]=near(u,P*V,0.02);
+  R1.forEach(([P,V],i)=>{ const u=parseNum(p1.v[i]); p1.ok[i]=near(u,P*V,0.005);
     if(!p1.ok[i]&&!hint){
       if(near(u,P/V,0.02)||near(u,V/P,0.02)) hint="Run "+(i+1)+": that is one number divided by the other. Multiply the pressure by the volume.";
       else if(near(u,P+V,0.02)) hint="Run "+(i+1)+": that is the sum. Multiply the pressure by the volume.";

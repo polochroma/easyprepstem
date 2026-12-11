@@ -152,6 +152,16 @@ const LABS=[
    const s=(3*k+j)%8, p3=[0,1,2].map(i=>sub(P3[(s+3*i)%8]))
    return "Sorted the five Part 1 reactions in "+a+(a>=9?"+":"")+(a===1?" check":" checks")+". Balanced: "+eqs.join("; ")+". Part 3 products: "+p3.join("; ")+". "+(b-1)+(b>=9?"+":"")+(b-1===1?" extra try":" extra tries")+" in Parts 2 and 3."
  }},
+ {lab:"Stoichiometry Escape Room", re:/^ESCS-(\d{2})(\d{2})([1-9])([1-9])-([A-Z])([A-Z])$/, f(m,name){
+   const k=+m[1], j=+m[2], a=+m[3], b=+m[4]; if(k!==h31(name)%10||j!==h37(name)%16) return null;
+   if(L(k*7+j*3+a*11+b*5+h31(name)+113)!==m[5] || L2(name,k*1009+j*31+a*7+b+1811)!==m[6]) return null;
+   const r1=x=>Math.round(x*10+1e-9)/10, molC=[0.80,1.20,1.50,2.00][j%4], gC=r1(molC*64.1), gW=r1(molC*2*(k%2===0?0.75:1.5)*18.0), mC=gC/64.1, mW=gW/18.0, lim=mW/2<mC?"water":"calcium carbide", theo=Math.min(mC,mW/2)*26.0, pct=[72,78,84,88,91,95][(k+j)%6], act=r1(theo*pct/100);
+   return "Opened all five locks with "+(a-1)+(a>=9?"+":"")+(a===2?" hint":" hints")+" and "+(b-1)+(b>=9?"+":"")+(b===2?" extra try":" extra tries")+". Load: "+gC.toFixed(1)+" g of calcium carbide and "+gW.toFixed(1)+" g of water. Limiting reactant: "+lim+". Theoretical yield "+theo.toFixed(1)+" g of acetylene, percent yield "+(act/theo*100).toFixed(1)+"%."; }},
+ {lab:"Christmas Chemistry Escape Room", re:/^XMAS-(\d{2})(\d{2})([1-9])([1-9])-([A-Z])([A-Z])$/, f(m,name){
+   const k=+m[1], j=+m[2], a=+m[3], b=+m[4]; if(k!==h31(name)%10||j!==h37(name)%16) return null;
+   if(L(k*7+j*3+a*11+b*5+h31(name)+229)!==m[5] || L2(name,k*1009+j*31+a*7+b+2903)!==m[6]) return null;
+   const T1=["synthesis","decomposition","single replacement","double replacement","combustion"], T2=["decomposition","single replacement","double replacement","synthesis"], T3=["combustion","decomposition","single replacement"], B=["4, 3, 2","1, 3, 2, 3","2, 3, 2, 3","3, 2, 1, 6"];
+   return "Opened all five locks with "+(a-1)+(a>=9?"+":"")+(a===2?" hint":" hints")+" and "+(b-1)+(b>=9?"+":"")+(b===2?" extra try":" extra tries")+". This student's reaction types: "+T1[k%5]+", "+T2[j%4]+", "+T3[(k+j)%3]+". Balancing answer: "+B[j%4]+"."; }},
 
  {lab:"Harbor Ramp", re:/^RAMP-(\d{2})(\d{2})([1-9])([1-9])-([A-Z])([A-Z])$/, f(m,name){
    const k=+m[1], j=+m[2], a=+m[3], b=+m[4]; if(k!==h31(name)%10||j!==h37(name)%16) return null;

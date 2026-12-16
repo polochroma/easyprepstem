@@ -185,6 +185,13 @@ const LABS=[
      Vb=[1400,1500,1600,1700][c], Vb2=Vb+[900,1300][h], Vs=[1200,1250][h], V0=[1250,1350,1450,1550][c], Pa=[54.0,47.2][h], Ta=To-[32,39][h], K=t=>t+273,
      s3=x=>Number(x.toPrecision(3)).toLocaleString("en-US"), n=P*V0/(8.31*K(To));
    return "Opened all five locks with "+(a-1)+(a===2?" hint":" hints")+" and "+(b-1)+(b>=9?"+":"")+(b===2?" extra try":" extra tries")+". Givens: outside "+To+".0 °C, shed "+Ts+".0 °C, barometer "+P.toFixed(1)+" kPa, tank "+Pt.toLocaleString("en-US")+" kPa. Answers: lock 1: "+K(To)+" K, "+K(Ts)+" K, "+s3(P/101.3)+" atm; lock 2: "+s3(43.8*Pt/P)+" L, "+s3(P*Vb/Vb2)+" kPa; lock 3: "+s3(Vb*K(To)/K(Ts))+" L, "+(K(To)*(Vs+100)/Vs-273).toFixed(1)+" °C; lock 4: "+s3(Pt*K(To)/K(Ts))+" kPa, "+s3(V0*P/Pa*K(Ta)/K(To))+" L; lock 5: "+s3(n)+" mol, "+s3(n*4)+" g of helium."; }},
+ {lab:"Energy Escape Room", re:/^ESCE-(\d{2})(\d{2})([1-9])([1-9])-([A-Z])([A-Z])$/, f(m,name){
+   const k=+m[1], j=+m[2], a=+m[3], b=+m[4]; if(k!==h31(name)%10||j!==h37(name)%16) return null;
+   if(L(k*7+j*3+a*11+b*5+h31(name)+151)!==m[5] || L2(name,k*1009+j*31+a*7+b+2204)!==m[6]) return null;
+   const i=k%5, h=k<5?0:1, c=j%4, e=Math.floor(j/4), M=[52,56,60,64,68][i], H=[14,16,18,20][c], ms=[4.5,5.5][h], E2=[300,350,400,450][e], v1=[7.5,8,8.5,9][e],
+     K2=[1800,2200,2600,3000][c], vr=[11,11.5,12,12.5][e], Ff=[180,200,220,240,260][i], t1=[40,45,50,55][e], P2=[350,400][h], PE=M*9.8*H, KE=0.5*M*vr*vr,
+     s3=x=>Number(x.toPrecision(3)).toLocaleString("en-US");
+   return "Opened all five locks with "+(a-1)+(a===2?" hint":" hints")+" and "+(b-1)+(b>=9?"+":"")+(b===2?" extra try":" extra tries")+". Givens: rider and sled "+M+".0 kg, hill "+H+".0 m, real speed "+vr.toFixed(1)+" m/s, friction "+Ff+" N. Answers: lock 1: "+s3(PE)+" J, "+s3(E2/(ms*9.8))+" m; lock 2: "+s3(0.5*M*v1*v1)+" J, "+s3(Math.sqrt(2*K2/M))+" m/s; lock 3: "+s3(Math.sqrt(19.6*H))+" m/s, "+s3(Math.sqrt(9.8*H))+" m/s; lock 4: "+s3(PE-KE)+" J, "+s3(KE/Ff)+" m; lock 5: "+s3(PE/t1)+" W, "+s3(PE/P2)+" s."; }},
 
  {lab:"Harbor Ramp", re:/^RAMP-(\d{2})(\d{2})([1-9])([1-9])-([A-Z])([A-Z])$/, f(m,name){
    const k=+m[1], j=+m[2], a=+m[3], b=+m[4]; if(k!==h31(name)%10||j!==h37(name)%16) return null;

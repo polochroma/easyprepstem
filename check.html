@@ -161,6 +161,10 @@ const LABS=[
     const k=+m[1], j=+m[2], a=+m[3], b=+m[4]; if(k!==h31(name)%10||j!==h37(name)%16) return null;
     if(L(k*7+j*3+a*11+b*5+h31(name)+351)!==m[5] || L2(name,k*1009+j*31+a*7+b+4422)!==m[6]) return null;
     return "All 12 answers right with "+(a-1)+(a-1===1?" hint":" hints")+" and "+(b-1)+(b>=9?"+":"")+(b-1===1?" check":" checks")+" that had a wrong answer."; }},
+ {lab:"Mass to Mass Stoichiometry Pixel Art", re:/^PXMS-(\d{2})(\d{2})([1-9])([1-9])-([A-Z])([A-Z])$/, f(m,name){
+    const k=+m[1], j=+m[2], a=+m[3], b=+m[4]; if(k!==h31(name)%10||j!==h37(name)%16) return null;
+    if(L(k*7+j*3+a*11+b*5+h31(name)+357)!==m[5] || L2(name,k*1009+j*31+a*7+b+5511)!==m[6]) return null;
+    return "All 12 answers right with "+(a-1)+(a-1===1?" hint":" hints")+" and "+(b-1)+(b>=9?"+":"")+(b-1===1?" check":" checks")+" that had a wrong answer."; }},
  {lab:"Christmas Chemistry Escape Room", re:/^XMAS-(\d{2})(\d{2})([1-9])([1-9])-([A-Z])([A-Z])$/, f(m,name){
    const k=+m[1], j=+m[2], a=+m[3], b=+m[4]; if(k!==h31(name)%10||j!==h37(name)%16) return null;
    if(L(k*7+j*3+a*11+b*5+h31(name)+229)!==m[5] || L2(name,k*1009+j*31+a*7+b+2903)!==m[6]) return null;

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Balancing Equations Pixel Art Practice | EasyPrep STEM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1B2440;--navy2:#263257;--ivory:#F5EEDF;--gold:#F3B62F;--red:#E2533A;--teal:#3FA39A;--ink:#1B2440;--mute:#5A5F78;--line:#D9D0BC}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Jost,system-ui,sans-serif;font-weight:500;background:var(--navy);color:var(--ink);font-size:17px;line-height:1.45}
+header{display:flex;align-items:center;gap:12px;padding:12px 20px;color:var(--ivory)}
+header .brand{font-weight:700;letter-spacing:.02em}
+header .brand span{color:var(--gold)}
+header .room{margin-left:auto;font-style:italic;opacity:.9;text-align:right}
+main{max-width:1180px;margin:0 auto;padding:0 16px 28px}
+.card{background:var(--ivory);border-radius:14px;padding:20px 22px}
+h1{font-size:30px;line-height:1.15;margin:0 0 10px;font-weight:700}
+h2{font-size:21px;margin:0;font-weight:700}
+p{margin:0 0 10px}
+.mute{color:var(--mute)}
+button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:11px 20px;cursor:pointer;background:var(--navy);color:var(--ivory)}
+button.ghost{background:transparent;color:var(--navy);border:2px solid var(--navy);padding:9px 16px}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input[type=text]{font:inherit;font-weight:600;padding:9px 11px;border:2px solid var(--navy);border-radius:9px;background:#fff;color:var(--ink);width:140px}
+#inName{width:100%;max-width:340px}
+#start{max-width:760px;margin:10px auto 0}
+#start .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+#start .lines p{margin:0 0 14px}
+#work{display:none;grid-template-columns:minmax(280px,440px) 1fr;gap:18px;align-items:start}
+.artbox{background:var(--navy2);border-radius:14px;padding:14px;position:sticky;top:10px}
+canvas{display:block;width:100%;height:auto;border-radius:8px;image-rendering:pixelated;background:#E7E1D2}
+.bar{height:12px;border-radius:99px;background:#34406a;margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .4s}
+.who{color:var(--ivory);font-size:15px;margin-top:8px;opacity:.95}
+.sets{display:grid;gap:14px}
+.sethead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.tag{background:var(--navy);color:var(--gold);border-radius:999px;padding:3px 12px;font-size:14px;font-weight:700;white-space:nowrap}
+.eq small.mm{margin-top:5px;padding-top:5px;border-top:1px dashed var(--line);color:var(--ink);font-weight:600}
+.eq{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:9px 13px;margin:8px 0 6px;font-weight:600}
+.eq small{display:block;color:var(--mute);font-weight:500}
+.q{display:grid;grid-template-columns:1fr auto;gap:8px 14px;align-items:center;padding:10px 0;border-top:1.5px solid var(--line)}
+.q .ans{display:flex;align-items:center;gap:7px;white-space:nowrap}
+.q.bad input{border-color:var(--red);background:#fdeeea}
+.q.good input{border-color:var(--teal);background:#eaf6f4}
+.q .mk{font-weight:700;color:var(--teal);min-width:1.1em}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.fb{margin-top:10px;border-radius:10px;padding:9px 13px;display:none;font-weight:600}
+.fb.no{display:block;background:#fdeeea;border:1.5px solid var(--red)}
+.fb.yes{display:block;background:#eaf6f4;border:1.5px solid var(--teal)}
+.hint{margin-top:10px;border-radius:10px;padding:10px 13px;background:#fff7dd;border:1.5px solid var(--gold);display:none}
+.done{text-align:center;display:none}
+.code{display:inline-block;font-size:28px;font-weight:700;letter-spacing:.06em;background:var(--navy);color:var(--gold);border-radius:12px;padding:10px 20px;margin:8px 0;white-space:nowrap}
+.bigpic{display:none;margin:12px auto 4px;max-width:420px}
+table.sum{border-collapse:collapse;margin:10px auto 0;font-size:15px;text-align:left}
+table.sum td{padding:3px 12px;border-bottom:1px solid var(--line)}
+footer{color:#c9cfe4;font-size:14px;text-align:center;padding:0 16px 22px}
+@media (max-width:820px){
+  #work{grid-template-columns:1fr}
+  .artbox{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center;padding:8px 10px;border-radius:0 0 14px 14px;margin:0 -16px}
+  .artbox .bar{margin-top:0}
+  .q{grid-template-columns:1fr}
+  h1{font-size:25px}
+  .code{font-size:22px;padding:9px 14px}
+  .bigpic{display:block}
+  header .room{font-size:15px}
+}
+</style>
+</head>
+<body>
+<header><div class="brand">easy<span>prep</span> STEM</div><div class="room">Free Balancing Equations · Pixel Art Practice</div></header>
+<main>
+  <section id="start" class="card">
+    <h1>Free Balancing Equations</h1>
+    <div class="lines">
+      <p>A picture is hidden under the gray squares.</p>
+      <p>Each right answer fills in part of it.</p>
+      <p>Answer all twelve to see the whole picture and get your completion code.</p>
+    </div>
+    <p class="mute" id="startNote">Your numbers come from your name, so type it the same way every time. You need a calculator. Give answers to three significant figures.</p>
+    <div id="resume" style="display:none"><p><b id="resName"></b> has a practice in progress on this device.</p><div class="row"><button id="btnResume">Continue</button><button class="ghost" id="btnNew">I am someone else</button></div></div>
+    <div class="row" id="nameRow"><input id="inName" type="text" placeholder="First and last name" autocomplete="off" maxlength="40" aria-label="Your first and last name"><button id="btnStart">Start</button></div>
+    <p id="nameMsg" class="mute" style="margin-top:8px"></p>
+  </section>
+
+  <section id="work">
+    <div class="artbox">
+      <canvas id="art" width="512" height="512" role="img" aria-label="Pixel art picture that fills in as answers check"></canvas>
+      <div><div class="bar" aria-hidden="true"><i id="barFill"></i></div><div class="who" id="who"></div></div>
+    </div>
+    <div>
+      <div class="card done" id="done" style="margin-bottom:14px"></div>
+      <div class="card" id="leadCard" style="margin-bottom:14px"><p id="lead"></p><p style="margin:0"><b id="answerLine">Give answers to three significant figures.</b></p></div>
+      <div class="sets" id="sets"></div>
+    </div>
+  </section>
+</main>
+<footer>© EasyPrep STEM. One teacher, one classroom per license.</footer>
+
+<script>
+"use strict";
+const ART={"w":32,"h":32,"palette":["#2C7DB8","#3A90CC","#6B4027","#6FB6E6","#82C1EA","#8E2F22","#97CCEE","#AED8F2","#B8402C","#BFE3F7","#C7E5F5","#E2533A","#E6EAF2","#F3B62F","#FFE08A","#FFF4C8","#FFFFFF"],"cells":[[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3],[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3],[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3],[3,3,3,3,3,16,16,16,16,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,14,14,14,3,3,3,3,3],[3,3,3,3,3,16,16,16,16,16,3,3,3,3,3,11,11,3,3,3,3,3,3,14,14,15,14,14,3,3,3,3],[4,4,4,4,4,16,16,16,16,16,4,4,4,4,4,11,11,4,4,4,4,4,4,14,15,15,15,14,4,4,4,4],[4,4,4,4,4,4,4,4,4,4,4,4,4,16,16,2,16,4,4,4,4,4,4,14,14,15,14,14,4,4,4,4],[4,4,4,4,4,4,4,4,4,4,4,4,4,16,16,2,12,16,4,4,4,4,4,4,14,14,14,4,4,4,4,4],[4,4,4,4,4,4,4,4,4,4,4,4,4,16,16,2,16,12,4,4,4,4,4,4,4,4,4,4,4,4,4,4],[6,6,6,6,6,6,6,6,6,6,6,6,6,6,13,2,16,12,6,6,6,6,6,6,6,6,6,6,6,6,6,6],[6,6,6,6,6,6,6,6,6,6,6,6,6,6,13,2,16,16,12,6,6,6,6,6,6,6,6,6,6,6,6,6],[6,6,6,6,6,6,6,6,6,6,6,6,6,13,13,2,16,16,12,6,6,6,6,6,6,6,6,6,6,6,6,6],[6,6,6,6,6,6,6,6,6,6,6,6,6,13,13,2,16,16,16,12,6,6,6,6,6,6,6,6,6,6,6,6],[7,7,7,7,7,7,7,7,7,7,7,7,13,13,13,2,16,16,16,12,7,7,7,7,7,7,7,7,7,7,7,7],[7,7,7,7,7,7,7,7,7,7,7,7,13,13,13,2,16,16,16,16,12,7,7,7,7,7,7,7,7,7,7,7],[7,7,7,7,7,7,7,7,7,7,7,13,13,13,13,2,16,16,16,16,12,7,7,7,7,7,7,7,7,7,7,7],[7,7,7,7,7,7,7,7,7,7,7,13,13,13,13,2,16,16,16,16,16,12,7,7,7,7,7,7,7,7,7,7],[10,10,10,10,10,10,10,10,10,10,13,13,13,13,13,2,16,16,16,16,16,12,10,10,10,10,10,10,10,10,10,10],[10,10,10,10,10,10,10,10,10,10,13,13,13,13,13,2,16,16,16,16,16,16,12,10,10,10,10,10,10,10,10,10],[10,10,10,10,10,10,10,10,10,13,13,13,13,13,13,2,16,16,16,16,16,16,16,12,10,10,10,10,10,10,10,10],[10,10,10,10,10,10,10,10,10,11,11,11,11,11,11,11,11,11,11,11,11,11,11,10,10,10,10,10,10,10,10,10],[1,1,1,1,0,0,0,0,0,8,8,8,8,8,8,8,8,8,8,8,8,8,8,0,1,1,1,1,0,0,0,0],[0,0,0,0,0,0,0,0,1,1,5,5,5,5,5,5,5,5,5,5,5,5,1,1,0,0,0,0,0,0,0,0],[9,0,0,0,1,9,1,1,0,0,9,0,0,0,0,9,1,1,1,1,9,0,0,0,0,9,0,0,1,1,9,1],[1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0],[0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0],[0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1],[1,1,1,9,0,0,0,0,0,0,9,0,1,1,1,1,0,9,0,0,0,0,0,0,9,1,1,1,0,0,0,9],[0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0],[0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1],[1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0],[0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0]],"region":[[2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2],[2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2],[2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2],[2,2,2,2,2,8,8,8,8,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,11,11,11,2,2,2,2,2],[2,2,2,2,2,8,8,8,8,8,2,2,2,2,2,12,12,2,2,2,2,2,2,11,11,11,11,11,2,2,2,2],[5,5,5,5,5,8,8,8,8,8,5,5,5,5,5,12,12,5,5,5,5,5,5,11,11,11,11,11,5,5,5,5],[5,5,5,5,5,5,5,5,5,5,5,5,5,8,8,9,8,5,5,5,5,5,5,11,11,11,11,11,5,5,5,5],[5,5,5,5,5,5,5,5,5,5,5,5,5,8,8,9,11,8,5,5,5,5,5,5,11,11,11,5,5,5,5,5],[5,5,5,5,5,5,5,5,5,5,5,5,5,8,8,9,8,11,5,5,5,5,5,5,5,5,5,5,5,5,5,5],[3,3,3,3,3,3,3,3,3,3,3,3,3,3,10,9,8,11,3,3,3,3,3,3,3,3,3,3,3,3,3,3],[3,3,3,3,3,3,3,3,3,3,3,3,3,3,10,9,8,8,11,3,3,3,3,3,3,3,3,3,3,3,3,3],[3,3,3,3,3,3,3,3,3,3,3,3,3,10,10,9,8,8,11,3,3,3,3,3,3,3,3,3,3,3,3,3],[3,3,3,3,3,3,3,3,3,3,3,3,3,10,10,9,8,8,8,11,3,3,3,3,3,3,3,3,3,3,3,3],[6,6,6,6,6,6,6,6,6,6,6,6,10,10,10,9,8,8,8,11,6,6,6,6,6,6,6,6,6,6,6,6],[6,6,6,6,6,6,6,6,6,6,6,6,10,10,10,9,8,8,8,8,11,6,6,6,6,6,6,6,6,6,6,6],[6,6,6,6,6,6,6,6,6,6,6,10,10,10,10,9,8,8,8,8,11,6,6,6,6,6,6,6,6,6,6,6],[6,6,6,6,6,6,6,6,6,6,6,10,10,10,10,9,8,8,8,8,8,11,6,6,6,6,6,6,6,6,6,6],[7,7,7,7,7,7,7,7,7,7,10,10,10,10,10,9,8,8,8,8,8,11,7,7,7,7,7,7,7,7,7,7],[7,7,7,7,7,7,7,7,7,7,10,10,10,10,10,9,8,8,8,8,8,8,11,7,7,7,7,7,7,7,7,7],[7,7,7,7,7,7,7,7,7,10,10,10,10,10,10,9,8,8,8,8,8,8,8,11,7,7,7,7,7,7,7,7],[7,7,7,7,7,7,7,7,7,12,12,12,12,12,12,12,12,12,12,12,12,12,12,7,7,7,7,7,7,7,7,7],[4,4,4,4,1,1,1,1,1,9,9,9,9,9,9,9,9,9,9,9,9,9,9,1,4,4,4,4,1,1,1,1],[1,1,1,1,1,1,1,1,4,4,9,9,9,9,9,9,9,9,9,9,9,9,4,4,1,1,1,1,1,1,1,1],[7,1,1,1,4,7,4,4,1,1,7,1,1,1,1,7,4,4,4,4,7,1,1,1,1,7,1,1,4,4,7,4],[4,4,4,4,1,1,1,1,1,1,1,1,4,4,4,4,1,1,1,1,1,1,1,1,4,4,4,4,1,1,1,1],[1,1,1,1,1,1,1,1,4,4,4,4,1,1,1,1,1,1,1,1,4,4,4,4,1,1,1,1,1,1,1,1],[1,1,1,1,4,4,4,4,1,1,1,1,1,1,1,1,4,4,4,4,1,1,1,1,1,1,1,1,4,4,4,4],[4,4,4,7,1,1,1,1,1,1,7,1,4,4,4,4,1,7,1,1,1,1,1,1,7,4,4,4,1,1,1,7],[1,1,1,1,1,1,1,1,4,4,4,4,1,1,1,1,1,1,1,1,4,4,4,4,1,1,1,1,1,1,1,1],[1,1,1,1,4,4,4,4,1,1,1,1,1,1,1,1,4,4,4,4,1,1,1,1,1,1,1,1,4,4,4,4],[4,4,4,4,1,1,1,1,1,1,1,1,4,4,4,4,1,1,1,1,1,1,1,1,4,4,4,4,1,1,1,1],[1,1,1,1,1,1,1,1,4,4,4,4,1,1,1,1,1,1,1,1,4,4,4,4,1,1,1,1,1,1,1,1]]};
+/* PACK: Balancing Equations. FREE pixel art practice, 12 questions in 4 sets of 3. Written by Marketing, Dec 16, 2026, from bank-free-balancing-equations.md.
+   Every set takes all three questions from one row of its tables (row index under each set). Every given prints with
+   three significant figures (f3); students answer to three. WORKED BANK: the bank file lists every row's worked answers.
+   Balance with the smallest whole numbers. A coefficient of 1 is not written in the equation, but it is typed as 1. */
+const PACK={
+  id:"fb", prefix:"PXFB", c1:442, c2:1826, ls:"easyprep-pixel-fb-v1",
+  title:"Balancing Equations", short:"Balancing Equations", nq:12, note:"Your equations come from your name, so type it the same way every time. Every answer is a whole number.", answerLine:"Every answer is a whole number. Type 1 when no coefficient is written.",
+  lead:"Atoms are not made or destroyed in a reaction, so a balanced equation has the same atoms on both sides.",
+  sets(k,j){
+    const f3=x=>x.toPrecision(3).replace('-','\u2212'), T=0.01;
+    const r0=j%8;
+    const fuel_A=["A gas stove burns natural gas.", "A backyard grill burns propane.", "A pocket lighter burns butane.", "An oil field flare burns off ethane.", "An alcohol burner in the lab burns ethanol.", "A car engine burns octane.", "The cells in your muscles burn glucose.", "A race car engine burns methanol."][r0];
+    const eq_A=["CH<sub>4</sub> + O<sub>2</sub> \u2192 CO<sub>2</sub> + H<sub>2</sub>O", "C<sub>3</sub>H<sub>8</sub> + O<sub>2</sub> \u2192 CO<sub>2</sub> + H<sub>2</sub>O", "C<sub>4</sub>H<sub>10</sub> + O<sub>2</sub> \u2192 CO<sub>2</sub> + H<sub>2</sub>O", "C<sub>2</sub>H<sub>6</sub> + O<sub>2</sub> \u2192 CO<sub>2</sub> + H<sub>2</sub>O", "C<sub>2</sub>H<sub>6</sub>O + O<sub>2</sub> \u2192 CO<sub>2</sub> + H<sub>2</sub>O", "C<sub>8</sub>H<sub>18</sub> + O<sub>2</sub> \u2192 CO<sub>2</sub> + H<sub>2</sub>O", "C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + O<sub>2</sub> \u2192 CO<sub>2</sub> + H<sub>2</sub>O", "CH<sub>4</sub>O + O<sub>2</sub> \u2192 CO<sub>2</sub> + H<sub>2</sub>O"][r0];
+    const cO_A=[2, 5, 13, 7, 3, 25, 6, 3][r0];
+    const cC_A=[1, 3, 8, 4, 2, 16, 6, 2][r0];
+    const cH_A=[2, 4, 10, 6, 3, 18, 6, 4][r0];
+    const r1=(k+3)%8;
+    const what_B=["A bike chain left in the rain rusts.", "A sparkler burns as bits of iron catch fire.", "A piece of calcium turns white in air.", "A magnesium flare burns bright white.", "Aluminum foil gets a dull coating.", "An old copper penny turns reddish brown.", "A fresh piece of sodium turns dull in air.", "Sulfur burns with a blue flame in the lab."][r1];
+    const eq_B=["Fe + O<sub>2</sub> \u2192 Fe<sub>2</sub>O<sub>3</sub>", "Fe + O<sub>2</sub> \u2192 Fe<sub>3</sub>O<sub>4</sub>", "Ca + O<sub>2</sub> \u2192 CaO", "Mg + O<sub>2</sub> \u2192 MgO", "Al + O<sub>2</sub> \u2192 Al<sub>2</sub>O<sub>3</sub>", "Cu + O<sub>2</sub> \u2192 Cu<sub>2</sub>O", "Na + O<sub>2</sub> \u2192 Na<sub>2</sub>O", "S<sub>8</sub> + O<sub>2</sub> \u2192 SO<sub>2</sub>"][r1];
+    const mt_B=["Fe", "Fe", "Ca", "Mg", "Al", "Cu", "Na", "S<sub>8</sub>"][r1];
+    const ox_B=["Fe<sub>2</sub>O<sub>3</sub>", "Fe<sub>3</sub>O<sub>4</sub>", "CaO", "MgO", "Al<sub>2</sub>O<sub>3</sub>", "Cu<sub>2</sub>O", "Na<sub>2</sub>O", "SO<sub>2</sub>"][r1];
+    const cM_B=[4, 3, 2, 2, 4, 4, 4, 1][r1];
+    const cO_B=[3, 2, 1, 1, 3, 1, 1, 8][r1];
+    const cX_B=[2, 1, 2, 2, 2, 2, 2, 8][r1];
+    const r2=(j+k)%8;
+    const what_C=["A cut gets hydrogen peroxide, and it fizzes.", "An oxygen candle on a plane is lit.", "A car airbag fills in a flash.", "A fuel cell bus makes its only exhaust.", "A fertilizer plant makes ammonia.", "Baking soda breaks down in a hot oven.", "Electricity splits water in a science class.", "Aluminum foil reacts with chlorine gas."][r2];
+    const eq_C=["H<sub>2</sub>O<sub>2</sub> \u2192 H<sub>2</sub>O + O<sub>2</sub>", "KClO<sub>3</sub> \u2192 KCl + O<sub>2</sub>", "NaN<sub>3</sub> \u2192 Na + N<sub>2</sub>", "H<sub>2</sub> + O<sub>2</sub> \u2192 H<sub>2</sub>O", "N<sub>2</sub> + H<sub>2</sub> \u2192 NH<sub>3</sub>", "NaHCO<sub>3</sub> \u2192 Na<sub>2</sub>CO<sub>3</sub> + H<sub>2</sub>O + CO<sub>2</sub>", "H<sub>2</sub>O \u2192 H<sub>2</sub> + O<sub>2</sub>", "Al + Cl<sub>2</sub> \u2192 AlCl<sub>3</sub>"][r2];
+    const s1_C=["H<sub>2</sub>O<sub>2</sub>", "KClO<sub>3</sub>", "NaN<sub>3</sub>", "H<sub>2</sub>", "N<sub>2</sub>", "NaHCO<sub>3</sub>", "H<sub>2</sub>O", "Al"][r2];
+    const s2_C=["H<sub>2</sub>O", "KCl", "Na", "O<sub>2</sub>", "H<sub>2</sub>", "Na<sub>2</sub>CO<sub>3</sub>", "H<sub>2</sub>", "Cl<sub>2</sub>"][r2];
+    const s3_C=["O<sub>2</sub>", "O<sub>2</sub>", "N<sub>2</sub>", "H<sub>2</sub>O", "NH<sub>3</sub>", "CO<sub>2</sub>", "O<sub>2</sub>", "AlCl<sub>3</sub>"][r2];
+    const c1_C=[2, 2, 2, 2, 1, 2, 2, 2][r2];
+    const c2_C=[2, 2, 2, 1, 3, 1, 2, 3][r2];
+    const c3_C=[1, 3, 3, 2, 2, 1, 1, 2][r2];
+    const r3=(3*j+k+1)%8;
+    const what_D=["Aluminum foil dissolves in hydrochloric acid.", "A zinc strip bubbles in hydrochloric acid.", "Aluminum wire turns red brown in copper sulfate.", "Two clear solutions mix and make a bright yellow solid.", "A piece of sodium skates across water.", "Calcium metal bubbles in water.", "A base neutralizes sulfuric acid.", "Chalk fizzes in hydrochloric acid."][r3];
+    const eq_D=["Al + HCl \u2192 AlCl<sub>3</sub> + H<sub>2</sub>", "Zn + HCl \u2192 ZnCl<sub>2</sub> + H<sub>2</sub>", "Al + CuSO<sub>4</sub> \u2192 Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub> + Cu", "Pb(NO<sub>3</sub>)<sub>2</sub> + KI \u2192 PbI<sub>2</sub> + KNO<sub>3</sub>", "Na + H<sub>2</sub>O \u2192 NaOH + H<sub>2</sub>", "Ca + H<sub>2</sub>O \u2192 Ca(OH)<sub>2</sub> + H<sub>2</sub>", "NaOH + H<sub>2</sub>SO<sub>4</sub> \u2192 Na<sub>2</sub>SO<sub>4</sub> + H<sub>2</sub>O", "CaCO<sub>3</sub> + HCl \u2192 CaCl<sub>2</sub> + H<sub>2</sub>O + CO<sub>2</sub>"][r3];
+    const s1_D=["Al", "Zn", "Al", "Pb(NO<sub>3</sub>)<sub>2</sub>", "Na", "Ca", "NaOH", "CaCO<sub>3</sub>"][r3];
+    const s2_D=["HCl", "HCl", "CuSO<sub>4</sub>", "KI", "H<sub>2</sub>O", "H<sub>2</sub>O", "H<sub>2</sub>SO<sub>4</sub>", "HCl"][r3];
+    const s3_D=["H<sub>2</sub>", "H<sub>2</sub>", "Cu", "KNO<sub>3</sub>", "H<sub>2</sub>", "H<sub>2</sub>", "H<sub>2</sub>O", "CO<sub>2</sub>"][r3];
+    const c1_D=[2, 1, 2, 1, 2, 1, 2, 1][r3];
+    const c2_D=[6, 2, 3, 2, 2, 2, 1, 2][r3];
+    const c3_D=[3, 1, 3, 2, 1, 1, 2, 1][r3];
+    return [
+     {t:"Burning fuels", story:"Stoves, grills, lighters and engines all burn a fuel in oxygen. Each one gives off carbon dioxide and water.",
+      eq:"fuel + O<sub>2</sub> \u2192 CO<sub>2</sub> + H<sub>2</sub>O",
+      eqsub:"Change only the coefficients in front of each formula, never the small numbers inside it.",
+      hint:"Balance carbon first, then hydrogen, and oxygen last. If oxygen needs half of a number, double every coefficient.",
+      qs:[
+       {html:`${(fuel_A)} Balance its equation with the smallest whole numbers:<br><b>${(eq_A)}</b><br>What coefficient goes in front of O<sub>2</sub>?`,unit:"",ans:cO_A,tol:0.01/Math.abs(cO_A)},
+       {html:`In the same balanced equation, what coefficient goes in front of CO<sub>2</sub>?`,unit:"",ans:cC_A,tol:0.01/Math.abs(cC_A)},
+       {html:`In the same balanced equation, what coefficient goes in front of H<sub>2</sub>O?`,unit:"",ans:cH_A,tol:0.01/Math.abs(cH_A)}]},
+     {t:"Elements and oxygen", story:"Iron rusts, a sparkler throws sparks, and a flare burns bright. In each one, an element joins with oxygen.",
+      eq:"element + O<sub>2</sub> \u2192 oxide",
+      eqsub:"A coefficient of 1 is not written, but it is typed as 1.",
+      hint:"Count the oxygen atoms on each side first. Make them match with the smallest whole numbers, then balance the other element.",
+      qs:[
+       {html:`${(what_B)} Balance its equation with the smallest whole numbers:<br><b>${(eq_B)}</b><br>What coefficient goes in front of ${(mt_B)}?`,unit:"",ans:cM_B,tol:0.01/Math.abs(cM_B)},
+       {html:`In the same balanced equation, what coefficient goes in front of O<sub>2</sub>?`,unit:"",ans:cO_B,tol:0.01/Math.abs(cO_B)},
+       {html:`In the same balanced equation, what coefficient goes in front of ${(ox_B)}?`,unit:"",ans:cX_B,tol:0.01/Math.abs(cX_B)}]},
+     {t:"Making and breaking compounds", story:"Some reactions build one compound from simpler ones. Others break one compound apart.",
+      eq:"A + B \u2192 AB &nbsp; or &nbsp; AB \u2192 A + B",
+      eqsub:"Count every kind of atom on both sides. A coefficient of 1 is not written, but it is typed as 1.",
+      hint:"Start with the formula that has the most atoms. Balance the element that shows up in the fewest formulas first, and leave O<sub>2</sub>, H<sub>2</sub>, N<sub>2</sub> and Cl<sub>2</sub> for last.",
+      qs:[
+       {html:`${(what_C)} Balance its equation with the smallest whole numbers:<br><b>${(eq_C)}</b><br>What coefficient goes in front of ${(s1_C)}?`,unit:"",ans:c1_C,tol:0.01/Math.abs(c1_C)},
+       {html:`In the same balanced equation, what coefficient goes in front of ${(s2_C)}?`,unit:"",ans:c2_C,tol:0.01/Math.abs(c2_C)},
+       {html:`In the same balanced equation, what coefficient goes in front of ${(s3_C)}?`,unit:"",ans:c3_C,tol:0.01/Math.abs(c3_C)}]},
+     {t:"Swapping partners", story:"A metal drops into a solution, or two solutions mix, and the atoms trade places.",
+      eq:"A + BC \u2192 AC + B &nbsp; or &nbsp; AB + CD \u2192 AD + CB",
+      eqsub:"Keep a group in parentheses, like (SO<sub>4</sub>) or (NO<sub>3</sub>), together when you count.",
+      hint:"Balance the metals first, then any group in parentheses as one unit, then hydrogen and oxygen last.",
+      qs:[
+       {html:`${(what_D)} Balance its equation with the smallest whole numbers:<br><b>${(eq_D)}</b><br>What coefficient goes in front of ${(s1_D)}?`,unit:"",ans:c1_D,tol:0.01/Math.abs(c1_D)},
+       {html:`In the same balanced equation, what coefficient goes in front of ${(s2_D)}?`,unit:"",ans:c2_D,tol:0.01/Math.abs(c2_D)},
+       {html:`In the same balanced equation, what coefficient goes in front of ${(s3_D)}?`,unit:"",ans:c3_D,tol:0.01/Math.abs(c3_D)}]}
+    ];
+  }
+};
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[<>&"]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]));
+const LOCKED=["#E7E1D2","#DDD6C5","#CFC7B4"], NQ=12;
+
+/* ---------- names and codes (same hashes as the labs and rooms) ---------- */
+let studentName="";
+function up(n){ return (n||"").trim().replace(/\s+/g," ").toUpperCase(); }
+function h31(n){ n=up(n); let h=0; for(let i=0;i<n.length;i++) h=(h*31+n.charCodeAt(i))%9973; return h; }
+function h37(n){ n=up(n); let h=7; for(let i=0;i<n.length;i++) h=(h*37+n.charCodeAt(i))%10007; return h; }
+function Lt(x){ return String.fromCharCode(65+(((x%26)+26)%26)); }
+const kk=()=>h31(studentName)%10, jj=()=>h37(studentName)%16;
+const SETS=()=>PACK.sets(kk(),jj());
+
+/* ---------- state ---------- */
+let st={ok:Array(NQ).fill(0),tries:0,hints:[0,0,0,0],vals:{}};
+function save(){ try{ localStorage.setItem(PACK.ls,JSON.stringify({studentName,st})); }catch(e){} }
+function load(){ try{ return JSON.parse(localStorage.getItem(PACK.ls)||"null"); }catch(e){ return null; } }
+const nOk=()=>st.ok.reduce((s,x)=>s+x,0);
+function makeCode(){
+  if(nOk()<NQ) return "…";
+  const k=kk(), j=jj(), a=1+st.hints.reduce((s,x)=>s+x,0), b=Math.min(9,1+st.tries);
+  return PACK.prefix+"-"+String(k).padStart(2,"0")+String(j).padStart(2,"0")+a+b+"-"+Lt(k*7+j*3+a*11+b*5+h31(studentName)+PACK.c1)+Lt(h37(studentName)*11+(k*1009+j*31+a*7+b+PACK.c2)*13+3);
+}
+function parseNum(s){
+  /* Reads "0.545", "1,200", "4.2e-5", "3.01 x 10^23", "3.01×10⁻⁵", each with or without a unit typed after it ("24.0 Ω", "4.18 kJ", "25.0 g H2O", "80.5%"). */
+  s=String(s||"").trim().replace(/,/g,"").replace(/[\u2212\u2013]/g,"-");
+  const SUP={"\u2070":"0","\u00b9":"1","\u00b2":"2","\u00b3":"3","\u2074":"4","\u2075":"5","\u2076":"6","\u2077":"7","\u2078":"8","\u2079":"9","\u207b":"-","\u207a":"+"};
+  const m=s.match(/^([-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?)(?:\s*(?:x|\u00d7|\*|\u00b7)\s*10\s*(?:\^|\*\*)?\s*([-+]?\d+|[\u207a\u207b]?[\u2070\u00b9\u00b2\u00b3\u2074-\u2079]+))?\s*(?:[A-Za-z\u00b0\u00b5\u03a9\u03bc\u2126%][^0-9\s]*(?:\s+(?:[^0-9\s]+[0-9]*)+)*)?\s*$/i);
+  if(!m) return NaN;
+  return parseFloat(m[1]+(m[2]?"e"+m[2].replace(/[\u2070-\u207b\u00b2\u00b3\u00b9]/g,c=>SUP[c]||c):""));
+}
+
+/* ---------- picture: every square belongs to one of 12 groups; question n uncovers group n.
+   If the picture has a region map (1 to 12, Design's pictures: one color group each), that is the grouping.
+   If it has none, the squares are scattered into 12 groups. ---------- */
+const GROUP=(()=>{ const W=ART.w,H=ART.h,idx=[];
+  if(ART.region){ const g=[]; for(let y=0;y<H;y++) for(let x=0;x<W;x++) g.push(Math.min(NQ,Math.max(1,ART.region[y][x]))-1); return g; }
+  for(let i=0;i<0;i++); for(let i=0;i<W*H;i++) idx.push(i);
+  let s=20261215; const rnd=()=>{ s=(s*1103515245+12345)%2147483648; return s/2147483648; };
+  for(let i=idx.length-1;i>0;i--){ const r=Math.floor(rnd()*(i+1)); const t=idx[i]; idx[i]=idx[r]; idx[r]=t; }
+  const g=new Array(W*H); idx.forEach((cell,n)=>{ g[cell]=n%NQ; }); return g; })();
+function draw(fadeGroup,t,target){
+  const c=target||$("art"), g=c.getContext("2d"), W=ART.w, s=c.width/W;
+  for(let y=0;y<ART.h;y++) for(let x=0;x<W;x++){
+    const gr=GROUP[y*W+x], shown=st.ok[gr];
+    g.globalAlpha=1; g.fillStyle=LOCKED[(x+y)%2]; g.fillRect(x*s,y*s,s,s);
+    if(shown){ g.globalAlpha=(gr===fadeGroup)?t:1; g.fillStyle=ART.palette[ART.cells[y][x]]; g.fillRect(x*s,y*s,s,s); }
+    else { g.strokeStyle=LOCKED[2]; g.lineWidth=1; g.strokeRect(x*s+.5,y*s+.5,s-1,s-1); }
+  }
+  g.globalAlpha=1;
+}
+function reveal(groups){
+  const t0=performance.now(), dur=600;
+  (function step(now){ const t=Math.min(1,(now-t0)/dur); groups.forEach(gr=>draw(gr,t)); if(t<1) requestAnimationFrame(step); else draw(-1,1); })(t0);
+}
+function progress(){
+  const n=nOk(); $("barFill").style.width=(n/NQ*100)+"%";
+  $("who").textContent=studentName+" · "+n+" of "+NQ+" right";
+}
+
+/* ---------- question sets ---------- */
+function render(){
+  const S=SETS(); let h="";
+  S.forEach((set,si)=>{
+    h+=`<div class="card" id="set${si}"><div class="sethead"><span class="tag">Questions ${si*3+1} to ${si*3+3}</span><h2>${esc(set.t)}</h2></div><p style="margin:0">${set.story}</p><div class="eq">${set.eq}<small>${set.eqsub}</small>${set.mm?`<small class="mm">Molar masses (g/mol) &nbsp; ${set.mm}</small>`:""}</div>`;
+    set.qs.forEach((q,qi)=>{
+      const n=si*3+qi, id="a"+n, v=st.vals[id]||"", ok=st.ok[n];
+      h+=`<div class="q ${ok?"good":""}" id="q${n}"><label for="${id}"><b>${n+1}.</b> ${q.html}</label><div class="ans"><input type="text" inputmode="decimal" id="${id}" value="${esc(v)}" autocomplete="off" ${ok?"disabled":""}><span>${q.unit}</span><span class="mk" aria-hidden="true">${ok?"✓":""}</span></div></div>`;
+    });
+    h+=`<div class="btns"><button id="chk${si}">Check these three</button><button class="ghost" id="hb${si}">${st.hints[si]?"Hint is showing":"Show a hint"}</button></div><div class="fb" id="fb${si}" role="status" aria-live="polite"></div><div class="hint" id="hint${si}">${set.hint}</div></div>`;
+  });
+  $("sets").innerHTML=h; $("lead").textContent=PACK.lead;
+  S.forEach((set,si)=>{
+    if(st.hints[si]) $("hint"+si).style.display="block";
+    $("chk"+si).onclick=()=>check(si);
+    $("hb"+si).onclick=()=>{ st.hints[si]=1; $("hint"+si).style.display="block"; $("hb"+si).textContent="Hint is showing"; save(); };
+    if([0,1,2].every(qi=>st.ok[si*3+qi])){ $("chk"+si).disabled=true; $("hb"+si).disabled=true; }
+  });
+  $("sets").querySelectorAll("input").forEach(el=>{
+    el.addEventListener("input",()=>{ st.vals[el.id]=el.value; save(); });
+    el.addEventListener("keydown",e=>{ if(e.key==="Enter") check(Math.floor(+el.id.slice(1)/3)); });
+  });
+  progress(); if(nOk()>=NQ) showEnd(false);
+}
+function check(si){
+  const S=SETS()[si], fb=$("fb"+si); let bad=0, blank=0; const fresh=[];
+  S.qs.forEach((q,qi)=>{
+    const n=si*3+qi; if(st.ok[n]) return;
+    const el=$("a"+n), row=$("q"+n);
+    if(el.value.trim()===""){ blank++; row.className="q"; return; }
+    const v=parseNum(el.value), ok=!isNaN(v)&&Math.abs(v-q.ans)<=Math.abs(q.ans)*q.tol+1e-9*Math.abs(q.ans);
+    if(ok){ st.ok[n]=1; fresh.push(n); row.className="q good"; el.disabled=true; row.querySelector(".mk").textContent="✓"; }
+    else { bad++; row.className="q bad"; }
+  });
+  if(bad) st.tries++;
+  save(); progress();
+  if(fresh.length) reveal(fresh);
+  const left=[0,1,2].filter(qi=>!st.ok[si*3+qi]).length;
+  if(!left){ fb.className="fb yes"; fb.textContent="All three are right. More of the picture is showing."; $("chk"+si).disabled=true; $("hb"+si).disabled=true; }
+  else if(bad){ fb.className="fb no"; fb.textContent=(bad===1?"One answer is":bad+" answers are")+" not there yet. The box marked in red needs another look. Redo the math, then check again."+(fresh.length?" The right ones are saved.":""); if(bad>1) fb.textContent=fb.textContent.replace("The box marked in red needs","The boxes marked in red need"); }
+  else if(blank){ fb.className="fb "+(fresh.length?"yes":"no"); fb.textContent=fresh.length?"Saved. Fill in the rest of this set when you are ready.":"Type an answer in at least one box, then check."; }
+  if(nOk()>=NQ) showEnd(true);
+}
+function showEnd(scroll){
+  const hints=st.hints.reduce((s,x)=>s+x,0), d=$("done");
+  d.innerHTML=`<span class="tag">All 12 right</span><h2 style="margin-top:10px">The whole picture is showing.</h2>
+  <canvas id="artBig" class="bigpic" width="512" height="512" role="img" aria-label="The finished pixel art picture"></canvas>
+  <p style="margin-top:6px">Give your teacher this completion code with your name.</p>
+  <div class="code" id="code">${makeCode()}</div>
+  <table class="sum"><tr><td>Name</td><td><b>${esc(studentName)}</b></td></tr><tr><td>Hints opened</td><td><b>${hints}</b></td></tr><tr><td>Checks with a wrong answer</td><td><b>${st.tries}</b></td></tr></table>
+  <p class="mute" style="margin-top:12px">The completion code only matches the name typed at the start.</p>
+  <div class="btns" style="justify-content:center"><button class="ghost" id="btnAgain">Start over with a new name</button></div>`;
+  d.style.display="block"; $("leadCard").style.display="none"; draw(-1,1,$("artBig"));
+  $("btnAgain").onclick=()=>{ if(!window.__again){ window.__again=1; $("btnAgain").textContent="Press again to erase this run"; return; }
+    try{ localStorage.removeItem(PACK.ls); }catch(e){} location.reload(); };
+  if(scroll) d.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+/* ---------- start ---------- */
+function begin(){ $("start").style.display="none"; $("work").style.display="grid"; draw(-1,1); render(); }
+$("btnStart").onclick=()=>{
+  const n=$("inName").value.trim().replace(/\s+/g," ");
+  if(n.length<3||!/\s/.test(n)){ $("nameMsg").textContent="Type your first and last name."; return; }
+  studentName=n; st={ok:Array(NQ).fill(0),tries:0,hints:[0,0,0,0],vals:{}}; save(); begin();
+};
+$("inName").addEventListener("keydown",e=>{ if(e.key==="Enter") $("btnStart").click(); });
+(function(){ const s=load(); if(s&&s.studentName&&s.st&&Array.isArray(s.st.ok)&&s.st.ok.length===NQ){
+  $("resName").textContent=s.studentName; $("resume").style.display="block"; $("nameRow").style.display="none";
+  $("btnResume").onclick=()=>{ studentName=s.studentName; st=s.st; begin(); };
+  $("btnNew").onclick=()=>{ $("resume").style.display="none"; $("nameRow").style.display="flex"; $("inName").focus(); };
+} })();
+/* a pack may set its own start note and answer line (whole number answers, no calculator) */
+if(PACK.note)$("startNote").textContent=PACK.note; if(PACK.answerLine)$("answerLine").textContent=PACK.answerLine;
+</script>
+</body>
+</html>

@@ -192,6 +192,15 @@ const LABS=[
      K2=[1800,2200,2600,3000][c], vr=[11,11.5,12,12.5][e], Ff=[180,200,220,240,260][i], t1=[40,45,50,55][e], P2=[350,400][h], PE=M*9.8*H, KE=0.5*M*vr*vr,
      s3=x=>Number(x.toPrecision(3)).toLocaleString("en-US");
    return "Opened all five locks with "+(a-1)+(a===2?" hint":" hints")+" and "+(b-1)+(b>=9?"+":"")+(b===2?" extra try":" extra tries")+". Givens: rider and sled "+M+".0 kg, hill "+H+".0 m, real speed "+vr.toFixed(1)+" m/s, friction "+Ff+" N. Answers: lock 1: "+s3(PE)+" J, "+s3(E2/(ms*9.8))+" m; lock 2: "+s3(0.5*M*v1*v1)+" J, "+s3(Math.sqrt(2*K2/M))+" m/s; lock 3: "+s3(Math.sqrt(19.6*H))+" m/s, "+s3(Math.sqrt(9.8*H))+" m/s; lock 4: "+s3(PE-KE)+" J, "+s3(KE/Ff)+" m; lock 5: "+s3(PE/t1)+" W, "+s3(PE/P2)+" s."; }},
+ {lab:"Valentine's Day Science Escape Room", re:/^ESCV-(\d{2})(\d{2})([1-9])([1-9])-([A-Z])([A-Z])$/, f(m,name){
+   const k=+m[1], j=+m[2], a=+m[3], b=+m[4]; if(k!==h31(name)%10||j!==h37(name)%16) return null;
+   if(L(k*7+j*3+a*11+b*5+h31(name)+163)!==m[5] || L2(name,k*1009+j*31+a*7+b+2317)!==m[6]) return null;
+   const i=k%5, h=k<5?0:1, c=j%4, e=Math.floor(j/4), per=[6,8,9,12][c], bc=[23,27,31,34,38][i], d=[4,5,6,7][e], choc=per*bc+e+2, cards=h?bc-d:bc+d, bx=Math.min(bc,cards),
+     nC=[0.15,0.2,0.25,0.3,0.35][i], nB=[0.24,0.36,0.48,0.6][c], mC=[25,30,35,40,45][i],
+     mB=[[[23.0,24.6,26.2,27.9],[27.5,29.5,31.5,33.5],[32.1,34.4,36.7,39.0],[36.7,39.4,42.0,44.6],[41.3,44.3,47.2,50.2]],[[39.4,41.0,42.6,44.3],[47.2,49.2,51.2,53.1],[55.1,57.4,59.7,62.0],[63.0,65.6,68.2,70.8],[70.8,73.8,76.7,79.7]]][h][i][e],
+     xB=mB/84.01, xC=mC/192.12, bl=xB/3<xC, used=bl?xB/3*192.12:3*xC*84.01, left=(bl?mC:mB)-used, lim=bl?"baking soda":"citric acid", exc=bl?"citric acid":"baking soda",
+     s3=x=>Number(x.toPrecision(3)).toLocaleString("en-US");
+   return "Opened all five locks with "+(a-1)+(a===2?" hint":" hints")+" and "+(b-1)+(b>=9?"+":"")+(b===2?" extra try":" extra tries")+". Givens: "+choc+" chocolates, "+per+" per box, "+cards+" cards; batch "+mB.toFixed(1)+" g baking soda and "+mC.toFixed(1)+" g citric acid. Answers: lock 1: "+bx+" boxes, "+(choc-per*bx)+" chocolates; lock 2: "+s3(3*nC)+" mol, "+s3(nB/3)+" mol; lock 3: "+lim+", "+s3(Math.min(xB,3*xC)*44.01)+" g; lock 4: "+s3(used)+" g of "+exc+" react, "+s3(left)+" g left; lock 5: "+s3(bl?left/192.12*3*84.01:left/84.01/3*192.12)+" g more "+lim+", "+s3((bl?3*xC:xB)*44.01)+" g."; }},
 
  {lab:"Harbor Ramp", re:/^RAMP-(\d{2})(\d{2})([1-9])([1-9])-([A-Z])([A-Z])$/, f(m,name){
    const k=+m[1], j=+m[2], a=+m[3], b=+m[4]; if(k!==h31(name)%10||j!==h37(name)%16) return null;

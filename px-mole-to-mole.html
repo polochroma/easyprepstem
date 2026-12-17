@@ -39,6 +39,7 @@ canvas{display:block;width:100%;height:auto;border-radius:8px;image-rendering:pi
 .sets{display:grid;gap:14px}
 .sethead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
 .tag{background:var(--navy);color:var(--gold);border-radius:999px;padding:3px 12px;font-size:14px;font-weight:700;white-space:nowrap}
+.eq small.mm{margin-top:5px;padding-top:5px;border-top:1px dashed var(--line);color:var(--ink);font-weight:600}
 .eq{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:9px 13px;margin:8px 0 6px;font-weight:600}
 .eq small{display:block;color:var(--mute);font-weight:500}
 .q{display:grid;grid-template-columns:1fr auto;gap:8px 14px;align-items:center;padding:10px 0;border-top:1.5px solid var(--line)}
@@ -77,9 +78,9 @@ footer{color:#c9cfe4;font-size:14px;text-align:center;padding:0 16px 22px}
     <div class="lines">
       <p>A picture is hidden under the gray squares.</p>
       <p>Each right answer fills in part of it.</p>
-      <p>Answer all twelve to see the whole picture and get your finish code.</p>
+      <p>Answer all twelve to see the whole picture and get your completion code.</p>
     </div>
-    <p class="mute">Your numbers come from your name, so type it the same way every time. You need a calculator. Give answers to three significant figures.</p>
+    <p class="mute" id="startNote">Your numbers come from your name, so type it the same way every time. You need a calculator. Give answers to three significant figures.</p>
     <div id="resume" style="display:none"><p><b id="resName"></b> has a practice in progress on this device.</p><div class="row"><button id="btnResume">Continue</button><button class="ghost" id="btnNew">I am someone else</button></div></div>
     <div class="row" id="nameRow"><input id="inName" type="text" placeholder="First and last name" autocomplete="off" maxlength="40" aria-label="Your first and last name"><button id="btnStart">Start</button></div>
     <p id="nameMsg" class="mute" style="margin-top:8px"></p>
@@ -92,7 +93,7 @@ footer{color:#c9cfe4;font-size:14px;text-align:center;padding:0 16px 22px}
     </div>
     <div>
       <div class="card done" id="done" style="margin-bottom:14px"></div>
-      <div class="card" id="leadCard" style="margin-bottom:14px"><p id="lead"></p><p style="margin:0"><b>Give answers to three significant figures.</b></p></div>
+      <div class="card" id="leadCard" style="margin-bottom:14px"><p id="lead"></p><p style="margin:0"><b id="answerLine">Give answers to three significant figures.</b></p></div>
       <div class="sets" id="sets"></div>
     </div>
   </section>
@@ -219,7 +220,7 @@ function progress(){
 function render(){
   const S=SETS(); let h="";
   S.forEach((set,si)=>{
-    h+=`<div class="card" id="set${si}"><div class="sethead"><span class="tag">Questions ${si*3+1} to ${si*3+3}</span><h2>${esc(set.t)}</h2></div><p style="margin:0">${set.story}</p><div class="eq">${set.eq}<small>${set.eqsub}</small></div>`;
+    h+=`<div class="card" id="set${si}"><div class="sethead"><span class="tag">Questions ${si*3+1} to ${si*3+3}</span><h2>${esc(set.t)}</h2></div><p style="margin:0">${set.story}</p><div class="eq">${set.eq}<small>${set.eqsub}</small>${set.mm?`<small class="mm">Molar masses (g/mol) &nbsp; ${set.mm}</small>`:""}</div>`;
     set.qs.forEach((q,qi)=>{
       const n=si*3+qi, id="a"+n, v=st.vals[id]||"", ok=st.ok[n];
       h+=`<div class="q ${ok?"good":""}" id="q${n}"><label for="${id}"><b>${n+1}.</b> ${q.html}</label><div class="ans"><input type="text" inputmode="decimal" id="${id}" value="${esc(v)}" autocomplete="off" ${ok?"disabled":""}><span>${q.unit}</span><span class="mk" aria-hidden="true">${ok?"✓":""}</span></div></div>`;
@@ -245,7 +246,7 @@ function check(si){
     const n=si*3+qi; if(st.ok[n]) return;
     const el=$("a"+n), row=$("q"+n);
     if(el.value.trim()===""){ blank++; row.className="q"; return; }
-    const v=parseNum(el.value), ok=!isNaN(v)&&Math.abs(v-q.ans)<=Math.abs(q.ans)*q.tol+1e-9;
+    const v=parseNum(el.value), ok=!isNaN(v)&&Math.abs(v-q.ans)<=Math.abs(q.ans)*q.tol+1e-9*Math.abs(q.ans);
     if(ok){ st.ok[n]=1; fresh.push(n); row.className="q good"; el.disabled=true; row.querySelector(".mk").textContent="✓"; }
     else { bad++; row.className="q bad"; }
   });
@@ -262,10 +263,10 @@ function showEnd(scroll){
   const hints=st.hints.reduce((s,x)=>s+x,0), d=$("done");
   d.innerHTML=`<span class="tag">All 12 right</span><h2 style="margin-top:10px">The whole picture is showing.</h2>
   <canvas id="artBig" class="bigpic" width="512" height="512" role="img" aria-label="The finished pixel art picture"></canvas>
-  <p style="margin-top:6px">Give your teacher this code with your name.</p>
+  <p style="margin-top:6px">Give your teacher this completion code with your name.</p>
   <div class="code" id="code">${makeCode()}</div>
   <table class="sum"><tr><td>Name</td><td><b>${esc(studentName)}</b></td></tr><tr><td>Hints opened</td><td><b>${hints}</b></td></tr><tr><td>Checks with a wrong answer</td><td><b>${st.tries}</b></td></tr></table>
-  <p class="mute" style="margin-top:12px">The code only matches the name typed at the start.</p>
+  <p class="mute" style="margin-top:12px">The completion code only matches the name typed at the start.</p>
   <div class="btns" style="justify-content:center"><button class="ghost" id="btnAgain">Start over with a new name</button></div>`;
   d.style.display="block"; $("leadCard").style.display="none"; draw(-1,1,$("artBig"));
   $("btnAgain").onclick=()=>{ if(!window.__again){ window.__again=1; $("btnAgain").textContent="Press again to erase this run"; return; }
@@ -286,6 +287,8 @@ $("inName").addEventListener("keydown",e=>{ if(e.key==="Enter") $("btnStart").cl
   $("btnResume").onclick=()=>{ studentName=s.studentName; st=s.st; begin(); };
   $("btnNew").onclick=()=>{ $("resume").style.display="none"; $("nameRow").style.display="flex"; $("inName").focus(); };
 } })();
+/* a pack may set its own start note and answer line (whole number answers, no calculator) */
+if(PACK.note)$("startNote").textContent=PACK.note; if(PACK.answerLine)$("answerLine").textContent=PACK.answerLine;
 </script>
 </body>
 </html>

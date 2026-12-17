@@ -180,9 +180,12 @@ function makeCode(){
   return PACK.prefix+"-"+String(k).padStart(2,"0")+String(j).padStart(2,"0")+a+b+"-"+Lt(k*7+j*3+a*11+b*5+h31(studentName)+PACK.c1)+Lt(h37(studentName)*11+(k*1009+j*31+a*7+b+PACK.c2)*13+3);
 }
 function parseNum(s){
-  s=String(s||"").trim().replace(/,/g,"").replace(/\s*(mol|g|l|ml|m|k|atm|kpa|j|v|a|ohm|ohms|%)\.?$/i,"").trim();
-  if(!/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(s)) return NaN;
-  return parseFloat(s);
+  /* Reads "0.545", "1,200", "4.2e-5", "3.01 x 10^23", "3.01×10⁻⁵", each with or without a unit typed after it ("24.0 Ω", "4.18 kJ", "25.0 g H2O", "80.5%"). */
+  s=String(s||"").trim().replace(/,/g,"").replace(/[\u2212\u2013]/g,"-");
+  const SUP={"\u2070":"0","\u00b9":"1","\u00b2":"2","\u00b3":"3","\u2074":"4","\u2075":"5","\u2076":"6","\u2077":"7","\u2078":"8","\u2079":"9","\u207b":"-","\u207a":"+"};
+  const m=s.match(/^([-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?)(?:\s*(?:x|\u00d7|\*|\u00b7)\s*10\s*(?:\^|\*\*)?\s*([-+]?\d+|[\u207a\u207b]?[\u2070\u00b9\u00b2\u00b3\u2074-\u2079]+))?\s*(?:[A-Za-z\u00b0\u00b5\u03a9\u03bc\u2126%][^0-9\s]*(?:\s+(?:[^0-9\s]+[0-9]*)+)*)?\s*$/i);
+  if(!m) return NaN;
+  return parseFloat(m[1]+(m[2]?"e"+m[2].replace(/[\u2070-\u207b\u00b2\u00b3\u00b9]/g,c=>SUP[c]||c):""));
 }
 
 /* ---------- picture: every square belongs to one of 12 groups; question n uncovers group n.

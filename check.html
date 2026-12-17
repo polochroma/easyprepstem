@@ -257,6 +257,13 @@ const LABS=[
      xB=mB/84.01, xC=mC/192.12, bl=xB/3<xC, used=bl?xB/3*192.12:3*xC*84.01, left=(bl?mC:mB)-used, lim=bl?"baking soda":"citric acid", exc=bl?"citric acid":"baking soda",
      s3=x=>Number(x.toPrecision(3)).toLocaleString("en-US");
    return "Opened all five locks with "+(a-1)+(a===2?" hint":" hints")+" and "+(b-1)+(b>=9?"+":"")+(b===2?" extra try":" extra tries")+". Givens: "+choc+" chocolates, "+per+" per box, "+cards+" cards; batch "+mB.toFixed(1)+" g baking soda and "+mC.toFixed(1)+" g citric acid. Answers: lock 1: "+bx+" boxes, "+(choc-per*bx)+" chocolates; lock 2: "+s3(3*nC)+" mol, "+s3(nB/3)+" mol; lock 3: "+lim+", "+s3(Math.min(xB,3*xC)*44.01)+" g; lock 4: "+s3(used)+" g of "+exc+" react, "+s3(left)+" g left; lock 5: "+s3(bl?left/192.12*3*84.01:left/84.01/3*192.12)+" g more "+lim+", "+s3((bl?3*xC:xB)*44.01)+" g."; }},
+ {lab:"Electricity Escape Room", re:/^ESCC-(\d{2})(\d{2})([1-9])([1-9])-([A-Z])([A-Z])$/, f(m,name){
+   const k=+m[1], j=+m[2], a=+m[3], b=+m[4]; if(k!==h31(name)%10||j!==h37(name)%16) return null;
+   if(L(k*7+j*3+a*11+b*5+h31(name)+173)!==m[5] || L2(name,k*1009+j*31+a*7+b+2410)!==m[6]) return null;
+   const i=k%5, h=k<5?0:1, c=j%4, e=Math.floor(j/4), q1=[18,24,30,36,42][i], t1=[4,5,6,8][c], I1=[0.25,0.4][h], t2=[30,45,60,90][e], V2=[6,9,12,24][c], R2=[15,20,25,30,40][i], I2=[1.5,2,2.5,3][e],
+     Rs=[4,5,6,8,10][i]+[12,15,18,20][c]+[6,9][h], V3=[9,12,18,24][e], P1=[20,30,40,60,80][i], P2=[40,60,120,240][c], V4=[12,24][h], Rp=P1*P2/(P1+P2), I5=[0.5,0.75,1.25,1.5][e], W5=[60,75,100,150,200][i], h5=[2,3,4,5][c],
+     s3=x=>Number(x.toPrecision(3)).toLocaleString("en-US");
+   return "Opened all five locks with "+(a-1)+(a===2?" hint":" hints")+" and "+(b-1)+(b>=9?"+":"")+(b===2?" extra try":" extra tries")+". Givens: "+q1+" C in "+t1+" s; "+V2+" V across "+R2+" Ω; series battery "+V3+" V; parallel lamps "+P1+" Ω and "+P2+" Ω on "+V4+" V. Answers: lock 1: "+s3(q1/t1)+" A, "+s3(I1*t2)+" C; lock 2: "+s3(V2/R2)+" A, "+s3(120/I2)+" Ω; lock 3: "+s3(Rs)+" Ω, "+s3(V3/Rs)+" A; lock 4: "+s3(Rp)+" Ω, "+s3(V4/Rp)+" A; lock 5: "+s3(120*I5)+" W, "+s3(W5*h5/1000)+" kWh."; }},
 
  {lab:"Harbor Ramp", re:/^RAMP-(\d{2})(\d{2})([1-9])([1-9])-([A-Z])([A-Z])$/, f(m,name){
    const k=+m[1], j=+m[2], a=+m[3], b=+m[4]; if(k!==h31(name)%10||j!==h37(name)%16) return null;

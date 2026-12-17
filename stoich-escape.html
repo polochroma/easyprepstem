@@ -75,8 +75,7 @@ footer{color:#c9cfe4;font-size:14px;text-align:center;padding:0 16px 22px}
   <section id="start" class="card">
     <h1>The lamp is dark. Your boat cannot leave yet.</h1>
     <p>More than a hundred years ago, many harbor lights burned <b>acetylene</b>, a gas made by dripping water onto gray lumps of <b>calcium carbide</b>. Tonight the old lamp room at the end of the pier is shut behind <b>five locks</b>, and the harbor is dark.</p>
-    <p>What do you notice about how that lamp makes its own fuel? What do you wonder about how much carbide a night of light would take?</p>
-    <p>Each lock opens with stoichiometry. Each lock you open lights up one part of the harbor picture. Open all five to get your escape code.</p>
+    <p>Light the lamp so your boat can leave. Each lock opens with stoichiometry, and each lock you open lights up one part of the harbor picture. Open all five to get your completion code.</p>
     <ul class="steps"><li>1 Mole ratio</li><li>2 Grams and moles</li><li>3 Limiting reactant</li><li>4 Theoretical yield</li><li>5 Percent yield</li></ul>
     <p class="mute">Your numbers come from your name, so type it the same way every time. You need a calculator.</p>
     <div id="resume" style="display:none"><p><b id="resName"></b> has a room in progress on this device.</p><div class="row"><button id="btnResume">Continue</button><button class="ghost" id="btnNew">I am someone else</button></div></div>
@@ -252,16 +251,16 @@ function check(){
   chips(); reveal(i+1);
   $("btnCheck").disabled=true; $("btnHint").disabled=true;
   $("panel").querySelectorAll("input,select").forEach(el=>el.disabled=true);
-  const b=document.createElement("button"); b.textContent=i<4?"Go to lock "+(i+2):"See your escape code"; b.id="btnNext"; b.onclick=showLock;
+  const b=document.createElement("button"); b.textContent=i<4?"Go to lock "+(i+2):"See your completion code"; b.id="btnNext"; b.onclick=showLock;
   $("panel").querySelector(".btns").appendChild(b); b.focus();
 }
 function showEnd(){
   const hints=st.hints.reduce((s,x)=>s+x,0);
   $("panel").innerHTML=`<div class="done"><span class="tag">All 5 locks open</span><h2 style="margin-top:10px">The harbor light will burn all night.</h2>
-  <p>You worked from a mole ratio all the way to a percent yield. Give your teacher this code with your name.</p>
+  <p>You worked from a mole ratio all the way to a percent yield. Give your teacher this completion code with your name.</p>
   <div class="code" id="code">${makeCode()}</div>
   <table class="sum"><tr><td>Name</td><td><b>${esc(studentName)}</b></td></tr><tr><td>Hints opened</td><td><b>${hints}</b></td></tr><tr><td>Extra tries</td><td><b>${st.tries}</b></td></tr></table>
-  <p class="mute" style="margin-top:12px">The code only matches the name typed at the start.</p>
+  <p class="mute" style="margin-top:12px">The completion code only matches the name typed at the start.</p>
   <div class="btns" style="justify-content:center"><button class="ghost" id="btnAgain">Start over with a new name</button></div></div>`;
   $("btnAgain").onclick=()=>{ if(!window.__again){ window.__again=1; $("btnAgain").textContent="Press again to erase this run"; return; }
     try{ localStorage.removeItem(LS); }catch(e){} location.reload(); };

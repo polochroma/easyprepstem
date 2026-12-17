@@ -271,6 +271,13 @@ const LABS=[
      Va=[10,15,20,25,30][i], Mh=[0.1,0.12,0.15,0.2][c], Mb=[0.2,0.25][h], Vb=[15.2,16,16.8,17.6][e], L5=[0.25,0.4,0.5,0.75,0.8][i], M5=[0.02,0.04,0.05,0.08][c], n5=[0.015,0.024,0.036,0.05][e],
      s3=x=>Number(x.toPrecision(3)).toLocaleString("en-US",{maximumSignificantDigits:3}), p2=x=>x.toFixed(2);
    return "Opened all five locks with "+(a-1)+(a===2?" hint":" hints")+" and "+(b-1)+(b>=9?"+":"")+(b===2?" extra try":" extra tries")+". Givens: blue bush [H+] "+m1.toFixed(2)+" × 10^-6 M; pink bush [H+] "+m2.toFixed(2)+" × 10^-7 M; "+s3(Va)+" mL of "+s3(Mh)+" M HCl with "+s3(Mb)+" M NaOH. Answers: lock 1: pH "+p2(6-lg(m1))+", pH "+p2(7-lg(m2))+"; lock 2: "+s3(Math.pow(10,d))+" times, pH "+p2(-lg(Ma))+"; lock 3: pOH "+p2(6-lg(m3))+", pH "+p2(11+lg(m4))+"; lock 4: "+s3(Va*Mh/Mb)+" mL, "+s3(Vb*0.5/10)+" M; lock 5: "+s3(L5*M5)+" mol, "+s3(n5/2*74.1)+" g."; }},
+ {lab:"Mole Conversions Escape Room", re:/^ESCM-(\d{2})(\d{2})([1-9])([1-9])-([A-Z])([A-Z])$/, f(m,name){
+   const k=+m[1], j=+m[2], a=+m[3], b=+m[4]; if(k!==h31(name)%10||j!==h37(name)%16) return null;
+   if(L(k*7+j*3+a*11+b*5+h31(name)+193)!==m[5] || L2(name,k*1009+j*31+a*7+b+2609)!==m[6]) return null;
+   const i=k%5, h=k<5?0:1, c=j%4, e=Math.floor(j/4), ms=[1.25,2,2.5,4,5][i], box=[5,10,15,20][c], mil=[2,2.5,4,5][e], cA=["H2O","CO2","NH3","CH4","NaCl"][i], mA=[18.016,44.01,17.034,16.042,58.44][i], cB=["CaCO3","C6H12O6","Mg(OH)2","Al2O3"][c], mB=[100.09,180.156,58.326,101.96][c],
+     g3=[25,40,54,75][e], n3=[0.25,0.4,0.75,1.25,1.5][i], n4=[0.5,1.5,2,2.5][c], p4=[1.2,3.01,4.52,9.03][e], m5=[9,18,27,36,45][i], p5=[1.5,3][h], NA=6.022e23,
+     s3=x=>Number(x.toPrecision(3)).toLocaleString("en-US",{maximumSignificantDigits:3}), sci=x=>{const p=x.toExponential(2).split("e"); return p[0]+" × 10^"+(+p[1]);};
+   return "Opened all five locks with "+(a-1)+(a===2?" hint":" hints")+" and "+(b-1)+(b>=9?"+":"")+(b===2?" extra try":" extra tries")+". Givens: "+ms.toFixed(2)+" g per chunk, "+box+" kg bag; "+cA+" and "+cB+"; "+g3+" g NaCl; "+m5+" g water. Answers: lock 1: "+s3(box*1000/ms)+" chunks, "+s3(mil*1e6*ms/1000)+" kg; lock 2: "+mA.toFixed(2)+", "+mB.toFixed(2)+" g/mol; lock 3: "+s3(g3/58.44)+" mol, "+s3(n3*342.3)+" g; lock 4: "+sci(n4*NA)+" molecules, "+s3(p4*1e23/NA)+" mol; lock 5: "+sci(m5/18.02*NA)+" molecules, "+s3(p5*1e23/NA*44.01)+" g."; }},
 
  {lab:"Harbor Ramp", re:/^RAMP-(\d{2})(\d{2})([1-9])([1-9])-([A-Z])([A-Z])$/, f(m,name){
    const k=+m[1], j=+m[2], a=+m[3], b=+m[4]; if(k!==h31(name)%10||j!==h37(name)%16) return null;

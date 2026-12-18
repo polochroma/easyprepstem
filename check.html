@@ -310,6 +310,16 @@ const LABS=[
      g3=[25,40,54,75][e], n3=[0.25,0.4,0.75,1.25,1.5][i], n4=[0.5,1.5,2,2.5][c], p4=[1.2,3.01,4.52,9.03][e], m5=[9,18,27,36,45][i], p5=[1.5,3][h], NA=6.022e23,
      s3=x=>Number(x.toPrecision(3)).toLocaleString("en-US",{maximumSignificantDigits:3}), sci=x=>{const p=x.toExponential(2).split("e"); return p[0]+" × 10^"+(+p[1]);};
    return "Opened all five locks with "+(a-1)+(a===2?" hint":" hints")+" and "+(b-1)+(b>=9?"+":"")+(b===2?" extra try":" extra tries")+". Givens: "+ms.toFixed(2)+" g per chunk, "+box+" kg bag; "+cA+" and "+cB+"; "+g3+" g NaCl; "+m5+" g water. Answers: lock 1: "+s3(box*1000/ms)+" chunks, "+s3(mil*1e6*ms/1000)+" kg; lock 2: "+mA.toFixed(2)+", "+mB.toFixed(2)+" g/mol; lock 3: "+s3(g3/58.44)+" mol, "+s3(n3*342.3)+" g; lock 4: "+sci(n4*NA)+" molecules, "+s3(p4*1e23/NA)+" mol; lock 5: "+sci(m5/18.02*NA)+" molecules, "+s3(p5*1e23/NA*44.01)+" g."; }},
+ {lab:"Specific Heat Escape Room", re:/^ESCH-(\d{2})(\d{2})([1-9])([1-9])-([A-Z])([A-Z])$/, f(m,name){
+   const k=+m[1], j=+m[2], a=+m[3], b=+m[4]; if(k!==h31(name)%10||j!==h37(name)%16) return null;
+   if(L(k*7+j*3+a*11+b*5+h31(name)+197)!==m[5] || L2(name,k*1009+j*31+a*7+b+2707)!==m[6]) return null;
+   const i=k%5, h=k<5?0:1, c=j%4, e=Math.floor(j/4), r3=x=>Number(x.toPrecision(3)),
+     m1=[150,200,250,300,400][i], Ti=[24,26][h], dT=[8,10,12,15][c], m2=[100,125,150,200][c], q2=[1500,2000,2500,3000][e],
+     m3=[800,900,1200,1500,2000][i], dT3=[12,15,18,20][e], q3=r3(m3*0.897*dT3), q3b=[5000,6000,7500,9000][c], dT3b=[10,12][h],
+     mw=[60,100][h], m4=[100,150,200,250][c], Th=[50,55,60,65][e], Tw=22, Tf4=Math.round((m4*0.449*Th+mw*4.18*Tw)/(m4*0.449+mw*4.18)*10)/10, qw=mw*4.18*(Tf4-Tw),
+     q5=[5,6,7.5,8,10][i], mb=[250,300,400,500][c], Ti5=[18,20][h], mh=[250,300,400,500][e], mc=[100,150,200,250,300][i],
+     rh=(x,d)=>{const p=Math.pow(10,d);return Math.round(x*p+1e-7)/p;}, s3=x=>rh(x,2-Math.floor(Math.log10(Math.abs(x)))).toLocaleString("en-US",{maximumSignificantDigits:3}), t1=x=>rh(x,1).toFixed(1);
+   return "Opened all five locks with "+(a-1)+(a===2?" hint":" hints")+" and "+(b-1)+(b>=9?"+":"")+(b===2?" extra try":" extra tries")+". Givens: "+m1+" g warmed "+t1(Ti)+" to "+t1(Ti+dT)+" °C; "+q2+" J into "+m2+" g; stake "+m4+" g at "+t1(Th)+" °C into "+mw+" g of water, final "+t1(Tf4)+" °C. Answers: lock 1: "+s3(m1*4.18*dT)+" J, "+s3(m1*0.83*dT)+" J; lock 2: "+s3(q2/(m2*0.83))+" °C, "+s3(q2/(m2*4.18))+" °C; lock 3: "+s3(q3/(m3*dT3))+" J/(g·°C), "+s3(q3b/(4.18*dT3b))+" g; lock 4: "+s3(qw)+" J, "+s3(qw/(m4*(Th-Tf4)))+" J/(g·°C); lock 5: "+t1(Ti5+q5*1000/(mb*4.18))+" °C, "+t1((mh*38+mc*5)/(mh+mc))+" °C."; }},
 
  {lab:"Harbor Ramp", re:/^RAMP-(\d{2})(\d{2})([1-9])([1-9])-([A-Z])([A-Z])$/, f(m,name){
    const k=+m[1], j=+m[2], a=+m[3], b=+m[4]; if(k!==h31(name)%10||j!==h37(name)%16) return null;

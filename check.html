@@ -328,6 +328,16 @@ const LABS=[
      q5=[5,6,7.5,8,10][i], mb=[250,300,400,500][c], Ti5=[18,20][h], mh=[250,300,400,500][e], mc=[100,150,200,250,300][i],
      rh=(x,d)=>{const p=Math.pow(10,d);return Math.round(x*p+1e-7)/p;}, s3=x=>rh(x,2-Math.floor(Math.log10(Math.abs(x)))).toLocaleString("en-US",{maximumSignificantDigits:3}), t1=x=>rh(x,1).toFixed(1);
    return "Opened all five locks with "+(a-1)+(a===2?" hint":" hints")+" and "+(b-1)+(b>=9?"+":"")+(b===2?" extra try":" extra tries")+". Givens: "+m1+" g warmed "+t1(Ti)+" to "+t1(Ti+dT)+" °C; "+q2+" J into "+m2+" g; stake "+m4+" g at "+t1(Th)+" °C into "+mw+" g of water, final "+t1(Tf4)+" °C. Answers: lock 1: "+s3(m1*4.18*dT)+" J, "+s3(m1*0.83*dT)+" J; lock 2: "+s3(q2/(m2*0.83))+" °C, "+s3(q2/(m2*4.18))+" °C; lock 3: "+s3(q3/(m3*dT3))+" J/(g·°C), "+s3(q3b/(4.18*dT3b))+" g; lock 4: "+s3(qw)+" J, "+s3(qw/(m4*(Th-Tf4)))+" J/(g·°C); lock 5: "+t1(Ti5+q5*1000/(mb*4.18))+" °C, "+t1((mh*38+mc*5)/(mh+mc))+" °C."; }},
+ {lab:"Molarity Escape Room", re:/^ESCL-(\d{2})(\d{2})([1-9])([1-9])-([A-Z])([A-Z])$/, f(m,name){
+   const k=+m[1], j=+m[2], a=+m[3], b=+m[4]; if(k!==h31(name)%10||j!==h37(name)%16) return null;
+   if(L(k*7+j*3+a*11+b*5+h31(name)+200)!==m[5] || L2(name,k*1009+j*31+a*7+b+2803)!==m[6]) return null;
+   const i=k%5, h=k<5?0:1, c=j%4, e=Math.floor(j/4), MS=342.3, MN=58.44,
+     m1=[17.1,25.7,34.2,51.3,68.5][i], ms1=[2.92,5.84,8.77,11.7][c], n2=[0.15,0.2,0.25,0.3][e], V2=[0.5,0.75,1,1.25,1.5][i], n2b=[0.025,0.04,0.05,0.075][c], V2b=[200,250][h],
+     M3=[0.25,0.4,0.5,0.8][e], V3=[250,500][h], V3b=[0.5,1,1.5,2,2.5][i], M3b=[0.1,0.15,0.2,0.25][c],
+     M4=[1,1.5,2,2.5][e], V4=[25,50,75,100,125][i], V4f=[250,500][h], M4b=[1,1.25,2,2.5][c], V4bf=[300,600][h],
+     m5=[20,30,40,50,60][i], V5=[250,400,500,750][c], V5b=[50,100][h], M5b=[1,1.2,1.5,2][e],
+     rh=(x,d)=>{const p=Math.pow(10,d);return Math.round(x*p+1e-7)/p;}, s3=x=>{const d=2-Math.floor(Math.log10(Math.abs(x)));return rh(x,d).toFixed(Math.max(0,d));};
+   return "Opened all five locks with "+(a-1)+(a===2?" hint":" hints")+" and "+(b-1)+(b>=9?"+":"")+(b===2?" extra try":" extra tries")+". Givens: "+s3(m1)+" g of sugar and "+s3(ms1)+" g of salt; "+s3(n2)+" mol in "+s3(V2)+" L; "+s3(V4)+" mL of "+s3(M4)+" M syrup diluted to "+V4f+" mL; "+s3(m5)+" g of sugar in "+V5+" mL. Answers: lock 1: "+s3(m1/MS)+" mol, "+s3(ms1/MN)+" mol; lock 2: "+s3(n2/V2)+" M, "+s3(n2b/(V2b/1000))+" M; lock 3: "+s3(M3*V3/1000)+" mol, "+s3(M3b*V3b*MS)+" g; lock 4: "+s3(M4*V4/V4f)+" M, "+s3(0.25*V4bf/M4b)+" mL; lock 5: "+s3(m5/MS/(V5/1000))+" M, "+s3(M5b*V5b/0.25-V5b)+" mL."; }},
 
  {lab:"Harbor Ramp", re:/^RAMP-(\d{2})(\d{2})([1-9])([1-9])-([A-Z])([A-Z])$/, f(m,name){
    const k=+m[1], j=+m[2], a=+m[3], b=+m[4]; if(k!==h31(name)%10||j!==h37(name)%16) return null;

@@ -328,7 +328,7 @@ const LABS=[
    return "Opened all five locks with "+(a-1)+(a===2?" hint":" hints")+" and "+(b-1)+(b>=9?"+":"")+(b===2?" extra try":" extra tries")+". Givens: "+ms.toFixed(2)+" g per chunk, "+box+" kg bag; "+cA+" and "+cB+"; "+g3+" g NaCl; "+m5+" g water. Answers: lock 1: "+s3(box*1000/ms)+" chunks, "+s3(mil*1e6*ms/1000)+" kg; lock 2: "+mA.toFixed(2)+", "+mB.toFixed(2)+" g/mol; lock 3: "+s3(g3/58.44)+" mol, "+s3(n3*342.3)+" g; lock 4: "+sci(n4*NA)+" molecules, "+s3(p4*1e23/NA)+" mol; lock 5: "+sci(m5/18.02*NA)+" molecules, "+s3(p5*1e23/NA*44.01)+" g."; }},
  {lab:"Specific Heat Escape Room", re:/^ESCH-(\d{2})(\d{2})([1-9])([1-9])-([A-Z])([A-Z])$/, f(m,name){
    const k=+m[1], j=+m[2], a=+m[3], b=+m[4]; if(k!==h31(name)%10||j!==h37(name)%16) return null;
-   if(L(k*7+j*3+a*11+b*5+h31(name)+197)!==m[5] || L2(name,k*1009+j*31+a*7+b+2707)!==m[6]) return null;
+   if(L(k*7+j*3+a*11+b*5+h31(name)+197)!==m[5] || L2(name,k*1009+j*31+a*7+b+2708)!==m[6]) return null;
    const i=k%5, h=k<5?0:1, c=j%4, e=Math.floor(j/4), r3=x=>Number(x.toPrecision(3)),
      m1=[150,200,250,300,400][i], Ti=[24,26][h], dT=[8,10,12,15][c], m2=[100,125,150,200][c], q2=[1500,2000,2500,3000][e],
      m3=[800,900,1200,1500,2000][i], dT3=[12,15,18,20][e], q3=r3(m3*0.897*dT3), q3b=[5000,6000,7500,9000][c], dT3b=[10,12][h],

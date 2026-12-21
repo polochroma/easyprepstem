@@ -201,7 +201,7 @@ function load(){ try{ return JSON.parse(localStorage.getItem(LS)||"null"); }catc
 function makeCode(){
   if(st.open<5) return "…";
   const k=kk(), j=jj(), a=1+st.hints.reduce((s,x)=>s+x,0), b=Math.min(9,1+st.tries);
-  return "ESCH-"+String(k).padStart(2,"0")+String(j).padStart(2,"0")+a+b+"-"+Lt(k*7+j*3+a*11+b*5+h31(studentName)+197)+Lt(h37(studentName)*11+(k*1009+j*31+a*7+b+2707)*13+3);
+  return "ESCH-"+String(k).padStart(2,"0")+String(j).padStart(2,"0")+a+b+"-"+Lt(k*7+j*3+a*11+b*5+h31(studentName)+197)+Lt(h37(studentName)*11+(k*1009+j*31+a*7+b+2708)*13+3);
 }
 function parseNum(s){
   s=String(s||"").trim().replace(/[−–]/g,"-").replace(/,/g,"").replace(/\s*(j\s*\/\s*\(?\s*g\s*[·*.x]?\s*°?\s*c\s*\)?|kj|j|joules?|°\s*c|degrees(\s*c)?|g|grams?)$/i,"").trim();

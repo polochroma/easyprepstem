@@ -346,6 +346,15 @@ const LABS=[
      m5=[20,30,40,50,60][i], V5=[250,400,500,750][c], V5b=[50,100][h], M5b=[1,1.2,1.5,2][e],
      rh=(x,d)=>{const p=Math.pow(10,d);return Math.round(x*p+1e-7)/p;}, s3=x=>{const d=2-Math.floor(Math.log10(Math.abs(x)));return rh(x,d).toFixed(Math.max(0,d));};
    return "Opened all five locks with "+(a-1)+(a===2?" hint":" hints")+" and "+(b-1)+(b>=9?"+":"")+(b===2?" extra try":" extra tries")+". Givens: "+s3(m1)+" g of sugar and "+s3(ms1)+" g of salt; "+s3(n2)+" mol in "+s3(V2)+" L; "+s3(V4)+" mL of "+s3(M4)+" M syrup diluted to "+V4f+" mL; "+s3(m5)+" g of sugar in "+V5+" mL. Answers: lock 1: "+s3(m1/MS)+" mol, "+s3(ms1/MN)+" mol; lock 2: "+s3(n2/V2)+" M, "+s3(n2b/(V2b/1000))+" M; lock 3: "+s3(M3*V3/1000)+" mol, "+s3(M3b*V3b*MS)+" g; lock 4: "+s3(M4*V4/V4f)+" M, "+s3(0.25*V4bf/M4b)+" mL; lock 5: "+s3(m5/MS/(V5/1000))+" M, "+s3(M5b*V5b/0.25-V5b)+" mL."; }},
+ {lab:"Momentum Escape Room", re:/^ESCP-(\d{2})(\d{2})([1-9])([1-9])-([A-Z])([A-Z])$/, f(m,name){
+   const k=+m[1], j=+m[2], a=+m[3], b=+m[4]; if(k!==h31(name)%10||j!==h37(name)%16) return null;
+   if(L(k*7+j*3+a*11+b*5+h31(name)+215)!==m[5] || L2(name,k*1009+j*31+a*7+b+2910)!==m[6]) return null;
+   const i=k%5, h=k<5?0:1, c=j%4, e=Math.floor(j/4), ms=[17.5,18,18.5,19,19.5][i], M=[55,62,68,75][e],
+     v1=[1.8,2.2,2.6,3][c], ps=[110,150][h], F2=[40,50,60,70][e], t2=[0.8,1,1.2,1.5,1.8][i], v2b=[1.5,2,2.5,3][c], T2=[8,12][h],
+     vA=[2,2.4,2.8,3.2][e], vA2=[0.2,0.3][h], v3b=[3,4,5,6][c], vs=[2,2.5,3,3.5][c], Mk=[50,60][h], u4=[1.2,1.5,1.8,2,2.4][i],
+     vB5=[1.6,2,2.4,2.8][c], dt5=[0.01,0.02][h], F5=F2,
+     rh=(x,d)=>{const p=Math.pow(10,d);return Math.round(x*p+1e-7)/p;}, s3=x=>{const d=2-Math.floor(Math.log10(Math.abs(x)));return d>=0?rh(x,d).toFixed(d):String(Math.round(rh(x,d)));};
+   return "Opened all five locks with "+(a-1)+(a===2?" hint":" hints")+" and "+(b-1)+(b>=9?"+":"")+(b===2?" extra try":" extra tries")+". Givens: a "+s3(ms)+" kg stone at "+s3(v1)+" m/s; a "+s3(M)+" kg player; "+s3(F2)+" N for "+s3(t2)+" s; first stone at "+s3(vA)+" m/s, then "+s3(vA2)+" m/s. Answers: lock 1: "+s3(ms*v1)+" kg m/s, "+s3(ps/M)+" m/s; lock 2: "+s3(F2*t2)+" N s, "+s3(18*v2b/T2)+" N; lock 3: "+s3(ms*(vA-vA2)/18)+" m/s, "+s3(M*v3b/(M+50))+" m/s; lock 4: "+s3(19*vs/Mk)+" m/s, "+s3(M*u4/45)+" m/s; lock 5: "+s3(18*vB5/dt5)+" N, "+s3(F5*1.5/(ms+60))+" m/s."; }},
 
  {lab:"Harbor Ramp", re:/^RAMP-(\d{2})(\d{2})([1-9])([1-9])-([A-Z])([A-Z])$/, f(m,name){
    const k=+m[1], j=+m[2], a=+m[3], b=+m[4]; if(k!==h31(name)%10||j!==h37(name)%16) return null;

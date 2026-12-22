@@ -448,6 +448,11 @@ const LABS=[
    const n=V.findIndex(x=>x>=170)+1;
    return "Finished all six steps. Voltages for 1 to 5 potatoes: "+V.map(x=>(x/100).toFixed(2)+" V").join(", ")+". The LED first lights with "+n+" potatoes.";
  }},
+ {lab:"Half Life Lab", re:/^HALF-(\d{2})(\d{2})([1-9])([1-9])-([A-Z])([A-Z])([A-Z])$/, f(m,name){
+   const k=+m[1], j=+m[2], a=+m[3], b=+m[4]; if(k!==h31(name)%10||j!==h37(name)%16) return null;
+   if(L(k*7+j*3+a*11+b*5+h31(name)+241)!==m[5] || L2(name,k*1009+j*31+a*7+b+2921)!==m[6] || L(h31(name)*7+k*3+j*5+a*9+b+14)!==m[7]) return null;
+   const I=[["iodine 131","8.0 days"],["fluorine 18","110 minutes"],["cobalt 60","5.3 years"],["molybdenum 99","66 hours"],["radon 222","3.8 days"],["hydrogen 3","12.3 years"],["gallium 68","68 minutes"],["phosphorus 32","14.3 days"],["cesium 137","30 years"],["iodine 123","13.2 hours"]][k], pc=[90,85,80,70,65,60,45,40,35,30][k], n=j<8?2:3, A=400+80*(j%8), nb=2+j%3;
+   return "Finished Part 1 in "+a+(a>=9?"+":"")+(a===1?" check":" checks")+". Mystery sample: "+I[0]+", half life "+I[1]+". Medicine: "+A+" MBq to "+A/Math.pow(2,n)+" MBq. Mammoth: "+(5730*nb).toLocaleString("en-US")+" years. Cloth, "+pc+"% left: about "+(Math.round(573*Math.log2(100/pc))*10).toLocaleString("en-US")+" years. Extra tries in Parts 2 and 3: "+(b-1)+(b>=9?"+":"")+"."; }},
 
  {lab:"Harbor Ramp", re:/^RAMP-(\d{2})(\d{2})([1-9])([1-9])-([A-Z])([A-Z])$/, f(m,name){
    const k=+m[1], j=+m[2], a=+m[3], b=+m[4]; if(k!==h31(name)%10||j!==h37(name)%16) return null;

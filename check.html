@@ -433,6 +433,13 @@ const LABS=[
    if(L(k*7+j*3+a*11+b*5+h31(name)+216)!==m[5] || L2(name,k*1009+j*31+a*7+b+2912)!==m[6]) return null;
    const qa=20+5*k, qu=[15,18,24,28,32,36,42,48][j%8], ft=j<8?0.5:0.8, r=Math.sqrt(8.99e9*qa*qu*1e-18/(ft*1e-3))*100;
    return "Found the charging rules in "+a+(a>=9?"+":"")+(a===1?" check":" checks")+". Sphere A +"+qa+" nC: measured force against distance and charge and found k. Mystery charge +"+qu+" nC found, then "+ft+" mN set at about "+r.toFixed(1)+" cm, with "+(b-1)+(b>=9?"+":"")+" extra "+(b===2?"try":"tries")+" in Parts 2 and 3."; }},
+ {lab:"Potato Battery Lab", re:/^POTATO-(\d{2})(\d{2})([1-9])([1-9])-([A-Z])([A-Z])([A-Z])$/, f(m,name){
+   const k=+m[1], j=+m[2], a=+m[3], b=+m[4]; if(k!==h31(name)%10||j!==h37(name)%16||a!==1||b!==1) return null;
+   if(L(k*7+j*3+a*11+b*5+h31(name)+234)!==m[5] || L2(name,k*1009+j*31+a*7+b+2918)!==m[6] || L(h31(name)*7+k*3+j*5+a*9+b+9)!==m[7]) return null;
+   const r=j%4, V=[]; let v=0; for(let i=0;i<5;i++){v+=80+(k*4+r)%19+((k+r+i*7)%3)-1;V.push(v);}
+   const n=V.findIndex(x=>x>=170)+1;
+   return "Finished all six steps. Voltages for 1 to 5 potatoes: "+V.map(x=>(x/100).toFixed(2)+" V").join(", ")+". The LED first lights with "+n+" potatoes.";
+ }},
 
  {lab:"Harbor Ramp", re:/^RAMP-(\d{2})(\d{2})([1-9])([1-9])-([A-Z])([A-Z])$/, f(m,name){
    const k=+m[1], j=+m[2], a=+m[3], b=+m[4]; if(k!==h31(name)%10||j!==h37(name)%16) return null;

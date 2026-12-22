@@ -151,7 +151,8 @@
   th,td{padding:7px 8px;border-bottom:2px solid var(--line);text-align:left}
   th{color:var(--muted);font-size:11px;letter-spacing:1px;text-transform:uppercase}
   .code{font-family:Nunito,monospace;font-size:26px;font-weight:900;letter-spacing:2px;background:#FFF4B8;border:3px dashed var(--lemonD);border-radius:14px;padding:12px;text-align:center;margin:8px 0}
-  .row{display:flex;gap:10px;justify-content:flex-end}
+  .row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+  .row .btn3{white-space:nowrap}
   .row .btn3.pri{background:var(--sky);color:#fff}
   .row .btn3.sec{background:var(--line)}
   .hidden{display:none !important}
@@ -179,7 +180,7 @@
     <h1><span class="m"></span>MOLE <span>DELIVERY</span> LAB</h1>
     <span class="badge" id="levelBadge">On-Level</span><span id="nameBadge" style="font-weight:700;color:var(--muted);font-size:14px"></span>
     <div class="progress"><span id="progTxt">0 / 10 delivered</span><div class="dots" id="dots"></div></div>
-    <button class="btn3 finishbtn" id="finishBtn">Finish &amp; get code →</button>
+    <button class="btn3 finishbtn" id="finishBtn">Finish &amp; get completion code →</button>
   </header>
 
   <main>
@@ -251,7 +252,7 @@
     <div style="max-height:260px;overflow:auto"><table id="finishTable"></table></div>
     <p style="margin-top:12px">Your completion code: paste it into your Lab Notebook:</p>
     <div class="code" id="codeOut">—</div>
-    <div class="row"><button class="btn3 sec" id="closeFinish">Back to lab</button><button class="btn3 pri" id="copyCode">Copy code</button></div>
+    <div class="row"><button class="btn3 sec" id="closeFinish">Back to lab</button><button class="btn3 pri" id="copyCode">Copy completion code</button></div>
   </div>
 </div>
 
@@ -266,7 +267,7 @@ const SUBS = [
   {id:"Zn",  name:"Zinc",       fm:"Zn",        comp:{Zn:1}, type:"metallic", unit:"atoms",          look:{lid:"#8E9AAE",gcol:"#C6CFDC",grain:"granule"}},
   {id:"NaCl",name:"Table salt", fm:"NaCl",      comp:{Na:1,Cl:1}, type:"ionic", unit:"formula units", look:{lid:"#8FB8FF",gcol:"#FFFFFF",grain:"crystal"}},
   {id:"NaHCO3",name:"Baking soda",fm:"NaHCO₃",  comp:{Na:1,H:1,C:1,O:3}, type:"ionic", unit:"formula units", look:{lid:"#FF8A9B",gcol:"#FFFBF5",grain:"powder"}},
-  {id:"MgSO4",name:"Epsom salt",fm:"MgSO₄",     comp:{Mg:1,S:1,O:4}, type:"ionic", unit:"formula units", look:{lid:"#9FE6C4",gcol:"#F3FFFA",grain:"crystal"}},
+  {id:"MgSO4",name:"Magnesium sulfate",fm:"MgSO₄",     comp:{Mg:1,S:1,O:4}, type:"ionic", unit:"formula units", look:{lid:"#9FE6C4",gcol:"#F3FFFA",grain:"crystal"}},
   {id:"CaCO3",name:"Chalk",     fm:"CaCO₃",     comp:{Ca:1,C:1,O:3}, type:"ionic", unit:"formula units", look:{lid:"#C9B6FF",gcol:"#FAF7F2",grain:"powder"}},
   {id:"KMnO4",name:"Potassium permanganate",fm:"KMnO₄", comp:{K:1,Mn:1,O:4}, type:"ionic", unit:"formula units", look:{lid:"#7A5BC7",gcol:"#8B5CF6",grain:"crystal"}},
   {id:"C12H22O11",name:"Table sugar",fm:"C₁₂H₂₂O₁₁", comp:{C:12,H:22,O:11}, type:"covalent", unit:"molecules", look:{lid:"#FFE88A",gcol:"#FFFBEA",grain:"crystal"}},
@@ -687,7 +688,7 @@ $("finishBtn").onclick=()=>{
   $("finishOverlay").classList.remove("hidden");
 };
 $("closeFinish").onclick=()=>$("finishOverlay").classList.add("hidden");
-$("copyCode").onclick=()=>{ if(navigator.clipboard) navigator.clipboard.writeText($("codeOut").textContent); $("copyCode").textContent="Copied ✓"; setTimeout(()=>$("copyCode").textContent="Copy code",1500); };
+$("copyCode").onclick=()=>{ if(navigator.clipboard) navigator.clipboard.writeText($("codeOut").textContent); $("copyCode").textContent="Copied ✓"; setTimeout(()=>$("copyCode").textContent="Copy completion code",1500); };
 })();
 </script>
 </body>

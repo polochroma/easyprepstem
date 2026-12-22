@@ -126,14 +126,16 @@ const PACK={
     const m1_B=[0.243, 0.54, 1.12, 0.635, 0.654, 1.27, 0.365, 0.81][r1];
     const m2_B=[0.403, 1.02, 1.6, 0.795, 0.814, 1.43, 0.605, 1.53][r1];
     const MET_B=[24.31, 26.98, 55.85, 63.55, 65.38, 63.55, 24.31, 26.98][r1];
+    const y_B=[1, 3, 3, 1, 1, 1, 1, 3][r1];
     const r2=(j+k)%8;
     const pC_C=[52.1, 40.0, 39.1, 40.0, 62.0, 54.5, 39.6, 76.6][r2];
     const pH_C=[13.1, 6.71, 8.76, 6.71, 10.4, 9.15, 7.75, 6.43][r2];
+    const h_C=[6, 2, 8, 2, 6, 4, 7, 6][r2];
     const r3=(3*j+k+1)%8;
     const ef_D=["CH<sub>2</sub>O", "CH", "CH<sub>2</sub>", "C<sub>2</sub>H<sub>5</sub>", "CH<sub>2</sub>O", "C<sub>3</sub>H<sub>4</sub>O<sub>3</sub>", "CH<sub>2</sub>", "C<sub>2</sub>H<sub>4</sub>O"][r3];
     const EFM_D=[30.026, 13.018, 14.026, 29.06, 30.026, 88.062, 14.026, 44.052][r3];
     const M_D=[180.0, 78.1, 56.1, 58.1, 60.1, 176.0, 70.1, 88.1][r3];
-    const n3_D=[0.15, 0.325, 0.275, 0.45, 0.625, 0.175, 0.225, 0.55][r3];
+    const h_D=[12, 6, 8, 10, 4, 8, 10, 8][r3];
     return [
      {t:"Medicine cabinet", story:"Pain relievers, vitamins and cough drops sit in a medicine cabinet. Each label lists the active ingredient's formula.",
       eq:"percent by mass = (atoms \u00d7 atomic mass) \u00f7 molar mass \u00d7 100",
@@ -148,29 +150,29 @@ const PACK={
       eq:"mass of oxygen = mass of oxide \u2212 mass of metal",
       eqsub:"moles = grams \u00f7 atomic mass; the oxygen to metal mole ratio gives the formula",
       mm:"O&nbsp;16.00 &nbsp; Mg&nbsp;24.31 &nbsp; Al&nbsp;26.98 &nbsp; Fe&nbsp;55.85 &nbsp; Cu&nbsp;63.55 &nbsp; Zn&nbsp;65.38",
-      hint:"Subtract to get the grams of oxygen that joined the metal. Change the metal's grams to moles with its atomic mass. Divide the moles of oxygen by the moles of metal for the ratio.",
+      hint:"Subtract to get the grams of oxygen that joined the metal. Change the grams of metal and the grams of oxygen to moles. Divide both by the smaller one for the ratio. If one of them ends in .5, double both to get whole numbers.",
       qs:[
        {html:`A <b>${f3(m1_B)}&nbsp;g</b> strip of ${(metal_B)} becomes <b>${f3(m2_B)}&nbsp;g</b> of oxide. How many grams of oxygen joined it?`,unit:"g",ans:m2_B-m1_B,tol:T},
        {html:`How many moles of ${(metal_B)} were in the <b>${f3(m1_B)}&nbsp;g</b> strip?`,unit:"mol",ans:m1_B/MET_B,tol:T},
-       {html:`For the same strip (<b>${f3(m1_B)}&nbsp;g of ${(metal_B)}, ${f3(m2_B)}&nbsp;g of oxide</b>), how many moles of oxygen atoms joined each mole of metal?`,unit:"",ans:((m2_B-m1_B)/16.00)/(m1_B/MET_B),tol:T}]},
+       {html:`For the same strip (<b>${f3(m1_B)}&nbsp;g of ${(metal_B)}, ${f3(m2_B)}&nbsp;g of oxide</b>), what is the subscript on oxygen in the oxide's empirical formula? Type 1 if no number is written.`,unit:"",ans:y_B,tol:T}]},
      {t:"Mystery compound", story:"A lab burns a small sample of an unknown compound from a food or a cleaner and reports the percent of carbon and hydrogen. The rest is oxygen.",
       eq:"in 100 g, percent becomes grams; moles = grams \u00f7 atomic mass",
       eqsub:"divide every mole amount by the smallest one to get the ratio of atoms",
       mm:"H&nbsp;1.008 &nbsp; C&nbsp;12.01 &nbsp; O&nbsp;16.00",
-      hint:"Pretend you have 100 g, so each percent is that many grams. Change grams of carbon and hydrogen to moles. Divide the moles of hydrogen by the moles of carbon.",
+      hint:"Pretend you have 100 g, so each percent is that many grams. Subtract carbon and hydrogen from 100 to get the grams of oxygen. Change all three to moles and divide each by the smallest. If they are not close to whole numbers, multiply all three by 2 or 3.",
       qs:[
        {html:`The compound is <b>${f3(pC_C)}% carbon</b>. In a 100&nbsp;g sample, how many moles of carbon are there?`,unit:"mol",ans:pC_C/12.01,tol:T},
        {html:`The same compound is <b>${f3(pH_C)}% hydrogen</b>. In 100&nbsp;g, how many moles of hydrogen are there?`,unit:"mol",ans:pH_C/1.008,tol:T},
-       {html:`With <b>${f3(pC_C)}% carbon and ${f3(pH_C)}% hydrogen</b>, how many hydrogen atoms are there for each carbon atom?`,unit:"",ans:(pH_C/1.008)/(pC_C/12.01),tol:T}]},
+       {html:`The compound is <b>${f3(pC_C)}% carbon, ${f3(pH_C)}% hydrogen</b> and the rest is oxygen. How many hydrogen atoms are in its empirical formula?`,unit:"",ans:h_C,tol:T}]},
      {t:"Molecular formula", story:"Two compounds can share an empirical formula and still be different molecules. A mass spectrometer finds each one's molar mass.",
       eq:"n = molar mass \u00f7 empirical formula mass",
       eqsub:"the molecular formula is the empirical formula times n",
       mm:"H&nbsp;1.008 &nbsp; C&nbsp;12.01 &nbsp; O&nbsp;16.00",
-      hint:"Add up the atomic masses in the empirical formula. Divide the measured molar mass by that sum to get n. For grams, multiply moles by the measured molar mass.",
+      hint:"Add up the atomic masses in the empirical formula. Divide the measured molar mass by that sum to get n. Then multiply every subscript in the empirical formula by n.",
       qs:[
        {html:`The empirical formula is <b>${(ef_D)}</b>. What is its empirical formula mass?`,unit:"g/mol",ans:EFM_D,tol:T},
        {html:`A compound with empirical formula <b>${(ef_D)}</b> has a molar mass of <b>${f3(M_D)}&nbsp;g/mol</b>. How many times bigger is the molecular formula?`,unit:"",ans:M_D/EFM_D,tol:T},
-       {html:`How many grams are in <b>${f3(n3_D)}&nbsp;mol</b> of that compound (molar mass <b>${f3(M_D)}&nbsp;g/mol</b>)?`,unit:"g",ans:n3_D*M_D,tol:T}]}
+       {html:`How many hydrogen atoms are in the molecular formula of that compound (<b>${(ef_D)}</b>, <b>${f3(M_D)}&nbsp;g/mol</b>)?`,unit:"",ans:h_D,tol:T}]}
     ];
   }
 };

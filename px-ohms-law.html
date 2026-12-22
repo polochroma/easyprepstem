@@ -147,30 +147,30 @@ const PACK={
        {html:`The battery gives <b>${f3(V_A)}&nbsp;V and the bulb has a resistance of ${f3(R1_A)}&nbsp;Ω</b>. What current flows through it?`,unit:"A",ans:V_A/R1_A,tol:T},
        {html:`With the same <b>${f3(V_A)}&nbsp;V battery, a brighter bulb draws ${f3(I2_A)}&nbsp;A</b>. What is its resistance?`,unit:"\u03a9",ans:V_A/I2_A,tol:T},
        {html:`For another bulb, the current is <b>${f3(I3_A)}&nbsp;A and the resistance is ${f3(R3_A)}&nbsp;Ω</b>. What voltage is across it?`,unit:"V",ans:I3_A*R3_A,tol:T}]},
-     {t:"Electric scooter", story:"An electric scooter's battery runs current through its motor.",
+     {t:"Golf cart heater", story:"On a cold morning, a golf cart's battery pushes current through a small heater.",
       eq:"V = IR",
       eqsub:"voltage (V) = current (A) \u00d7 resistance (\u03a9)",
       hint:"Write V = IR and solve for the one you do not know. Current is voltage divided by resistance, resistance is voltage divided by current, and voltage is current times resistance.",
       qs:[
-       {html:`The battery gives <b>${f3(V_B)}&nbsp;V and the motor has a resistance of ${f3(R1_B)}&nbsp;Ω</b>. What current flows through it?`,unit:"A",ans:V_B/R1_B,tol:T},
-       {html:`With the same <b>${f3(V_B)}&nbsp;V battery, the motor at full speed draws ${f3(I2_B)}&nbsp;A</b>. What is its resistance?`,unit:"\u03a9",ans:V_B/I2_B,tol:T},
-       {html:`Going uphill, the motor's current is <b>${f3(I3_B)}&nbsp;A and its resistance is ${f3(R3_B)}&nbsp;Ω</b>. What voltage is across it?`,unit:"V",ans:I3_B*R3_B,tol:T}]},
-     {t:"USB desk fan", story:"A small desk fan plugs into a laptop's USB port.",
+       {html:`The battery gives <b>${f3(V_B)}&nbsp;V and the heater has a resistance of ${f3(R1_B)}&nbsp;Ω</b>. What current flows through it?`,unit:"A",ans:V_B/R1_B,tol:T},
+       {html:`With the same <b>${f3(V_B)}&nbsp;V battery, a stronger heater draws ${f3(I2_B)}&nbsp;A</b>. What is its resistance?`,unit:"\u03a9",ans:V_B/I2_B,tol:T},
+       {html:`For another heater, the current is <b>${f3(I3_B)}&nbsp;A and the resistance is ${f3(R3_B)}&nbsp;Ω</b>. What voltage is across it?`,unit:"V",ans:I3_B*R3_B,tol:T}]},
+     {t:"USB mug warmer", story:"A mug warmer plugs into a laptop's USB port. Current heats a wire under the plate and keeps the drink hot.",
       eq:"V = IR",
       eqsub:"voltage (V) = current (A) \u00d7 resistance (\u03a9)",
       hint:"Write V = IR and solve for the one you do not know. Current is voltage divided by resistance, resistance is voltage divided by current, and voltage is current times resistance.",
       qs:[
-       {html:`The USB port gives <b>${f3(V_C)}&nbsp;V and the fan motor has a resistance of ${f3(R1_C)}&nbsp;Ω</b>. What current flows through it?`,unit:"A",ans:V_C/R1_C,tol:T},
-       {html:`With the same <b>${f3(V_C)}&nbsp;V port, a second fan draws ${f3(I2_C)}&nbsp;A</b>. What is its resistance?`,unit:"\u03a9",ans:V_C/I2_C,tol:T},
-       {html:`On its low setting, a fan's current is <b>${f3(I3_C)}&nbsp;A and its resistance is ${f3(R3_C)}&nbsp;Ω</b>. What voltage is across it?`,unit:"V",ans:I3_C*R3_C,tol:T}]},
-     {t:"Game controller", story:"A game controller's battery drives the motor that makes it rumble.",
+       {html:`The USB port gives <b>${f3(V_C)}&nbsp;V and the warmer has a resistance of ${f3(R1_C)}&nbsp;Ω</b>. What current flows through it?`,unit:"A",ans:V_C/R1_C,tol:T},
+       {html:`With the same <b>${f3(V_C)}&nbsp;V port, a second warmer draws ${f3(I2_C)}&nbsp;A</b>. What is its resistance?`,unit:"\u03a9",ans:V_C/I2_C,tol:T},
+       {html:`For another warmer, the current is <b>${f3(I3_C)}&nbsp;A and the resistance is ${f3(R3_C)}&nbsp;Ω</b>. What voltage is across it?`,unit:"V",ans:I3_C*R3_C,tol:T}]},
+     {t:"Camping lantern", story:"A rechargeable battery pushes current through the small bulb in a camping lantern.",
       eq:"V = IR",
       eqsub:"voltage (V) = current (A) \u00d7 resistance (\u03a9)",
       hint:"Write V = IR and solve for the one you do not know. Current is voltage divided by resistance, resistance is voltage divided by current, and voltage is current times resistance.",
       qs:[
-       {html:`The battery gives <b>${f3(V_D)}&nbsp;V and the rumble motor has a resistance of ${f3(R1_D)}&nbsp;Ω</b>. What current flows through it?`,unit:"A",ans:V_D/R1_D,tol:T},
-       {html:`With the same <b>${f3(V_D)}&nbsp;V battery, a stronger rumble motor draws ${f3(I2_D)}&nbsp;A</b>. What is its resistance?`,unit:"\u03a9",ans:V_D/I2_D,tol:T},
-       {html:`On a long buzz, the rumble motor's current is <b>${f3(I3_D)}&nbsp;A and its resistance is ${f3(R3_D)}&nbsp;Ω</b>. What voltage is across it?`,unit:"V",ans:I3_D*R3_D,tol:T}]}
+       {html:`The battery gives <b>${f3(V_D)}&nbsp;V and the bulb has a resistance of ${f3(R1_D)}&nbsp;Ω</b>. What current flows through it?`,unit:"A",ans:V_D/R1_D,tol:T},
+       {html:`With the same <b>${f3(V_D)}&nbsp;V battery, a brighter lantern bulb draws ${f3(I2_D)}&nbsp;A</b>. What is its resistance?`,unit:"\u03a9",ans:V_D/I2_D,tol:T},
+       {html:`For a third bulb, the current is <b>${f3(I3_D)}&nbsp;A and the resistance is ${f3(R3_D)}&nbsp;Ω</b>. What voltage is across it?`,unit:"V",ans:I3_D*R3_D,tol:T}]}
     ];
   }
 };

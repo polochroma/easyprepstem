@@ -169,7 +169,7 @@ const PACK={
       qs:[
        {html:`The rope pulls with <b>${f3(F_D)}&nbsp;N at ${f3(th_D)}°</b> above the ground for <b>${f3(d_D)}&nbsp;m</b>. How much work does the rope do?`,unit:"J",ans:F_D*d_D*Math.cos(th_D*Math.PI/180),tol:T},
        {html:`That pull (<b>${f3(F_D)}&nbsp;N at ${f3(th_D)}° for ${f3(d_D)}&nbsp;m</b>) takes <b>${f3(t_D)}&nbsp;s</b>. What is the average power?`,unit:"W",ans:F_D*d_D*Math.cos(th_D*Math.PI/180)/t_D,tol:T},
-       {html:`How much of the <b>${f3(F_D)}&nbsp;N pull at ${f3(th_D)}°</b> points along the ground?`,unit:"N",ans:F_D*Math.cos(th_D*Math.PI/180),tol:T}]}
+       {html:`What is the horizontal component of the <b>${f3(F_D)}&nbsp;N pull at ${f3(th_D)}°</b>?`,unit:"N",ans:F_D*Math.cos(th_D*Math.PI/180),tol:T}]}
     ];
   }
 };

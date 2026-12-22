@@ -132,16 +132,16 @@ const PACK={
     const n3_D=[0.265, 0.315, 0.365, 0.415, 0.485, 0.555, 0.625, 0.715][r3];
     return [
      {t:"Gas stove", story:"A gas stove burns methane, the main part of natural gas, to boil a pot of water.",
-      eq:"CH<sub>4</sub> + 2 O<sub>2</sub> \u2192 CO<sub>2</sub> + 2 H<sub>2</sub>O &nbsp; \u0394H = \u2212890 kJ",
+      eq:"CH<sub>4</sub>(g) + 2 O<sub>2</sub>(g) \u2192 CO<sub>2</sub>(g) + 2 H<sub>2</sub>O(l) &nbsp; \u0394H = \u2212890 kJ",
       eqsub:"890 kJ of heat is given off for every 1 mol of CH<sub>4</sub> that burns",
       mm:"CH<sub>4</sub> 16.04",
-      hint:"Change grams to moles first. Then multiply the moles of CH4 by 890 kJ. To go from heat back to fuel, divide the heat by 890 kJ to get moles.",
+      hint:"Change grams to moles first. Then multiply the moles of CH<sub>4</sub> by 890 kJ. To go from heat back to fuel, divide the heat by 890 kJ to get moles.",
       qs:[
        {html:`The stove burns <b>${f3(n1_A)}&nbsp;mol of CH<sub>4</sub></b>. How many kilojoules of heat are given off?`,unit:"kJ",ans:n1_A*890,tol:T},
        {html:`Another burner uses <b>${f3(g2_A)}&nbsp;g of CH<sub>4</sub></b>. How many kilojoules of heat are given off?`,unit:"kJ",ans:g2_A/16.04*890,tol:T},
        {html:`A big pot needs <b>${f3(q3_A)}&nbsp;kJ</b> of heat. How many grams of CH<sub>4</sub> must burn?`,unit:"g",ans:q3_A/890*16.04,tol:T}]},
      {t:"Backyard grill", story:"A backyard grill burns propane from a tank to cook burgers.",
-      eq:"C<sub>3</sub>H<sub>8</sub> + 5 O<sub>2</sub> \u2192 3 CO<sub>2</sub> + 4 H<sub>2</sub>O &nbsp; \u0394H = \u22122220 kJ",
+      eq:"C<sub>3</sub>H<sub>8</sub>(g) + 5 O<sub>2</sub>(g) \u2192 3 CO<sub>2</sub>(g) + 4 H<sub>2</sub>O(l) &nbsp; \u0394H = \u22122220 kJ",
       eqsub:"2220 kJ of heat is given off for every 1 mol of C<sub>3</sub>H<sub>8</sub> and every 5 mol of O<sub>2</sub>",
       mm:"C<sub>3</sub>H<sub>8</sub> 44.09",
       hint:"2220 kJ goes with 1 mol of propane or 5 mol of oxygen. Change grams to moles, then use the ratio from the equation.",
@@ -150,7 +150,7 @@ const PACK={
        {html:`Cooking dinner takes <b>${f3(q2_B)}&nbsp;kJ</b> of heat. How many moles of C<sub>3</sub>H<sub>8</sub> must burn?`,unit:"mol",ans:q2_B/2220,tol:T},
        {html:`The flame uses up <b>${f3(n3_B)}&nbsp;mol of O<sub>2</sub></b>. How many kilojoules of heat are given off?`,unit:"kJ",ans:n3_B/5*2220,tol:T}]},
      {t:"Hand warmer", story:"A hand warmer heats up when the iron powder inside it reacts with oxygen from the air.",
-      eq:"4 Fe + 3 O<sub>2</sub> \u2192 2 Fe<sub>2</sub>O<sub>3</sub> &nbsp; \u0394H = \u22121650 kJ",
+      eq:"4 Fe(s) + 3 O<sub>2</sub>(g) \u2192 2 Fe<sub>2</sub>O<sub>3</sub>(s) &nbsp; \u0394H = \u22121650 kJ",
       eqsub:"1650 kJ of heat is given off for every 4 mol of Fe and every 2 mol of Fe<sub>2</sub>O<sub>3</sub>",
       mm:"Fe 55.85",
       hint:"1650 kJ goes with 4 mol of iron. Change grams of iron to moles, divide by 4, then multiply by 1650 kJ. Work backward the same way.",

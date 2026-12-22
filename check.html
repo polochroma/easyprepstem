@@ -233,6 +233,10 @@ const LABS=[
     const k=+m[1], j=+m[2], a=+m[3], b=+m[4]; if(k!==h31(name)%10||j!==h37(name)%16) return null;
     if(L(k*7+j*3+a*11+b*5+h31(name)+500)!==m[5] || L2(name,k*1009+j*31+a*7+b+28219)!==m[6] || L(h31(name)*7+k*3+j*5+a*9+b+7)!==m[7]) return null;
     return "All 12 answers right with "+(a-1)+(a-1===1?" hint":" hints")+" and "+(b-1)+(b>=9?"+":"")+(b-1===1?" check":" checks")+" that had a wrong answer."; }},
+ {lab:"Electromagnetic Spectrum Pixel Art", re:/^PXEM-(\d{2})(\d{2})([1-9])([1-9])-([A-Z])([A-Z])([A-Z])$/, f(m,name){
+    const k=+m[1], j=+m[2], a=+m[3], b=+m[4]; if(k!==h31(name)%10||j!==h37(name)%16) return null;
+    if(L(k*7+j*3+a*11+b*5+h31(name)+501)!==m[5] || L2(name,k*1009+j*31+a*7+b+28751)!==m[6] || L(h31(name)*7+k*3+j*5+a*9+b+8)!==m[7]) return null;
+    return "All 12 answers right with "+(a-1)+(a-1===1?" hint":" hints")+" and "+(b-1)+(b>=9?"+":"")+(b-1===1?" check":" checks")+" that had a wrong answer."; }},
  {lab:"Kinematics Pixel Art", re:/^PXKN-(\d{2})(\d{2})([1-9])([1-9])-([A-Z])([A-Z])$/, f(m,name){
     const k=+m[1], j=+m[2], a=+m[3], b=+m[4]; if(k!==h31(name)%10||j!==h37(name)%16) return null;
     if(L(k*7+j*3+a*11+b*5+h31(name)+468)!==m[5] || L2(name,k*1009+j*31+a*7+b+2827)!==m[6]) return null;

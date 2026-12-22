@@ -145,14 +145,14 @@ const PACK={
        {html:`The barrel holds <b>${f3(V1_A)}&nbsp;L of air at ${f3(P1_A)}&nbsp;atm</b>. The handle squeezes it to <b>${f3(V2_A)}&nbsp;L</b>. What is the new pressure?`,unit:"atm",ans:P1_A*V1_A/V2_A,tol:T},
        {html:`How small must that same <b>${f3(V1_A)}&nbsp;L of air at ${f3(P1_A)}&nbsp;atm</b> get to reach <b>${f3(P3_A)}&nbsp;atm</b>?`,unit:"L",ans:P1_A*V1_A/P3_A,tol:T},
        {html:`Another pump squeezes air to <b>${f3(V3_A)}&nbsp;L at ${f3(P3_A)}&nbsp;atm</b>. What was its pressure when it filled the full <b>${f3(V1_A)}&nbsp;L</b> barrel?`,unit:"atm",ans:P3_A*V3_A/V1_A,tol:T}]},
-     {t:"Diver's bubbles", story:"A diver breathes out a bubble deep underwater. The bubble gets bigger as it rises toward the surface.",
+     {t:"A diver's breath", story:"A diver breathes out deep underwater. The breath turns into a cloud of bubbles, and the air in it takes up more room as it rises toward the surface.",
       eq:"P<sub>1</sub>V<sub>1</sub> = P<sub>2</sub>V<sub>2</sub>",
       eqsub:"Boyle's law: the water temperature stays the same",
       hint:"The water temperature stays the same, so P1V1 = P2V2. At the surface the pressure is 1.00 atm.",
       qs:[
-       {html:`A bubble is <b>${f3(V1_B)}&nbsp;mL at a depth where the pressure is ${f3(P1_B)}&nbsp;atm</b>. What is its volume when it reaches the surface at 1.00 atm?`,unit:"mL",ans:P1_B*V1_B/1.00,tol:T},
-       {html:`What is that same <b>${f3(V1_B)}&nbsp;mL bubble's</b> volume halfway up, where the pressure is <b>${f3(P3_B)}&nbsp;atm</b>?`,unit:"mL",ans:P1_B*V1_B/P3_B,tol:T},
-       {html:`Another bubble reaches the surface at <b>${f3(V4_B)}&nbsp;mL</b>. What was its volume back at <b>${f3(P1_B)}&nbsp;atm</b>?`,unit:"mL",ans:1.00*V4_B/P1_B,tol:T}]},
+       {html:`A breath of air is <b>${f3(V1_B)}&nbsp;L at a depth where the pressure is ${f3(P1_B)}&nbsp;atm</b>. What is its volume when it reaches the surface at 1.00 atm?`,unit:"L",ans:P1_B*V1_B/1.00,tol:T},
+       {html:`What is that same <b>${f3(V1_B)}&nbsp;L breath's</b> volume partway up, where the pressure is <b>${f3(P3_B)}&nbsp;atm</b>?`,unit:"L",ans:P1_B*V1_B/P3_B,tol:T},
+       {html:`Another breath reaches the surface at <b>${f3(V4_B)}&nbsp;L</b>. What was its volume back at <b>${f3(P1_B)}&nbsp;atm</b>?`,unit:"L",ans:1.00*V4_B/P1_B,tol:T}]},
      {t:"Balloon in the freezer", story:"A balloon blown up in the kitchen looks smaller after an hour in the freezer.",
       eq:"V<sub>1</sub>/T<sub>1</sub> = V<sub>2</sub>/T<sub>2</sub>",
       eqsub:"Charles's law: pressure stays the same<br>K = \u00b0C + 273",
@@ -161,14 +161,14 @@ const PACK={
        {html:`The balloon is <b>${f3(V1_C)}&nbsp;L in the kitchen at ${f3(T1_C)}&nbsp;°C</b>. What is its volume in the freezer at <b>${f3(T2_C)}&nbsp;°C</b>?`,unit:"L",ans:V1_C*K(T2_C)/K(T1_C),tol:T},
        {html:`Starting from <b>${f3(V1_C)}&nbsp;L at ${f3(T1_C)}&nbsp;°C</b>, the balloon sits in a sunny window that is 30.0 °C warmer than the kitchen. What is its volume?`,unit:"L",ans:V1_C*K(T1_C+30)/K(T1_C),tol:T},
        {html:`At what temperature would the <b>${f3(V1_C)}&nbsp;L kitchen balloon at ${f3(T1_C)}&nbsp;°C</b> get bigger, to <b>${f3(V3_C)}&nbsp;L</b>?`,unit:"K",ans:K(T1_C)*V3_C/V1_C,tol:T}]},
-     {t:"Hot air balloon", story:"Before takeoff, burners heat the air inside a hot air balloon.",
+     {t:"Hot air balloon", story:"Before takeoff, burners heat the air inside a hot air balloon. These questions follow one small sample of that air.",
       eq:"V<sub>1</sub>/T<sub>1</sub> = V<sub>2</sub>/T<sub>2</sub>",
       eqsub:"Charles's law: pressure stays the same<br>K = \u00b0C + 273",
-      hint:"Use kelvins. Volume over temperature stays the same when pressure does, so V2 = V1 \u00d7 T2 \u00f7 T1. The volumes are in thousands of cubic meters, so you can work in those units the whole way.",
+      hint:"Use kelvins. Volume over temperature stays the same when pressure does, so V2 = V1 \u00d7 T2 \u00f7 T1.",
       qs:[
-       {html:`A sample of air takes up <b>${f3(V1_D)}&nbsp;×&nbsp;10³&nbsp;m³ at the morning's ${f3(T1_D)}&nbsp;°C</b>. What volume does it take up when heated to <b>${f3(T2_D)}&nbsp;°C</b> at the same pressure?`,unit:"\u00d7 10\u00b3 m\u00b3",ans:V1_D*K(T2_D)/K(T1_D),tol:T},
-       {html:`What volume would that <b>${f3(V1_D)}&nbsp;×&nbsp;10³&nbsp;m³ at ${f3(T1_D)}&nbsp;°C</b> take up if the burners heat it to 20.0 °C below <b>${f3(T2_D)}&nbsp;°C</b>?`,unit:"\u00d7 10\u00b3 m\u00b3",ans:V1_D*K(T2_D-20)/K(T1_D),tol:T},
-       {html:`At what temperature would the morning air, <b>${f3(V1_D)}&nbsp;×&nbsp;10³&nbsp;m³ at ${f3(T1_D)}&nbsp;°C</b>, fill <b>${f3(V3_D)}&nbsp;×&nbsp;10³&nbsp;m³</b>?`,unit:"K",ans:K(T1_D)*V3_D/V1_D,tol:T}]}
+       {html:`The sample of air takes up <b>${f3(V1_D)}&nbsp;L at the morning's ${f3(T1_D)}&nbsp;°C</b>. What volume does it take up when heated to <b>${f3(T2_D)}&nbsp;°C</b> at the same pressure?`,unit:"L",ans:V1_D*K(T2_D)/K(T1_D),tol:T},
+       {html:`What volume would that <b>${f3(V1_D)}&nbsp;L at ${f3(T1_D)}&nbsp;°C</b> take up if the burners heat it to 20.0 °C below <b>${f3(T2_D)}&nbsp;°C</b>?`,unit:"L",ans:V1_D*K(T2_D-20)/K(T1_D),tol:T},
+       {html:`At what temperature would the morning sample, <b>${f3(V1_D)}&nbsp;L at ${f3(T1_D)}&nbsp;°C</b>, fill <b>${f3(V3_D)}&nbsp;L</b>?`,unit:"K",ans:K(T1_D)*V3_D/V1_D,tol:T}]}
     ];
   }
 };

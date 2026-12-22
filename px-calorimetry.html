@@ -111,21 +111,21 @@ const ART={"w":32,"h":32,"palette":["#24678A","#2E7D9E","#3E95B8","#5A3220","#5C
 const PACK={
   id:"cm", prefix:"PXCM", c1:474, c2:9493, ls:"easyprep-pixel-cm-v1",
   title:"Calorimetry", short:"Calorimetry", nq:12,
-  lead:"A calorimeter catches the heat of a change in a known mass of water. Measure the temperature change, find the heat, then divide by the amount that reacted.",
+  lead:"A calorimeter catches the heat of a change in a known mass of water or solution. Measure the temperature change, find the heat, then divide by the amount that reacted.",
   sets(k,j){
     const f3=x=>x.toPrecision(3).replace('-','\u2212'), T=0.01;
     const r0=j%8;
     const g_A=[8.25, 9.75, 11.5, 13.5, 15.5, 17.5, 19.5, 21.5][r0];
     const mw_A=[125, 135, 145, 155, 165, 175, 185, 195][r0];
-    const dT_A=[5.07, 5.55, 6.09, 6.69, 7.22, 7.68, 8.1, 8.47][r0];
+    const dT_A=[4.61, 5.09, 5.62, 6.2, 6.75, 6.82, 7.35, 7.86][r0];
     const r1=(k+3)%8;
     const g_B=[4.15, 4.85, 5.55, 6.25, 6.95, 7.65, 8.35, 9.05][r1];
     const mw_B=[105, 115, 125, 135, 145, 155, 165, 175][r1];
-    const dT_B=[6.93, 7.39, 7.78, 8.11, 8.4, 8.65, 8.87, 9.06][r1];
+    const dT_B=[6.47, 6.96, 7.37, 7.74, 8.08, 8.36, 8.23, 8.56][r1];
     const r2=(j+k)%8;
     const V_C=[25.0, 30.0, 35.0, 40.0, 45.0, 50.0, 55.0, 60.0][r2];
     const Mol_C=[0.5, 0.75, 1.0, 0.6, 0.85, 1.1, 0.65, 0.9][r2];
-    const dT_C=[3.42, 5.12, 6.83, 4.1, 5.81, 7.51, 4.44, 6.15][r2];
+    const dT_C=[3.31, 5.03, 6.75, 4.08, 5.84, 7.33, 4.41, 6.22][r2];
     const m2_C=[50.0, 60.0, 70.0, 80.0, 90.0, 100.0, 110.0, 120.0][r2];
     const r3=(3*j+k+1)%8;
     const mw_D=[95.0, 105, 115, 125, 135, 145, 155, 165][r3];
@@ -134,22 +134,22 @@ const PACK={
     return [
      {t:"Instant cold pack", story:"A coach snaps an instant cold pack for a sprained ankle. Inside, a salt dissolves in water and the pack gets cold.",
       eq:"q = m\u00b7c\u00b7\u0394T",
-      eqsub:"c of water = 4.18 J/(g\u00b7\u00b0C); heat per mole = q \u00f7 moles",
+      eqsub:"m = mass of the whole solution (water + salt); c = 4.18 J/(g\u00b7\u00b0C); heat per mole = q \u00f7 moles",
       mm:"NH<sub>4</sub>NO<sub>3</sub> 80.05",
-      hint:"The water lost heat, so find q with the water's mass, 4.18 and the temperature drop. Change grams of salt to moles with 80.05 g/mol. Divide q (in kJ) by the moles.",
+      hint:"The solution lost heat. Add the salt and the water to get the solution's mass, then multiply by 4.18 and the temperature drop. Change grams of salt to moles with 80.05 g/mol. Divide q (in kJ) by the moles.",
       qs:[
-       {html:`In a lab model of the pack, <b>${f3(g_A)}&nbsp;g of NH<sub>4</sub>NO<sub>3</sub> dissolves in ${f3(mw_A)}&nbsp;g of water</b> and the water cools by <b>${f3(dT_A)}&nbsp;°C</b>. How much heat did the water lose?`,unit:"J",ans:mw_A*4.18*dT_A,tol:T},
+       {html:`In a lab model of the pack, <b>${f3(g_A)}&nbsp;g of NH<sub>4</sub>NO<sub>3</sub> dissolves in ${f3(mw_A)}&nbsp;g of water</b> and the solution cools by <b>${f3(dT_A)}&nbsp;°C</b>. How much heat did the solution lose?`,unit:"J",ans:(mw_A+g_A)*4.18*dT_A,tol:T},
        {html:`How many moles of NH<sub>4</sub>NO<sub>3</sub> are in <b>${f3(g_A)}&nbsp;g</b>?`,unit:"mol",ans:g_A/80.05,tol:T},
-       {html:`From that run (<b>${f3(g_A)}&nbsp;g of salt, ${f3(mw_A)}&nbsp;g of water, cooled ${f3(dT_A)}&nbsp;°C</b>), how many kilojoules does one mole of salt take in as it dissolves?`,unit:"kJ/mol",ans:mw_A*4.18*dT_A/1000/(g_A/80.05),tol:T}]},
+       {html:`From that run (<b>${f3(g_A)}&nbsp;g of salt, ${f3(mw_A)}&nbsp;g of water, cooled ${f3(dT_A)}&nbsp;°C</b>), how many kilojoules does one mole of salt take in as it dissolves?`,unit:"kJ/mol",ans:(mw_A+g_A)*4.18*dT_A/1000/(g_A/80.05),tol:T}]},
      {t:"Hand warmer", story:"On a cold day at a football game, a fan's hand warmer heats up as a salt dissolves inside it.",
       eq:"q = m\u00b7c\u00b7\u0394T",
-      eqsub:"c of water = 4.18 J/(g\u00b7\u00b0C); heat per mole = q \u00f7 moles",
+      eqsub:"m = mass of the whole solution (water + salt); c = 4.18 J/(g\u00b7\u00b0C); heat per mole = q \u00f7 moles",
       mm:"CaCl<sub>2</sub> 110.98",
-      hint:"The water gained heat: mass \u00d7 4.18 \u00d7 the temperature rise. Change grams of CaCl\u2082 to moles with 110.98 g/mol. Divide q (in kJ) by the moles.",
+      hint:"The solution gained heat. Add the salt and the water to get its mass, then multiply by 4.18 and the temperature rise. Change grams of CaCl\u2082 to moles with 110.98 g/mol. Divide q (in kJ) by the moles.",
       qs:[
-       {html:`In a lab model of the warmer, <b>${f3(g_B)}&nbsp;g of CaCl<sub>2</sub> dissolves in ${f3(mw_B)}&nbsp;g of water</b> and the water warms by <b>${f3(dT_B)}&nbsp;°C</b>. How much heat did the water gain?`,unit:"J",ans:mw_B*4.18*dT_B,tol:T},
+       {html:`In a lab model of the warmer, <b>${f3(g_B)}&nbsp;g of CaCl<sub>2</sub> dissolves in ${f3(mw_B)}&nbsp;g of water</b> and the solution warms by <b>${f3(dT_B)}&nbsp;°C</b>. How much heat did the solution gain?`,unit:"J",ans:(mw_B+g_B)*4.18*dT_B,tol:T},
        {html:`How many moles of CaCl<sub>2</sub> are in <b>${f3(g_B)}&nbsp;g</b>?`,unit:"mol",ans:g_B/110.98,tol:T},
-       {html:`From that run (<b>${f3(g_B)}&nbsp;g of CaCl<sub>2</sub>, ${f3(mw_B)}&nbsp;g of water, warmed ${f3(dT_B)}&nbsp;°C</b>), how many kilojoules does one mole give off as it dissolves?`,unit:"kJ/mol",ans:mw_B*4.18*dT_B/1000/(g_B/110.98),tol:T}]},
+       {html:`From that run (<b>${f3(g_B)}&nbsp;g of CaCl<sub>2</sub>, ${f3(mw_B)}&nbsp;g of water, warmed ${f3(dT_B)}&nbsp;°C</b>), how many kilojoules does one mole give off as it dissolves?`,unit:"kJ/mol",ans:(mw_B+g_B)*4.18*dT_B/1000/(g_B/110.98),tol:T}]},
      {t:"Acid meets base", story:"In a foam cup, a student pours hydrochloric acid into sodium hydroxide solution. The mix gets warm.",
       eq:"q = m\u00b7c\u00b7\u0394T",
       eqsub:"the mixed solution is 1.00 g/mL with c = 4.18 J/(g\u00b7\u00b0C); moles of water formed = M \u00d7 L of acid",

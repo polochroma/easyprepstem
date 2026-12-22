@@ -121,10 +121,10 @@ const PACK={
     const Vd_A=[1.55, 1.7, 1.9, 2.05, 2.3, 2.45, 2.75, 3.0][r0];
     const Pd_A=[0.82, 0.79, 0.76, 0.745, 0.71, 0.68, 0.65, 0.62][r0];
     const r1=(k+3)%8;
-    const V1_B=[10.0, 12.0, 15.0, 18.0, 20.0, 24.0, 25.0, 30.0][r1];
-    const V2_B=[6.5, 7.5, 9.0, 11.5, 12.5, 14.5, 16.0, 19.5][r1];
+    const V1_B=[1.0, 1.2, 1.5, 1.8, 2.0, 2.4, 2.5, 3.0][r1];
+    const V2_B=[0.65, 0.75, 0.9, 1.15, 1.25, 1.45, 1.6, 1.95][r1];
     const P3_B=[152, 168, 185, 205, 218, 235, 247, 265][r1];
-    const V4_B=[13.5, 16.5, 20.5, 24.5, 27.5, 32.5, 34.5, 41.5][r1];
+    const V4_B=[1.35, 1.65, 2.05, 2.45, 2.75, 3.25, 3.45, 4.15][r1];
     const r2=(j+k)%8;
     const V1_C=[5.4, 5.85, 6.25, 6.7, 7.15, 7.55, 8.05, 8.45][r2];
     const P2_C=[84.5, 79.5, 74.5, 69.5, 64.5, 59.5, 54.5, 49.5][r2];
@@ -132,10 +132,10 @@ const PACK={
     const Vd_C=[3.85, 4.15, 4.45, 4.75, 5.05, 5.35, 5.65, 5.95][r2];
     const Pd_C=[118, 123, 128, 133, 138, 143, 148, 153][r2];
     const r3=(3*j+k+1)%8;
-    const V1_D=[6.25, 6.85, 7.45, 8.05, 8.65, 9.25, 9.85, 10.5][r3];
+    const V1_D=[0.625, 0.685, 0.745, 0.805, 0.865, 0.925, 0.985, 1.05][r3];
     const P2_D=[0.815, 0.765, 0.715, 0.665, 0.615, 0.565, 0.515, 0.465][r3];
-    const V2b_D=[9.45, 10.3, 11.4, 12.6, 13.9, 15.3, 16.7, 18.3][r3];
-    const Vd_D=[14.6, 15.8, 17.2, 18.6, 20.1, 21.4, 22.9, 24.4][r3];
+    const V2b_D=[0.945, 1.03, 1.14, 1.26, 1.39, 1.53, 1.67, 1.83][r3];
+    const Vd_D=[1.46, 1.58, 1.72, 1.86, 2.01, 2.14, 2.29, 2.44][r3];
     const Pd_D=[0.455, 0.485, 0.525, 0.555, 0.595, 0.635, 0.675, 0.705][r3];
     return [
      {t:"Bag of chips on a mountain drive", story:"A family packs a sealed bag of chips at the beach and drives up into the mountains. By the top, the bag is puffed up tight.",
@@ -146,30 +146,30 @@ const PACK={
        {html:`The bag holds <b>${f3(V1_A)}&nbsp;L of air at 1.00&nbsp;atm</b> on the beach. What is its volume at the top, where the pressure is <b>${f3(P2_A)}&nbsp;atm</b>?`,unit:"L",ans:1.00*V1_A/P2_A,tol:T},
        {html:`A bigger bag starts at <b>${f3(Vb_A)}&nbsp;L at 1.00&nbsp;atm</b> and swells to <b>${f3(Vc_A)}&nbsp;L</b> on the way up. What is the air pressure there?`,unit:"atm",ans:1.00*Vb_A/Vc_A,tol:T},
        {html:`On the way back down, a bag measures <b>${f3(Vd_A)}&nbsp;L at ${f3(Pd_A)}&nbsp;atm</b>. What is its volume back at the beach, at 1.00&nbsp;atm?`,unit:"L",ans:Vd_A*Pd_A/1.00,tol:T}]},
-     {t:"Syringe in science class", story:"A student pulls air into a syringe, holds a finger over the tip, and pushes the plunger in.",
+     {t:"Air compressor at a tire shop", story:"An air compressor traps air in a metal cylinder. A piston slides in to squeeze the air, or slides back to give it more room.",
       eq:"P<sub>1</sub>V<sub>1</sub> = P<sub>2</sub>V<sub>2</sub>",
       eqsub:"the air starts at 101 kPa, normal air pressure",
-      hint:"P1V1 = P2V2. The air in the syringe starts at 101 kPa. Multiply that by the starting volume, then divide by the new volume or the new pressure.",
+      hint:"P1V1 = P2V2. The air in the cylinder starts at 101 kPa. Multiply that by the starting volume, then divide by the new volume or the new pressure.",
       qs:[
-       {html:`The syringe holds <b>${f3(V1_B)}&nbsp;mL of air</b>. The student pushes it to <b>${f3(V2_B)}&nbsp;mL</b>. What is the pressure inside now?`,unit:"kPa",ans:101*V1_B/V2_B,tol:T},
-       {html:`Starting again from <b>${f3(V1_B)}&nbsp;mL</b>, the student pushes until the pressure reads <b>${f3(P3_B)}&nbsp;kPa</b>. What is the volume now?`,unit:"mL",ans:101*V1_B/P3_B,tol:T},
-       {html:`Starting again from <b>${f3(V1_B)}&nbsp;mL</b>, the student pulls the plunger out to <b>${f3(V4_B)}&nbsp;mL</b>. What is the pressure inside now?`,unit:"kPa",ans:101*V1_B/V4_B,tol:T}]},
-     {t:"Weather balloon", story:"A weather balloon is let go from the ground and rises into thinner air. It keeps getting bigger as it goes up.",
+       {html:`The cylinder holds <b>${f3(V1_B)}&nbsp;L of air</b>. The piston squeezes it to <b>${f3(V2_B)}&nbsp;L</b>. What is the pressure inside now?`,unit:"kPa",ans:101*V1_B/V2_B,tol:T},
+       {html:`Starting again from <b>${f3(V1_B)}&nbsp;L</b>, the piston slides in until the pressure reads <b>${f3(P3_B)}&nbsp;kPa</b>. What is the volume now?`,unit:"L",ans:101*V1_B/P3_B,tol:T},
+       {html:`Starting again from <b>${f3(V1_B)}&nbsp;L</b>, the piston slides back until the air takes up <b>${f3(V4_B)}&nbsp;L</b>. What is the pressure inside now?`,unit:"kPa",ans:101*V1_B/V4_B,tol:T}]},
+     {t:"Lost party balloon", story:"A party balloon slips out of a hand at the park and rises into thinner air. It keeps getting bigger as it goes up.",
       eq:"P<sub>1</sub>V<sub>1</sub> = P<sub>2</sub>V<sub>2</sub>",
       eqsub:"treat the temperature as constant, and the balloon starts at 101 kPa",
       hint:"Pressure times volume stays the same. Multiply the starting pressure by the starting volume, then divide by the new pressure or the new volume.",
       qs:[
-       {html:`The balloon holds <b>${f3(V1_C)}&nbsp;m³ of gas at 101&nbsp;kPa</b>. What is its volume where the air pressure is <b>${f3(P2_C)}&nbsp;kPa</b>?`,unit:"m\u00b3",ans:101*V1_C/P2_C,tol:T},
-       {html:`Starting again from <b>${f3(V1_C)}&nbsp;m³ at 101&nbsp;kPa</b>, the balloon gets bigger until it is <b>${f3(V2b_C)}&nbsp;m³</b>. What is the air pressure there?`,unit:"kPa",ans:101*V1_C/V2b_C,tol:T},
-       {html:`A test balloon is squeezed in a pressure tank from <b>${f3(Vd_C)}&nbsp;m³ at 101&nbsp;kPa</b> to <b>${f3(Pd_C)}&nbsp;kPa</b>. What is its new volume?`,unit:"m\u00b3",ans:101*Vd_C/Pd_C,tol:T}]},
-     {t:"Marshmallow in a vacuum jar", story:"A teacher seals a marshmallow in a jar and pumps air out. The marshmallow puffs up and gets bigger.",
+       {html:`The balloon holds <b>${f3(V1_C)}&nbsp;L of gas at 101&nbsp;kPa</b>. What is its volume where the air pressure is <b>${f3(P2_C)}&nbsp;kPa</b>?`,unit:"L",ans:101*V1_C/P2_C,tol:T},
+       {html:`Starting again from <b>${f3(V1_C)}&nbsp;L at 101&nbsp;kPa</b>, the balloon gets bigger until it is <b>${f3(V2b_C)}&nbsp;L</b>. What is the air pressure there?`,unit:"kPa",ans:101*V1_C/V2b_C,tol:T},
+       {html:`Another balloon is squeezed in a pressure tank from <b>${f3(Vd_C)}&nbsp;L at 101&nbsp;kPa</b> to <b>${f3(Pd_C)}&nbsp;kPa</b>. What is its new volume?`,unit:"L",ans:101*Vd_C/Pd_C,tol:T}]},
+     {t:"Marshmallow bag in a vacuum jar", story:"A teacher puts a sealed bag of marshmallows in a large jar and pumps air out of the jar. The bag puffs up and gets bigger.",
       eq:"P<sub>1</sub>V<sub>1</sub> = P<sub>2</sub>V<sub>2</sub>",
-      eqsub:"treat the air bubbles in the marshmallow as a gas at constant temperature",
+      eqsub:"treat the bag as a gas at constant temperature",
       hint:"P1V1 = P2V2. The jar starts at normal air pressure, 1.00 atm. Less pressure means more volume.",
       qs:[
-       {html:`The marshmallow starts at <b>${f3(V1_D)}&nbsp;cm³ at 1.00&nbsp;atm</b>. What is its volume when the jar reaches <b>${f3(P2_D)}&nbsp;atm</b>?`,unit:"cm\u00b3",ans:1.00*V1_D/P2_D,tol:T},
-       {html:`Starting again from <b>${f3(V1_D)}&nbsp;cm³ at 1.00&nbsp;atm</b>, it puffs up to <b>${f3(V2b_D)}&nbsp;cm³</b>. What is the pressure in the jar?`,unit:"atm",ans:1.00*V1_D/V2b_D,tol:T},
-       {html:`A big marshmallow measures <b>${f3(Vd_D)}&nbsp;cm³ at ${f3(Pd_D)}&nbsp;atm</b>. What is its volume when air is let back in to 1.00&nbsp;atm?`,unit:"cm\u00b3",ans:Vd_D*Pd_D/1.00,tol:T}]}
+       {html:`The bag starts at <b>${f3(V1_D)}&nbsp;L at 1.00&nbsp;atm</b>. What is its volume when the jar reaches <b>${f3(P2_D)}&nbsp;atm</b>?`,unit:"L",ans:1.00*V1_D/P2_D,tol:T},
+       {html:`Starting again from <b>${f3(V1_D)}&nbsp;L at 1.00&nbsp;atm</b>, the bag puffs up to <b>${f3(V2b_D)}&nbsp;L</b>. What is the pressure in the jar?`,unit:"atm",ans:1.00*V1_D/V2b_D,tol:T},
+       {html:`A bigger bag measures <b>${f3(Vd_D)}&nbsp;L at ${f3(Pd_D)}&nbsp;atm</b>. What is its volume when air is let back in to 1.00&nbsp;atm?`,unit:"L",ans:Vd_D*Pd_D/1.00,tol:T}]}
     ];
   }
 };

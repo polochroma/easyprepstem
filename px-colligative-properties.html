@@ -140,7 +140,7 @@ const PACK={
       qs:[
        {html:`A bucket mixes <b>${f3(g_A)}&nbsp;g of NaCl into ${f3(kg_A)}&nbsp;kg of water</b>. What is the molality?`,unit:"mol/kg",ans:g_A/58.44/kg_A,tol:T},
        {html:`How many degrees lower is the freezing point of that brine (<b>${f3(g_A)}&nbsp;g of NaCl in ${f3(kg_A)}&nbsp;kg of water</b>)?`,unit:"\u00b0C",ans:2*1.86*g_A/58.44/kg_A,tol:T},
-       {html:`A crew wants water to freeze <b>${f3(dT_A)}&nbsp;°C lower</b>. How many grams of NaCl go into <b>${f3(kg3_A)}&nbsp;kg of water</b>?`,unit:"g",ans:dT_A/(2*1.86)*kg3_A*58.44,tol:T}]},
+       {html:`To lower the freezing point of <b>${f3(kg3_A)}&nbsp;kg of water by ${f3(dT_A)}&nbsp;°C</b>, how many grams of NaCl are needed?`,unit:"g",ans:dT_A/(2*1.86)*kg3_A*58.44,tol:T}]},
      {t:"Car antifreeze", story:"A mechanic fills a car's radiator with a mix of water and antifreeze before winter. The same mix also keeps the engine from boiling over in summer.",
       eq:"\u0394T<sub>f</sub> = i\u00b7K<sub>f</sub>\u00b7m &nbsp; and &nbsp; \u0394T<sub>b</sub> = i\u00b7K<sub>b</sub>\u00b7m",
       eqsub:"antifreeze (ethylene glycol) does not split, so i = 1; K<sub>f</sub> = 1.86 \u00b0C/m; K<sub>b</sub> = 0.512 \u00b0C/m",

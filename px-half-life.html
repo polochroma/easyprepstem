@@ -111,7 +111,7 @@ const ART={"w":32,"h":32,"palette":["#232651","#2B2F5E","#33376C","#3B3F7A","#6B
 const PACK={
   id:"hl", prefix:"PXHL", c1:462, c2:8594, ls:"easyprep-pixel-hl-v1",
   title:"Half Life", short:"Half Life", nq:12,
-  lead:"In every half life, half of a radioactive sample decays. Count the half lives first, then halve the mass that many times. Type numbers like 1.72 \u00d7 10\u2074 as 1.72e4.",
+  lead:"In every half life, half of a radioactive sample decays. Count the half lives first, then halve the mass that many times. Type numbers like 1.72 \u00d7 10\u2074 as 1.72e4. The dose and dating samples are tiny: 1 g = 1,000 mg = 1,000,000 \u00b5g.",
   sets(k,j){
     const f3=x=>x.toPrecision(3).replace('-','\u2212'), T=0.01;
     const SUP={'-':'\u207b','0':'\u2070','1':'\u00b9','2':'\u00b2','3':'\u00b3','4':'\u2074','5':'\u2075','6':'\u2076','7':'\u2077','8':'\u2078','9':'\u2079'};
@@ -150,33 +150,33 @@ const PACK={
       eqsub:"n = time \u00f7 half life; the half life of Tc-99m is 6.01 hours",
       hint:"Divide the time by 6.01 hours to count the half lives. Halve the mass once for each half life. To find the start, double the mass left once for each half life.",
       qs:[
-       {html:`A sample starts with <b>${f3(m01_A)}&nbsp;g of Tc-99m</b>. How many grams are left after ${f3(t1_A)}&nbsp;hours?`,unit:"g",ans:m01_A*Math.pow(0.5,t1_A/6.01),tol:T},
-       {html:`Another sample of <b>${f3(m02_A)}&nbsp;g of Tc-99m</b> decays until only ${f3(mf2_A)}&nbsp;g is left. How many hours did that take?`,unit:"hours",ans:6.01*Math.log2(m02_A/mf2_A),tol:T},
-       {html:`After <b>${f3(t3_A)}&nbsp;hours, ${f3(m3_A)}&nbsp;g of Tc-99m</b> is left in a sample. How many grams were there at the start?`,unit:"g",ans:m3_A*Math.pow(2,t3_A/6.01),tol:T}]},
+       {html:`A sample starts with <b>${f3(m01_A)}&nbsp;µg of Tc-99m</b>. How many micrograms are left after ${f3(t1_A)}&nbsp;hours?`,unit:"µg",ans:m01_A*Math.pow(0.5,t1_A/6.01),tol:T},
+       {html:`Another sample of <b>${f3(m02_A)}&nbsp;µg of Tc-99m</b> decays until only ${f3(mf2_A)}&nbsp;µg is left. How many hours did that take?`,unit:"hours",ans:6.01*Math.log2(m02_A/mf2_A),tol:T},
+       {html:`After <b>${f3(t3_A)}&nbsp;hours, ${f3(m3_A)}&nbsp;µg of Tc-99m</b> is left in a sample. How many micrograms were there at the start?`,unit:"µg",ans:m3_A*Math.pow(2,t3_A/6.01),tol:T}]},
      {t:"Basement radon", story:"A radon test kit sits in a basement for a few days. Radon-222 is a radioactive gas that seeps up from the ground.",
       eq:"mass left = starting mass \u00d7 (\u00bd)<sup>n</sup>",
       eqsub:"n = time \u00f7 half life; the half life of Rn-222 is 3.82 days",
       hint:"n = time \u00f7 3.82 days. Multiply the starting mass by one half, n times. Working backward, multiply the mass left by 2, n times.",
       qs:[
-       {html:`A sample starts with <b>${f3(m01_B)}&nbsp;g of Rn-222</b>. How many grams are left after ${f3(t1_B)}&nbsp;days?`,unit:"g",ans:m01_B*Math.pow(0.5,t1_B/3.82),tol:T},
-       {html:`Another sample of <b>${f3(m02_B)}&nbsp;g of Rn-222</b> decays until only ${f3(mf2_B)}&nbsp;g is left. How many days did that take?`,unit:"days",ans:3.82*Math.log2(m02_B/mf2_B),tol:T},
-       {html:`After <b>${f3(t3_B)}&nbsp;days, ${f3(m3_B)}&nbsp;g of Rn-222</b> is left in a sample. How many grams were there at the start?`,unit:"g",ans:m3_B*Math.pow(2,t3_B/3.82),tol:T}]},
+       {html:`A sample starts with <b>${f3(m01_B)}&nbsp;mg of Rn-222</b>. How many milligrams are left after ${f3(t1_B)}&nbsp;days?`,unit:"mg",ans:m01_B*Math.pow(0.5,t1_B/3.82),tol:T},
+       {html:`Another sample of <b>${f3(m02_B)}&nbsp;mg of Rn-222</b> decays until only ${f3(mf2_B)}&nbsp;mg is left. How many days did that take?`,unit:"days",ans:3.82*Math.log2(m02_B/mf2_B),tol:T},
+       {html:`After <b>${f3(t3_B)}&nbsp;days, ${f3(m3_B)}&nbsp;mg of Rn-222</b> is left in a sample. How many milligrams were there at the start?`,unit:"mg",ans:m3_B*Math.pow(2,t3_B/3.82),tol:T}]},
      {t:"Thyroid treatment", story:"A doctor treats an overactive thyroid with iodine-131. The patient's body clears it as it decays over a few weeks.",
       eq:"mass left = starting mass \u00d7 (\u00bd)<sup>n</sup>",
       eqsub:"n = time \u00f7 half life; the half life of I-131 is 8.02 days",
       hint:"Count the half lives with time \u00f7 8.02 days. Each half life cuts the mass in half. Going backward, each half life doubles it.",
       qs:[
-       {html:`A sample starts with <b>${f3(m01_C)}&nbsp;g of I-131</b>. How many grams are left after ${f3(t1_C)}&nbsp;days?`,unit:"g",ans:m01_C*Math.pow(0.5,t1_C/8.02),tol:T},
-       {html:`Another sample of <b>${f3(m02_C)}&nbsp;g of I-131</b> decays until only ${f3(mf2_C)}&nbsp;g is left. How many days did that take?`,unit:"days",ans:8.02*Math.log2(m02_C/mf2_C),tol:T},
-       {html:`After <b>${f3(t3_C)}&nbsp;days, ${f3(m3_C)}&nbsp;g of I-131</b> is left in a sample. How many grams were there at the start?`,unit:"g",ans:m3_C*Math.pow(2,t3_C/8.02),tol:T}]},
+       {html:`A sample starts with <b>${f3(m01_C)}&nbsp;µg of I-131</b>. How many micrograms are left after ${f3(t1_C)}&nbsp;days?`,unit:"µg",ans:m01_C*Math.pow(0.5,t1_C/8.02),tol:T},
+       {html:`Another sample of <b>${f3(m02_C)}&nbsp;µg of I-131</b> decays until only ${f3(mf2_C)}&nbsp;µg is left. How many days did that take?`,unit:"days",ans:8.02*Math.log2(m02_C/mf2_C),tol:T},
+       {html:`After <b>${f3(t3_C)}&nbsp;days, ${f3(m3_C)}&nbsp;µg of I-131</b> is left in a sample. How many micrograms were there at the start?`,unit:"µg",ans:m3_C*Math.pow(2,t3_C/8.02),tol:T}]},
      {t:"Carbon dating", story:"A museum dates a wooden canoe and an old bone by measuring the carbon-14 left in them.",
       eq:"mass left = starting mass \u00d7 (\u00bd)<sup>n</sup>",
       eqsub:"n = time \u00f7 half life; the half life of C-14 is 5730 years",
       hint:"n = time \u00f7 5730 years. Halve the starting amount once for each half life. To find how much carbon-14 was there at first, double the amount left once for each half life.",
       qs:[
-       {html:`A sample starts with <b>${f3(m01_D)}&nbsp;g of C-14</b>. How many grams are left after ${sci(t1_D)}&nbsp;years?`,unit:"g",ans:m01_D*Math.pow(0.5,t1_D/5730),tol:T},
-       {html:`Another sample of <b>${f3(m02_D)}&nbsp;g of C-14</b> decays until only ${f3(mf2_D)}&nbsp;g is left. How many years did that take?`,unit:"years",ans:5730*Math.log2(m02_D/mf2_D),tol:T},
-       {html:`After <b>${sci(t3_D)}&nbsp;years, ${f3(m3_D)}&nbsp;g of C-14</b> is left in a sample. How many grams were there at the start?`,unit:"g",ans:m3_D*Math.pow(2,t3_D/5730),tol:T}]}
+       {html:`A sample starts with <b>${f3(m01_D)}&nbsp;mg of C-14</b>. How many milligrams are left after ${sci(t1_D)}&nbsp;years?`,unit:"mg",ans:m01_D*Math.pow(0.5,t1_D/5730),tol:T},
+       {html:`Another sample of <b>${f3(m02_D)}&nbsp;mg of C-14</b> decays until only ${f3(mf2_D)}&nbsp;mg is left. How many years did that take?`,unit:"years",ans:5730*Math.log2(m02_D/mf2_D),tol:T},
+       {html:`After <b>${sci(t3_D)}&nbsp;years, ${f3(m3_D)}&nbsp;mg of C-14</b> is left in a sample. How many milligrams were there at the start?`,unit:"mg",ans:m3_D*Math.pow(2,t3_D/5730),tol:T}]}
     ];
   }
 };

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Conservation of Energy Pixel Art Practice | EasyPrep STEM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1B2440;--navy2:#263257;--ivory:#F5EEDF;--gold:#F3B62F;--red:#E2533A;--teal:#3FA39A;--ink:#1B2440;--mute:#5A5F78;--line:#D9D0BC}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Jost,system-ui,sans-serif;font-weight:500;background:var(--navy);color:var(--ink);font-size:17px;line-height:1.45}
+header{display:flex;align-items:center;gap:12px;padding:12px 20px;color:var(--ivory)}
+header .brand{font-weight:700;letter-spacing:.02em}
+header .brand span{color:var(--gold)}
+header .room{margin-left:auto;font-style:italic;opacity:.9;text-align:right}
+main{max-width:1180px;margin:0 auto;padding:0 16px 28px}
+.card{background:var(--ivory);border-radius:14px;padding:20px 22px}
+h1{font-size:30px;line-height:1.15;margin:0 0 10px;font-weight:700}
+h2{font-size:21px;margin:0;font-weight:700}
+p{margin:0 0 10px}
+.mute{color:var(--mute)}
+button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:11px 20px;cursor:pointer;background:var(--navy);color:var(--ivory)}
+button.ghost{background:transparent;color:var(--navy);border:2px solid var(--navy);padding:9px 16px}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input[type=text]{font:inherit;font-weight:600;padding:9px 11px;border:2px solid var(--navy);border-radius:9px;background:#fff;color:var(--ink);width:140px}
+#inName{width:100%;max-width:340px}
+#start{max-width:760px;margin:10px auto 0}
+#start .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+#start .lines p{margin:0 0 14px}
+#work{display:none;grid-template-columns:minmax(280px,440px) 1fr;gap:18px;align-items:start}
+.artbox{background:var(--navy2);border-radius:14px;padding:14px;position:sticky;top:10px}
+canvas{display:block;width:100%;height:auto;border-radius:8px;image-rendering:pixelated;background:#E7E1D2}
+.bar{height:12px;border-radius:99px;background:#34406a;margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .4s}
+.who{color:var(--ivory);font-size:15px;margin-top:8px;opacity:.95;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.who b{font-weight:600}
+.sets{display:grid;gap:14px}
+.sethead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.tag{background:var(--navy);color:var(--gold);border-radius:999px;padding:3px 12px;font-size:14px;font-weight:700;white-space:nowrap}
+.eq small.mm{margin-top:5px;padding-top:5px;border-top:1px dashed var(--line);color:var(--ink);font-weight:600}
+.eq{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:9px 13px;margin:8px 0 6px;font-weight:600}
+.eq small{display:block;color:var(--mute);font-weight:500}
+.q{display:grid;grid-template-columns:1fr auto;gap:8px 14px;align-items:center;padding:10px 0;border-top:1.5px solid var(--line)}
+.q .ans{display:flex;align-items:center;gap:7px;white-space:nowrap}
+.q.bad input{border-color:var(--red);background:#fdeeea}
+.q.good input{border-color:var(--teal);background:#eaf6f4}
+.q .mk{font-weight:700;color:var(--teal);min-width:1.1em}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.fb{margin-top:10px;border-radius:10px;padding:9px 13px;display:none;font-weight:600}
+.fb.no{display:block;background:#fdeeea;border:1.5px solid var(--red)}
+.fb.yes{display:block;background:#eaf6f4;border:1.5px solid var(--teal)}
+.hint{margin-top:10px;border-radius:10px;padding:10px 13px;background:#fff7dd;border:1.5px solid var(--gold);display:none}
+.done{text-align:center;display:none}
+.code{display:inline-block;font-size:28px;font-weight:700;letter-spacing:.06em;background:var(--navy);color:var(--gold);border-radius:12px;padding:10px 20px;margin:8px 0;white-space:nowrap}
+.bigpic{display:none;margin:12px auto 4px;max-width:420px}
+table.sum{border-collapse:collapse;margin:10px auto 0;font-size:15px;text-align:left}
+table.sum td{padding:3px 12px;border-bottom:1px solid var(--line)}
+footer{color:#c9cfe4;font-size:14px;text-align:center;padding:0 16px 22px}
+@media (max-width:359px){.q .ans{flex-wrap:wrap} .code{font-size:19px!important;padding:9px 10px!important;letter-spacing:.03em}}
+@media (max-width:820px){
+  #work{grid-template-columns:1fr}
+  .artbox{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center;padding:8px 10px;border-radius:0 0 14px 14px;margin:0 -16px}
+  .artbox .bar{margin-top:0}
+  .q{grid-template-columns:1fr}
+  h1{font-size:25px}
+  .code{font-size:22px;padding:9px 14px}
+  .bigpic{display:block}
+  header .room{font-size:15px}
+}
+</style>
+</head>
+<body>
+<header><div class="brand">easy<span>prep</span> STEM</div><div class="room">Conservation of Energy Pixel Art Practice</div></header>
+<main>
+  <section id="start" class="card">
+    <h1>Conservation of Energy</h1>
+    <div class="lines">
+      <p>A picture is hidden under the gray squares.</p>
+      <p>Each right answer fills in part of it.</p>
+      <p>Answer all twelve to see the whole picture and get your completion code.</p>
+    </div>
+    <p class="mute" id="startNote">Your numbers come from your name, so type it the same way every time. You need a calculator. Give answers to three significant figures.</p>
+    <div id="resume" style="display:none"><p><b id="resName"></b> has a practice in progress on this device.</p><div class="row"><button id="btnResume">Continue</button><button class="ghost" id="btnNew">I am someone else</button></div></div>
+    <div class="row" id="nameRow"><input id="inName" type="text" placeholder="First and last name" autocomplete="off" maxlength="40" aria-label="Your first and last name"><button id="btnStart">Start</button></div>
+    <p id="nameMsg" class="mute" style="margin-top:8px"></p>
+  </section>
+
+  <section id="work">
+    <div class="artbox">
+      <canvas id="art" width="512" height="512" role="img" aria-label="Pixel art picture that fills in as answers check"></canvas>
+      <div><div class="bar" aria-hidden="true"><i id="barFill"></i></div><div class="who" id="who"></div></div>
+    </div>
+    <div>
+      <div class="card done" id="done" style="margin-bottom:14px"></div>
+      <div class="card" id="leadCard" style="margin-bottom:14px"><p id="lead"></p><p style="margin:0"><b id="answerLine">Give answers to three significant figures.</b></p></div>
+      <div class="sets" id="sets"></div>
+    </div>
+  </section>
+</main>
+<footer>© EasyPrep STEM. One teacher, one classroom per license.</footer>
+
+<script>
+"use strict";
+const ART={"w":32,"h":32,"palette":["#1E8FD0","#1F7F48","#35A862","#58B4EA","#5FD0F0","#6A4BA8","#8A5A34","#8FD6F6","#A88BE0","#D8F7FF","#D96F12","#F2614E","#F4DDB0","#FF6FA5","#FF9A2E","#FFC45C","#FFD23F","#FFFFFF"],"cells":[[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3],[3,3,3,3,3,11,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,16,3,3,3,3,3,3,3,3,3,3],[3,3,3,3,11,11,11,3,3,3,3,3,3,3,3,3,3,3,3,16,16,16,16,16,3,3,3,3,3,3,3,3],[3,3,3,17,17,17,17,17,3,3,3,3,3,3,3,3,3,3,3,16,16,16,16,16,3,3,3,3,3,3,3,3],[3,3,11,11,11,11,11,11,11,3,3,3,3,3,3,3,3,3,16,16,16,16,16,16,16,17,17,17,17,17,17,3],[3,17,17,17,17,17,17,17,17,17,3,3,3,3,3,3,3,3,3,16,16,16,16,16,17,17,17,17,17,17,17,17],[3,3,5,3,3,3,3,3,5,3,3,3,3,3,3,3,3,3,3,16,16,16,16,16,3,3,3,3,3,3,3,3],[3,3,5,3,3,3,3,3,5,3,3,3,3,3,3,3,3,3,3,3,3,16,3,3,3,3,2,2,3,2,2,3],[7,7,5,7,7,7,7,7,5,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,2,2,2,1,2,1,2,2],[7,8,8,8,8,8,8,8,8,15,7,7,7,7,7,7,7,7,7,7,7,7,7,2,2,1,1,1,1,1,1,2],[7,8,8,8,8,8,8,8,8,9,15,7,7,7,7,17,17,17,17,17,7,7,7,2,2,7,7,1,1,1,7,7],[7,7,5,7,7,7,7,7,5,9,9,7,7,7,17,17,17,17,17,17,17,17,7,2,7,7,2,2,7,2,2,7],[7,7,5,8,8,8,8,8,5,14,9,15,7,7,7,7,7,7,7,7,7,7,7,7,7,7,2,7,6,7,2,7],[7,7,5,7,7,7,7,7,5,14,14,9,15,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,6,7,7,7],[7,7,5,7,7,7,7,7,5,10,14,9,9,15,15,15,7,7,7,7,7,7,7,7,7,7,7,7,6,7,7,7],[7,7,5,8,8,8,8,8,5,7,10,14,9,9,9,9,15,7,7,7,7,7,7,7,7,7,7,7,6,7,7,7],[7,7,5,7,7,7,7,7,5,7,7,14,14,9,9,9,9,15,7,7,7,7,7,7,7,7,7,7,6,7,7,7],[7,7,5,7,7,7,7,7,5,7,7,10,14,14,14,14,9,9,7,7,7,7,7,7,7,7,7,7,7,6,7,7],[7,7,5,8,8,8,8,8,5,7,7,7,10,14,14,14,14,9,15,7,7,7,7,7,7,7,7,7,7,6,7,7],[7,7,5,7,7,7,7,7,5,7,7,7,7,10,10,10,14,14,9,15,7,7,7,7,7,7,7,7,7,6,7,7],[7,7,5,7,7,7,7,7,5,7,7,7,7,7,5,7,10,14,9,9,15,15,15,7,7,7,7,7,7,6,7,7],[12,12,5,8,8,8,8,8,5,12,12,12,12,12,5,12,12,10,14,9,9,9,9,15,12,12,12,12,12,12,12,12],[12,12,5,12,12,12,12,12,5,12,12,12,12,12,5,12,12,12,14,14,9,9,9,9,15,12,12,12,12,17,12,12],[12,12,5,12,12,12,12,12,5,12,12,12,12,12,5,12,12,12,10,14,14,14,14,9,9,15,12,17,12,12,12,12],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,0,0,0,0,10,14,14,14,14,9,9,15,0,0,0,17,0],[4,0,0,0,0,0,4,4,4,0,0,0,0,0,4,4,4,0,0,0,10,10,10,14,14,9,9,0,17,0,4,17],[0,0,0,0,0,0,13,17,17,13,0,0,0,0,0,0,0,0,0,0,0,0,0,10,14,14,9,0,0,0,0,0],[4,4,4,0,0,13,13,17,17,13,13,0,0,0,0,0,4,4,4,0,0,0,0,0,10,14,14,17,0,0,17,0],[0,0,0,0,17,17,0,0,0,0,17,17,0,0,0,0,0,0,0,0,0,0,0,0,0,10,14,0,17,0,0,0],[0,0,0,0,17,17,4,0,0,0,17,17,4,4,4,0,0,0,0,0,4,4,4,0,0,0,10,17,4,17,4,0],[0,0,0,0,0,13,13,17,17,13,13,0,0,0,0,0,0,0,0,0,0,0,0,0,0,17,17,0,0,0,0,0],[4,0,0,0,0,0,13,17,17,13,0,0,0,0,4,4,4,0,0,0,0,0,4,4,4,0,0,0,0,0,4,4]],"region":[[2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2],[2,2,2,2,2,6,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,7,2,2,2,2,2,2,2,2,2,2],[2,2,2,2,6,6,6,2,2,2,2,2,2,2,2,2,2,2,2,7,7,7,7,7,2,2,2,2,2,2,2,2],[2,2,2,4,4,4,4,4,2,2,2,2,2,2,2,2,2,2,2,7,7,7,7,7,2,2,2,2,2,2,2,2],[2,2,6,6,6,6,6,6,6,2,2,2,2,2,2,2,2,2,7,7,7,7,7,7,7,4,4,4,4,4,4,2],[2,4,4,4,4,4,4,4,4,4,2,2,2,2,2,2,2,2,2,7,7,7,7,7,4,4,4,4,4,4,4,4],[2,2,8,2,2,2,2,2,8,2,2,2,2,2,2,2,2,2,2,7,7,7,7,7,2,2,2,2,2,2,2,2],[2,2,8,2,2,2,2,2,8,2,2,2,2,2,2,2,2,2,2,2,2,7,2,2,2,2,12,12,2,12,12,2],[1,1,8,1,1,1,1,1,8,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,12,12,12,12,12,12,12,12],[1,9,9,9,9,9,9,9,9,7,1,1,1,1,1,1,1,1,1,1,1,1,1,12,12,12,12,12,12,12,12,12],[1,9,9,9,9,9,9,9,9,10,7,1,1,1,1,4,4,4,4,4,1,1,1,12,12,1,1,12,12,12,1,1],[1,1,8,1,1,1,1,1,8,10,10,1,1,1,4,4,4,4,4,4,4,4,1,12,1,1,12,12,1,12,12,1],[1,1,8,9,9,9,9,9,8,11,10,7,1,1,1,1,1,1,1,1,1,1,1,1,1,1,12,1,6,1,12,1],[1,1,8,1,1,1,1,1,8,11,11,10,7,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,6,1,1,1],[1,1,8,1,1,1,1,1,8,6,11,10,10,7,7,7,1,1,1,1,1,1,1,1,1,1,1,1,6,1,1,1],[1,1,8,9,9,9,9,9,8,1,6,11,10,10,10,10,7,1,1,1,1,1,1,1,1,1,1,1,6,1,1,1],[1,1,8,1,1,1,1,1,8,1,1,11,11,10,10,10,10,7,1,1,1,1,1,1,1,1,1,1,6,1,1,1],[1,1,8,1,1,1,1,1,8,1,1,6,11,11,11,11,10,10,1,1,1,1,1,1,1,1,1,1,1,6,1,1],[1,1,8,9,9,9,9,9,8,1,1,1,6,11,11,11,11,10,7,1,1,1,1,1,1,1,1,1,1,6,1,1],[1,1,8,1,1,1,1,1,8,1,1,1,1,6,6,6,11,11,10,7,1,1,1,1,1,1,1,1,1,6,1,1],[1,1,8,1,1,1,1,1,8,1,1,1,1,1,8,1,6,11,10,10,7,7,7,1,1,1,1,1,1,6,1,1],[5,5,8,9,9,9,9,9,8,5,5,5,5,5,8,5,5,6,11,10,10,10,10,7,5,5,5,5,5,5,5,5],[5,5,8,5,5,5,5,5,8,5,5,5,5,5,8,5,5,5,11,11,10,10,10,10,7,5,5,5,5,4,5,5],[5,5,8,5,5,5,5,5,8,5,5,5,5,5,8,5,5,5,6,11,11,11,11,10,10,7,5,4,5,5,5,5],[3,3,3,3,3,3,3,3,3,3,3,3,3,3,8,3,3,3,3,6,11,11,11,11,10,10,7,3,3,3,4,3],[2,3,3,3,3,3,2,2,2,3,3,3,3,3,2,2,2,3,3,3,6,6,6,11,11,10,10,3,4,3,2,4],[3,3,3,3,3,3,6,4,4,6,3,3,3,3,3,3,3,3,3,3,3,3,3,6,11,11,10,3,3,3,3,3],[2,2,2,3,3,6,6,4,4,6,6,3,3,3,3,3,2,2,2,3,3,3,3,3,6,11,11,4,3,3,4,3],[3,3,3,3,4,4,3,3,3,3,4,4,3,3,3,3,3,3,3,3,3,3,3,3,3,6,11,3,4,3,3,3],[3,3,3,3,4,4,2,3,3,3,4,4,2,2,2,3,3,3,3,3,2,2,2,3,3,3,6,4,2,4,2,3],[3,3,3,3,3,6,6,4,4,6,6,3,3,3,3,3,3,3,3,3,3,3,3,3,3,4,4,3,3,3,3,3],[2,3,3,3,3,3,6,4,4,6,3,3,3,3,2,2,2,3,3,3,3,3,2,2,2,3,3,3,3,3,2,2]]};
+/* PACK: Conservation of Energy. Pixel art practice, 12 questions in 4 sets of 3. Written by Marketing, Dec 21, 2026, from bank-conservation-of-energy.md.
+   Every set takes all three questions from one row of its tables (row index under each set). Every given prints with
+   three significant figures (f3); students answer to three. WORKED BANK: the bank file lists every row's worked answers.
+   KE = ½mv², PE = mgh, g = 9.80 m/s². Sets A and B, no friction: KE₁ + PE₁ = KE₂ + PE₂, and the mass cancels. Sets C and D, with friction: starting energy = ending energy + thermal energy. */
+const PACK={
+  id:"ce", prefix:"PXCE", c1:493, c2:20401, c3:16, ls:"easyprep-pixel-ce-v1",
+  title:"Conservation of Energy", short:"Conservation of Energy", nq:12,
+  lead:"Energy can change form, but the total stays the same. When there is friction, some of the mechanical energy becomes thermal energy.",
+  sets(k,j){
+    const f3=x=>x.toPrecision(3).replace('-','\u2212'), T=0.01;
+    const r0=j%8;
+    const v1_A=[2.15, 2.35, 1.85, 2.55, 1.65, 2.75, 1.95, 2.25][r0];
+    const h_A=[1.45, 1.65, 1.85, 2.05, 2.25, 1.55, 1.95, 2.35][r0];
+    const v_A=[7.15, 7.35, 7.55, 7.75, 7.95, 8.15, 8.35, 8.55][r0];
+    const h2_A=[1.15, 1.35, 1.25, 1.55, 1.75, 1.65, 1.95, 1.85][r0];
+    const vb_A=[6.85, 7.25, 6.45, 7.65, 6.25, 7.05, 7.45, 8.05][r0];
+    const vt_A=[2.45, 3.15, 1.75, 2.95, 2.05, 2.65, 3.35, 3.65][r0];
+    const r1=(k+3)%8;
+    const h1_B=[1.95, 2.05, 2.15, 2.25, 2.35, 1.85, 2.45, 1.75][r1];
+    const v1_B=[8.85, 9.05, 9.25, 9.45, 9.65, 9.85, 8.75, 8.95][r1];
+    const v2_B=[4.85, 5.05, 5.25, 5.45, 5.65, 5.85, 4.75, 4.95][r1];
+    const v3_B=[2.15, 2.35, 2.55, 2.75, 2.95, 3.15, 3.35, 3.55][r1];
+    const h3_B=[2.55, 2.62, 2.57, 2.64, 2.59, 2.66, 2.61, 2.68][r1];
+    const r2=(j+k)%8;
+    const m_C=[62.5, 65.5, 68.5, 71.5, 74.5, 77.5, 80.5, 83.5][r2];
+    const h_C=[5.25, 5.65, 6.05, 6.45, 6.85, 7.25, 7.65, 8.05][r2];
+    const v_C=[8.15, 8.45, 8.65, 9.15, 9.35, 9.85, 9.65, 10.2][r2];
+    const h2_C=[4.15, 4.45, 4.75, 5.05, 5.35, 5.65, 5.95, 6.25][r2];
+    const E_C=[615, 665, 715, 765, 815, 865, 915, 965][r2];
+    const E3_C=[985, 945, 905, 895, 855, 825, 795, 755][r2];
+    const d_C=[72.5, 66.5, 61.5, 57.5, 53.5, 49.5, 46.5, 42.5][r2];
+    const r3=(3*j+k+1)%8;
+    const m_D=[48.5, 51.5, 54.5, 57.5, 60.5, 63.5, 66.5, 69.5][r3];
+    const h_D=[6.15, 6.55, 6.95, 7.35, 7.75, 8.15, 8.55, 8.95][r3];
+    const E_D=[625, 675, 725, 775, 825, 875, 925, 975][r3];
+    const h2_D=[5.55, 5.95, 6.35, 6.75, 7.15, 7.55, 7.95, 8.35][r3];
+    const v2_D=[9.55, 9.65, 10.4, 10.3, 11.1, 11.2, 11.3, 11.9][r3];
+    const m3_D=[72.5, 69.5, 66.5, 63.5, 59.5, 56.5, 53.5, 49.5][r3];
+    const v3_D=[8.65, 8.95, 9.25, 9.55, 9.85, 10.2, 10.4, 10.7][r3];
+    const E3_D=[955, 905, 865, 815, 765, 715, 665, 615][r3];
+    return [
+     {t:"Skate ramp", story:"Skaters roll back and forth between two curved ramps with a flat section in the middle. Heights are measured from the flat section, and friction is small enough to ignore.",
+      eq:"KE<sub>1</sub> + PE<sub>1</sub> = KE<sub>2</sub> + PE<sub>2</sub>",
+      eqsub:"KE = \u00bdmv\u00b2 and PE = mgh, with g = 9.80 m/s\u00b2<br>The mass is in every term, so it cancels.",
+      hint:"Write \u00bdv\u00b2 + gh for the first position and for the second position, and set them equal. On the flat section, h = 0. Solve for the one value you do not know.",
+      qs:[
+       {html:`A skater is moving at <b>${f3(v1_A)}&nbsp;m/s</b> when she is <b>${f3(h_A)}&nbsp;m</b> up the ramp, on her way down. How fast is she moving on the flat section?`,unit:"m/s",ans:Math.sqrt(v1_A*v1_A+2*9.80*h_A),tol:T},
+       {html:`A second skater crosses the flat section at <b>${f3(v_A)}&nbsp;m/s</b>. How fast is he moving when he is <b>${f3(h2_A)}&nbsp;m</b> up the other ramp?`,unit:"m/s",ans:Math.sqrt(v_A*v_A-2*9.80*h2_A),tol:T},
+       {html:`A third skater crosses the flat section at <b>${f3(vb_A)}&nbsp;m/s</b> and is still moving at <b>${f3(vt_A)}&nbsp;m/s</b> at the top edge of the ramp. How high is the top edge?`,unit:"m",ans:(vb_A*vb_A-vt_A*vt_A)/(2*9.80),tol:T}]},
+     {t:"Basketball shot", story:"A basketball slows down as it rises toward the hoop and speeds up as it falls. Heights are measured from the floor, and air resistance is small enough to ignore.",
+      eq:"KE<sub>1</sub> + PE<sub>1</sub> = KE<sub>2</sub> + PE<sub>2</sub>",
+      eqsub:"KE = \u00bdmv\u00b2 and PE = mgh, with g = 9.80 m/s\u00b2",
+      hint:"The ball has both kinds of energy at both positions, so keep all four terms. If the question gives no mass, divide every term by the mass first. For the last question, the floor is h = 0, so all of the energy is kinetic there.",
+      qs:[
+       {html:`A player lets go of the ball <b>${f3(h1_B)}&nbsp;m</b> above the floor, and it leaves at <b>${f3(v1_B)}&nbsp;m/s</b>. The hoop is <b>3.05&nbsp;m</b> above the floor. How fast is the ball moving when it reaches the hoop?`,unit:"m/s",ans:Math.sqrt(v1_B*v1_B-2*9.80*(3.05-h1_B)),tol:T},
+       {html:`That same shot (<b>${f3(v1_B)}&nbsp;m/s, ${f3(h1_B)}&nbsp;m</b> above the floor) is moving at <b>${f3(v2_B)}&nbsp;m/s</b> at its highest point. How high above the floor is the highest point?`,unit:"m",ans:h1_B+(v1_B*v1_B-v2_B*v2_B)/(2*9.80),tol:T},
+       {html:`A basketball with a mass of <b>0.620&nbsp;kg</b> drops out of the net at <b>${f3(v3_B)}&nbsp;m/s</b>, <b>${f3(h3_B)}&nbsp;m</b> above the floor. How much kinetic energy does it have just before it hits the floor?`,unit:"J",ans:0.5*0.620*v3_B*v3_B+0.620*9.80*h3_B,tol:T}]},
+     {t:"Coasting downhill", story:"A cyclist stops pedaling at the top of a hill and coasts down from rest. Friction and air resistance turn some of the energy into thermal energy. The mass given is the cyclist and the bike together.",
+      eq:"PE at the top = KE at the bottom + E<sub>thermal</sub>",
+      eqsub:"PE = mgh, KE = \u00bdmv\u00b2, g = 9.80 m/s\u00b2<br>E<sub>thermal</sub> = average force \u00d7 distance",
+      hint:"Find the potential energy at the top first. The kinetic energy at the bottom and the thermal energy add up to it. To find a speed, find the kinetic energy first, then solve KE = \u00bdmv\u00b2 for v.",
+      qs:[
+       {html:`The cyclist and bike have a mass of <b>${f3(m_C)}&nbsp;kg</b>. They start <b>${f3(h_C)}&nbsp;m</b> above the bottom and reach it at <b>${f3(v_C)}&nbsp;m/s</b>. How much energy became thermal energy?`,unit:"J",ans:m_C*9.80*h_C-0.5*m_C*v_C*v_C,tol:T},
+       {html:`On a lower hill, the same <b>${f3(m_C)}&nbsp;kg</b> starts <b>${f3(h2_C)}&nbsp;m</b> above the bottom, and <b>${f3(E_C)}&nbsp;J</b> becomes thermal energy on the way down. How fast are they moving at the bottom?`,unit:"m/s",ans:Math.sqrt(2*(m_C*9.80*h2_C-E_C)/m_C),tol:T},
+       {html:`On a gravel path, <b>${f3(E3_C)}&nbsp;J</b> becomes thermal energy over <b>${f3(d_C)}&nbsp;m</b>. What is the average force of friction and air resistance together?`,unit:"N",ans:E3_C/d_C,tol:T}]},
+     {t:"Zip line", story:"Riders step off a platform and speed up as the zip line carries them lower. The pulley rubs on the cable, so some of the energy becomes thermal energy. Heights are measured from the end of the ride, and each rider starts from rest.",
+      eq:"PE at the start = KE at the end + E<sub>thermal</sub>",
+      eqsub:"PE = mgh, KE = \u00bdmv\u00b2, g = 9.80 m/s\u00b2",
+      hint:"All of the starting energy is potential energy. What is left after the thermal energy is kinetic energy. For the percent, divide the kinetic energy at the end by the potential energy at the start, and the mass cancels.",
+      qs:[
+       {html:`A rider with a mass of <b>${f3(m_D)}&nbsp;kg</b> starts <b>${f3(h_D)}&nbsp;m</b> above the end, and <b>${f3(E_D)}&nbsp;J</b> becomes thermal energy. How much kinetic energy does the rider have at the end?`,unit:"J",ans:m_D*9.80*h_D-E_D,tol:T},
+       {html:`Another rider starts <b>${f3(h2_D)}&nbsp;m</b> above the end and gets there at <b>${f3(v2_D)}&nbsp;m/s</b>. What percent of the starting energy is still kinetic energy?`,unit:"%",ans:100*0.5*v2_D*v2_D/(9.80*h2_D),tol:T},
+       {html:`The owners want a <b>${f3(m3_D)}&nbsp;kg</b> rider to reach the end at <b>${f3(v3_D)}&nbsp;m/s</b>, and friction turns <b>${f3(E3_D)}&nbsp;J</b> into thermal energy. How high above the end should the platform be?`,unit:"m",ans:(0.5*m3_D*v3_D*v3_D+E3_D)/(m3_D*9.80),tol:T}]}
+    ];
+  }
+};
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[<>&"]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]));
+const LOCKED=["#E7E1D2","#DDD6C5","#CFC7B4"], NQ=12;
+
+/* ---------- names and codes (same hashes as the labs and rooms) ---------- */
+let studentName="";
+function up(n){ return (n||"").trim().replace(/\s+/g," ").toUpperCase(); }
+function h31(n){ n=up(n); let h=0; for(let i=0;i<n.length;i++) h=(h*31+n.charCodeAt(i))%9973; return h; }
+function h37(n){ n=up(n); let h=7; for(let i=0;i<n.length;i++) h=(h*37+n.charCodeAt(i))%10007; return h; }
+function Lt(x){ return String.fromCharCode(65+(((x%26)+26)%26)); }
+const kk=()=>h31(studentName)%10, jj=()=>h37(studentName)%16;
+const SETS=()=>PACK.sets(kk(),jj());
+
+/* ---------- state ---------- */
+let st={ok:Array(NQ).fill(0),tries:0,hints:[0,0,0,0],vals:{}};
+function save(){ try{ localStorage.setItem(PACK.ls,JSON.stringify({studentName,st})); }catch(e){} }
+function load(){ try{ return JSON.parse(localStorage.getItem(PACK.ls)||"null"); }catch(e){ return null; } }
+const nOk=()=>st.ok.reduce((s,x)=>s+x,0);
+function makeCode(){
+  if(nOk()<NQ) return "…";
+  const k=kk(), j=jj(), a=1+st.hints.reduce((s,x)=>s+x,0), b=Math.min(9,1+st.tries);
+  return PACK.prefix+"-"+String(k).padStart(2,"0")+String(j).padStart(2,"0")+a+b+"-"+Lt(k*7+j*3+a*11+b*5+h31(studentName)+PACK.c1)+Lt(h37(studentName)*11+(k*1009+j*31+a*7+b+PACK.c2)*13+3)+(PACK.c3===undefined?"":Lt(h31(studentName)*7+k*3+j*5+a*9+b+PACK.c3));
+}
+function parseNum(s){
+  /* Reads "0.545", "1,200", "4.2e-5", "3.01 x 10^23", "3.01×10⁻⁵", each with or without a unit typed after it ("24.0 Ω", "4.18 kJ", "25.0 g H2O", "80.5%"). */
+  s=String(s||"").trim().replace(/,/g,"").replace(/[\u2212\u2013]/g,"-");
+  const SUP={"\u2070":"0","\u00b9":"1","\u00b2":"2","\u00b3":"3","\u2074":"4","\u2075":"5","\u2076":"6","\u2077":"7","\u2078":"8","\u2079":"9","\u207b":"-","\u207a":"+"};
+  const m=s.match(/^([-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?)(?:\s*(?:x|\u00d7|\*|\u00b7)\s*10\s*(?:\^|\*\*)?\s*([-+]?\d+|[\u207a\u207b]?[\u2070\u00b9\u00b2\u00b3\u2074-\u2079]+))?\s*(?:[A-Za-z\u00b0\u00b5\u03a9\u03bc\u2126%][^0-9\s]*(?:\s+(?:[^0-9\s]+[0-9]*)+)*)?\s*$/i);
+  if(!m) return NaN;
+  return parseFloat(m[1]+(m[2]?"e"+m[2].replace(/[\u2070-\u207b\u00b2\u00b3\u00b9]/g,c=>SUP[c]||c):""));
+}
+
+/* ---------- picture: every square belongs to one of 12 groups; question n uncovers group n.
+   If the picture has a region map (1 to 12, Design's pictures: one color group each), that is the grouping.
+   If it has none, the squares are scattered into 12 groups. ---------- */
+const GROUP=(()=>{ const W=ART.w,H=ART.h,idx=[];
+  if(ART.region){ const g=[]; for(let y=0;y<H;y++) for(let x=0;x<W;x++) g.push(Math.min(NQ,Math.max(1,ART.region[y][x]))-1); return g; }
+  for(let i=0;i<0;i++); for(let i=0;i<W*H;i++) idx.push(i);
+  let s=20261215; const rnd=()=>{ s=(s*1103515245+12345)%2147483648; return s/2147483648; };
+  for(let i=idx.length-1;i>0;i--){ const r=Math.floor(rnd()*(i+1)); const t=idx[i]; idx[i]=idx[r]; idx[r]=t; }
+  const g=new Array(W*H); idx.forEach((cell,n)=>{ g[cell]=n%NQ; }); return g; })();
+function draw(fadeGroup,t,target){
+  const c=target||$("art"), g=c.getContext("2d"), W=ART.w, s=c.width/W;
+  for(let y=0;y<ART.h;y++) for(let x=0;x<W;x++){
+    const gr=GROUP[y*W+x], shown=st.ok[gr];
+    g.globalAlpha=1; g.fillStyle=LOCKED[(x+y)%2]; g.fillRect(x*s,y*s,s,s);
+    if(shown){ g.globalAlpha=(gr===fadeGroup)?t:1; g.fillStyle=ART.palette[ART.cells[y][x]]; g.fillRect(x*s,y*s,s,s); }
+    else { g.strokeStyle=LOCKED[2]; g.lineWidth=1; g.strokeRect(x*s+.5,y*s+.5,s-1,s-1); }
+  }
+  g.globalAlpha=1;
+}
+function reveal(groups){
+  const t0=performance.now(), dur=600;
+  (function step(now){ const t=Math.min(1,(now-t0)/dur); groups.forEach(gr=>draw(gr,t)); if(t<1) requestAnimationFrame(step); else draw(-1,1); })(t0);
+}
+function progress(){
+  const n=nOk(); $("barFill").style.width=(n/NQ*100)+"%";
+  const w=$("who"); w.textContent=""; const wa=document.createElement("b"); wa.textContent=studentName; const wb=document.createElement("span"); wb.textContent=n+" of "+NQ+" right"; w.append(wa,wb);
+}
+
+/* ---------- question sets ---------- */
+function render(){
+  const S=SETS(); let h="";
+  S.forEach((set,si)=>{
+    h+=`<div class="card" id="set${si}"><div class="sethead"><span class="tag">Questions ${si*3+1} to ${si*3+3}</span><h2>${esc(set.t)}</h2></div><p style="margin:0">${set.story}</p><div class="eq">${set.eq}<small>${set.eqsub}</small>${set.mm?`<small class="mm">Molar masses (g/mol) &nbsp; ${set.mm}</small>`:""}</div>`;
+    set.qs.forEach((q,qi)=>{
+      const n=si*3+qi, id="a"+n, v=st.vals[id]||"", ok=st.ok[n];
+      h+=`<div class="q ${ok?"good":""}" id="q${n}"><label for="${id}"><b>${n+1}.</b> ${q.html}</label><div class="ans"><input type="text" inputmode="decimal" id="${id}" value="${esc(v)}" autocomplete="off" ${ok?"disabled":""}><span>${q.unit}</span><span class="mk" aria-hidden="true">${ok?"✓":""}</span></div></div>`;
+    });
+    h+=`<div class="btns"><button id="chk${si}">Check these three</button><button class="ghost" id="hb${si}">${st.hints[si]?"Hint is showing":"Show a hint"}</button></div><div class="fb" id="fb${si}" role="status" aria-live="polite"></div><div class="hint" id="hint${si}">${set.hint}</div></div>`;
+  });
+  $("sets").innerHTML=h; $("lead").textContent=PACK.lead;
+  S.forEach((set,si)=>{
+    if(st.hints[si]) $("hint"+si).style.display="block";
+    $("chk"+si).onclick=()=>check(si);
+    $("hb"+si).onclick=()=>{ st.hints[si]=1; $("hint"+si).style.display="block"; $("hb"+si).textContent="Hint is showing"; save(); };
+    if([0,1,2].every(qi=>st.ok[si*3+qi])){ $("chk"+si).disabled=true; $("hb"+si).disabled=true; }
+  });
+  $("sets").querySelectorAll("input").forEach(el=>{
+    el.addEventListener("input",()=>{ st.vals[el.id]=el.value; save(); });
+    el.addEventListener("keydown",e=>{ if(e.key==="Enter") check(Math.floor(+el.id.slice(1)/3)); });
+  });
+  progress(); if(nOk()>=NQ) showEnd(false);
+}
+function check(si){
+  const S=SETS()[si], fb=$("fb"+si); let bad=0, blank=0; const fresh=[];
+  S.qs.forEach((q,qi)=>{
+    const n=si*3+qi; if(st.ok[n]) return;
+    const el=$("a"+n), row=$("q"+n);
+    if(el.value.trim()===""){ blank++; row.className="q"; return; }
+    const v=parseNum(el.value), ok=!isNaN(v)&&Math.abs(v-q.ans)<=Math.abs(q.ans)*q.tol+1e-9*Math.abs(q.ans);
+    if(ok){ st.ok[n]=1; fresh.push(n); row.className="q good"; el.disabled=true; row.querySelector(".mk").textContent="✓"; }
+    else { bad++; row.className="q bad"; }
+  });
+  if(bad) st.tries++;
+  save(); progress();
+  if(fresh.length) reveal(fresh);
+  const left=[0,1,2].filter(qi=>!st.ok[si*3+qi]).length;
+  if(!left){ fb.className="fb yes"; fb.textContent="All three are right. More of the picture is showing."; $("chk"+si).disabled=true; $("hb"+si).disabled=true; }
+  else if(bad){ fb.className="fb no"; fb.textContent=(bad===1?"One answer is":bad+" answers are")+" not there yet. The box marked in red needs another look. Redo the math, then check again."+(fresh.length?" The right ones are saved.":""); if(bad>1) fb.textContent=fb.textContent.replace("The box marked in red needs","The boxes marked in red need"); }
+  else if(blank){ fb.className="fb "+(fresh.length?"yes":"no"); fb.textContent=fresh.length?"Saved. Fill in the rest of this set when you are ready.":"Type an answer in at least one box, then check."; }
+  if(nOk()>=NQ) showEnd(true);
+}
+function showEnd(scroll){
+  const hints=st.hints.reduce((s,x)=>s+x,0), d=$("done");
+  d.innerHTML=`<span class="tag">All 12 right</span><h2 style="margin-top:10px">The whole picture is showing.</h2>
+  <canvas id="artBig" class="bigpic" width="512" height="512" role="img" aria-label="The finished pixel art picture"></canvas>
+  <p style="margin-top:6px">Give your teacher this completion code with your name.</p>
+  <div class="code" id="code">${makeCode()}</div>
+  <table class="sum"><tr><td>Name</td><td><b>${esc(studentName)}</b></td></tr><tr><td>Hints opened</td><td><b>${hints}</b></td></tr><tr><td>Checks with a wrong answer</td><td><b>${st.tries}</b></td></tr></table>
+  <p class="mute" style="margin-top:12px">The completion code only matches the name typed at the start.</p>
+  <div class="btns" style="justify-content:center"><button class="ghost" id="btnAgain">Start over with a new name</button></div>`;
+  d.style.display="block"; $("leadCard").style.display="none"; draw(-1,1,$("artBig"));
+  $("btnAgain").onclick=()=>{ if(!window.__again){ window.__again=1; $("btnAgain").textContent="Press again to erase this run"; return; }
+    try{ localStorage.removeItem(PACK.ls); }catch(e){} location.reload(); };
+  if(scroll) d.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+/* ---------- start ---------- */
+function begin(){ $("start").style.display="none"; $("work").style.display="grid"; draw(-1,1); render(); }
+$("btnStart").onclick=()=>{
+  const n=$("inName").value.trim().replace(/\s+/g," ");
+  if(n.length<3||!/\s/.test(n)){ $("nameMsg").textContent="Type your first and last name."; return; }
+  studentName=n; st={ok:Array(NQ).fill(0),tries:0,hints:[0,0,0,0],vals:{}}; save(); begin();
+};
+$("inName").addEventListener("keydown",e=>{ if(e.key==="Enter") $("btnStart").click(); });
+(function(){ const s=load(); if(s&&s.studentName&&s.st&&Array.isArray(s.st.ok)&&s.st.ok.length===NQ){
+  $("resName").textContent=s.studentName; $("resume").style.display="block"; $("nameRow").style.display="none";
+  $("btnResume").onclick=()=>{ studentName=s.studentName; st=s.st; begin(); };
+  $("btnNew").onclick=()=>{ $("resume").style.display="none"; $("nameRow").style.display="flex"; $("inName").focus(); };
+} })();
+/* a pack may set its own start note and answer line (whole number answers, no calculator) */
+if(PACK.note)$("startNote").textContent=PACK.note; if(PACK.answerLine)$("answerLine").textContent=PACK.answerLine;
+</script>
+</body>
+</html>

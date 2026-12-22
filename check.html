@@ -197,6 +197,26 @@ const LABS=[
     const k=+m[1], j=+m[2], a=+m[3], b=+m[4]; if(k!==h31(name)%10||j!==h37(name)%16) return null;
     if(L(k*7+j*3+a*11+b*5+h31(name)+484)!==m[5] || L2(name,k*1009+j*31+a*7+b+14804)!==m[6]) return null;
     return "All 6 answers right with "+(a-1)+(a-1===1?" hint":" hints")+" and "+(b-1)+(b>=9?"+":"")+(b-1===1?" check":" checks")+" that had a wrong answer."; }},
+ {lab:"Combined Gas Law Pixel Art", re:/^PXCG-(\d{2})(\d{2})([1-9])([1-9])-([A-Z])([A-Z])$/, f(m,name){
+    const k=+m[1], j=+m[2], a=+m[3], b=+m[4]; if(k!==h31(name)%10||j!==h37(name)%16) return null;
+    if(L(k*7+j*3+a*11+b*5+h31(name)+491)!==m[5] || L2(name,k*1009+j*31+a*7+b+18204)!==m[6]) return null;
+    return "All 12 answers right with "+(a-1)+(a-1===1?" hint":" hints")+" and "+(b-1)+(b>=9?"+":"")+(b-1===1?" check":" checks")+" that had a wrong answer."; }},
+ {lab:"Mole Conversions Pixel Art", re:/^PXMC-(\d{2})(\d{2})([1-9])([1-9])-([A-Z])([A-Z])$/, f(m,name){
+    const k=+m[1], j=+m[2], a=+m[3], b=+m[4]; if(k!==h31(name)%10||j!==h37(name)%16) return null;
+    if(L(k*7+j*3+a*11+b*5+h31(name)+490)!==m[5] || L2(name,k*1009+j*31+a*7+b+17101)!==m[6]) return null;
+    return "All 12 answers right with "+(a-1)+(a-1===1?" hint":" hints")+" and "+(b-1)+(b>=9?"+":"")+(b-1===1?" check":" checks")+" that had a wrong answer."; }},
+ {lab:"Electric Power Pixel Art", re:/^PXEP-(\d{2})(\d{2})([1-9])([1-9])-([A-Z])([A-Z])([A-Z])$/, f(m,name){
+    const k=+m[1], j=+m[2], a=+m[3], b=+m[4]; if(k!==h31(name)%10||j!==h37(name)%16) return null;
+    if(L(k*7+j*3+a*11+b*5+h31(name)+492)!==m[5] || L2(name,k*1009+j*31+a*7+b+19306)!==m[6] || L(h31(name)*7+k*3+j*5+a*9+b+5)!==m[7]) return null;
+    return "All 12 answers right with "+(a-1)+(a-1===1?" hint":" hints")+" and "+(b-1)+(b>=9?"+":"")+(b-1===1?" check":" checks")+" that had a wrong answer."; }},
+ {lab:"Conservation of Energy Pixel Art", re:/^PXCE-(\d{2})(\d{2})([1-9])([1-9])-([A-Z])([A-Z])([A-Z])$/, f(m,name){
+    const k=+m[1], j=+m[2], a=+m[3], b=+m[4]; if(k!==h31(name)%10||j!==h37(name)%16) return null;
+    if(L(k*7+j*3+a*11+b*5+h31(name)+493)!==m[5] || L2(name,k*1009+j*31+a*7+b+20401)!==m[6] || L(h31(name)*7+k*3+j*5+a*9+b+16)!==m[7]) return null;
+    return "All 12 answers right with "+(a-1)+(a-1===1?" hint":" hints")+" and "+(b-1)+(b>=9?"+":"")+(b-1===1?" check":" checks")+" that had a wrong answer."; }},
+ {lab:"Titration Calculations Pixel Art", re:/^PXTC-(\d{2})(\d{2})([1-9])([1-9])-([A-Z])([A-Z])([A-Z])$/, f(m,name){
+    const k=+m[1], j=+m[2], a=+m[3], b=+m[4]; if(k!==h31(name)%10||j!==h37(name)%16) return null;
+    if(L(k*7+j*3+a*11+b*5+h31(name)+494)!==m[5] || L2(name,k*1009+j*31+a*7+b+21517)!==m[6] || L(h31(name)*7+k*3+j*5+a*9+b+9)!==m[7]) return null;
+    return "All 12 answers right with "+(a-1)+(a-1===1?" hint":" hints")+" and "+(b-1)+(b>=9?"+":"")+(b-1===1?" check":" checks")+" that had a wrong answer."; }},
  {lab:"Kinematics Pixel Art", re:/^PXKN-(\d{2})(\d{2})([1-9])([1-9])-([A-Z])([A-Z])$/, f(m,name){
     const k=+m[1], j=+m[2], a=+m[3], b=+m[4]; if(k!==h31(name)%10||j!==h37(name)%16) return null;
     if(L(k*7+j*3+a*11+b*5+h31(name)+468)!==m[5] || L2(name,k*1009+j*31+a*7+b+2827)!==m[6]) return null;
@@ -383,23 +403,6 @@ const LABS=[
      vB5=[1.6,2,2.4,2.8][c], dt5=[0.01,0.02][h], F5=F2,
      rh=(x,d)=>{const p=Math.pow(10,d);return Math.round(x*p+1e-7)/p;}, s3=x=>{const d=2-Math.floor(Math.log10(Math.abs(x)));return d>=0?rh(x,d).toFixed(d):String(Math.round(rh(x,d)));};
    return "Opened all five locks with "+(a-1)+(a===2?" hint":" hints")+" and "+(b-1)+(b>=9?"+":"")+(b===2?" extra try":" extra tries")+". Givens: a "+s3(ms)+" kg stone at "+s3(v1)+" m/s; a "+s3(M)+" kg player; "+s3(F2)+" N for "+s3(t2)+" s; first stone at "+s3(vA)+" m/s, then "+s3(vA2)+" m/s. Answers: lock 1: "+s3(ms*v1)+" kg m/s, "+s3(ps/M)+" m/s; lock 2: "+s3(F2*t2)+" N s, "+s3(18*v2b/T2)+" N; lock 3: "+s3(ms*(vA-vA2)/18)+" m/s, "+s3(M*v3b/(M+50))+" m/s; lock 4: "+s3(19*vs/Mk)+" m/s, "+s3(M*u4/45)+" m/s; lock 5: "+s3(18*vB5/dt5)+" N, "+s3(F5*1.5/(ms+60))+" m/s."; }},
- {lab:"Newton's Laws Escape Room", re:/^ESCN-(\d{2})(\d{2})([1-9])([1-9])-([A-Z])([A-Z])$/, f(m,name){
-   const k=+m[1], j=+m[2], a=+m[3], b=+m[4]; if(k!==h31(name)%10||j!==h37(name)%16) return null;
-   if(L(k*7+j*3+a*11+b*5+h31(name)+232)!==m[5] || L2(name,k*1009+j*31+a*7+b+2916)!==m[6]) return null;
-   const i=k%5, h=k<5?0:1, c=j%4, e=Math.floor(j/4), G=9.8, mc=[12,15,18,20,24][i], mb=[30,35,40,45][c], Fd=[50,80][h], M=[60,75,90,120][e], Fn=[90,120,150,180,210][i],
-     F1=[150,180,220,260][c], F2=[100,140][h], mu=[0.2,0.25,0.3,0.35][c], Fp=[200,220,240,260][e], mu2=[0.3,0.4][h], ml=[6,8,10,12][c], ah=[0.5,0.8,1.2,1.5][e],
-     Fq=[310,340,370,400,430][i], Fz=[60,75,90,105][e], tz=[2,3][h],
-     rh=(x,d)=>{const p=Math.pow(10,d);return Math.round(x*p+1e-7)/p;}, s3=x=>{const d=2-Math.floor(Math.log10(Math.abs(x)));return d>=0?rh(x,d).toFixed(d):String(Math.round(rh(x,d)));};
-   return "Opened all five locks with "+(a-1)+(a===2?" hint":" hints")+". Givens: a "+s3(mc)+" kg crate; a "+s3(mb)+" kg box pushed down with "+s3(Fd)+" N; "+s3(Fn)+" N on a "+s3(M)+" kg cart; a coefficient of "+s3(mu)+". Answers: lock 1: "+s3(mc*G)+" N, "+s3(mb*G+Fd)+" N; lock 2: "+s3(Fn/M)+" m/s², "+s3((F1-F2)/80)+" m/s²; lock 3: "+s3(mu*mc*G)+" N, "+s3((Fp-mu2*40*G)/40)+" m/s²; lock 4: "+s3(ml*G)+" N, "+s3(50*(G+ah))+" N; lock 5: "+s3(Fq)+" N, "+s3(Fz/60*tz)+" m/s.";
- }},
- {lab:"Titration Escape Room", re:/^ESCT-(\d{2})(\d{2})([1-9])([1-9])-([A-Z])([A-Z])([A-Z])$/, f(m,name){
-   const k=+m[1], j=+m[2], a=+m[3], b=+m[4]; if(k!==h31(name)%10||j!==h37(name)%16) return null;
-   if(L(k*7+j*3+a*11+b*5+h31(name)+220)!==m[5] || L2(name,k*1009+j*31+a*7+b+2916)!==m[6] || L(h31(name)*7+k*3+j*5+a*9+b+12)!==m[7]) return null;
-   const i=k%5, h=k<5?0:1, c=j%4, e=Math.floor(j/4), Va=[25,40,50,75][c], Ma=[0.1,0.15,0.2,0.25,0.4][i], r1=[0.5,1.2][h], dV=[18.5,22.4,26.3,31.6][e],
-     n1=[0.15,0.225,0.3,0.45][c], n2=[0.05,0.08,0.12,0.16,0.25][i], Vb=[15.5,18,21.5,24][e], Mx=[0.3,0.45,0.6,0.75,0.9][i], Vt=[24,28,32,36][c], Mh=[0.1,0.15][h], Vs=[10,15,20,25][e], Hm=[4800,6000,7200,8400,9600][i],
-     rh=(x,d)=>{const p=Math.pow(10,d);return Math.round(x*p+1e-7)/p;}, s3=x=>{const d=2-Math.floor(Math.log10(Math.abs(x)));return d>=0?rh(x,d).toFixed(d):String(Math.round(rh(x,d)));};
-   return "Opened all five locks with "+(a-1)+(a===2?" hint":" hints")+". Givens: "+s3(Va)+" mL of "+s3(Ma)+" M HCl; buret from "+r1.toFixed(2)+" to "+(r1+dV).toFixed(2)+" mL; "+s3(n1)+" mol of sulfuric acid; "+s3(Vb)+" mL of base; "+Hm+" mol of acid in the lake. Answers: lock 1: "+s3(Va*Ma/1000)+" mol, "+s3(0.1*dV/1000)+" mol; lock 2: "+s3(2*n1)+" mol, "+s3(n2/2)+" mol; lock 3: "+s3(0.2*Vb/25)+" M, "+s3(Mx*20/0.5)+" mL; lock 4: "+s3(0.5*Vt/2/10)+" M, "+s3(2*Mh*Vs/0.25)+" mL; lock 5: "+s3(Hm/2)+" mol, "+s3(Hm/2*100.09/1000)+" kg.";
- }},
 
  {lab:"Harbor Ramp", re:/^RAMP-(\d{2})(\d{2})([1-9])([1-9])-([A-Z])([A-Z])$/, f(m,name){
    const k=+m[1], j=+m[2], a=+m[3], b=+m[4]; if(k!==h31(name)%10||j!==h37(name)%16) return null;

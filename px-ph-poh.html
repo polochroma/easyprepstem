@@ -150,7 +150,7 @@ const PACK={
       eqsub:"[OH<sup>\u2212</sup>] = 10<sup>\u2212pOH</sup>",
       hint:"For a base, start with pOH = \u2212log[OH\u207b]. pH = 14.00 \u2212 pOH. To find [OH\u207b] from a pH, first find the pOH, then raise 10 to the negative pOH.",
       qs:[
-       {html:`A stronger baking soda mix has a <b>pH of ${d3(pH_C)}</b>. What is its hydroxide ion concentration?`,unit:"M",ans:Math.pow(10,-(14-pH_C)),tol:T},
+       {html:`Another baking soda solution has a <b>pH of ${d3(pH_C)}</b>. What is its hydroxide ion concentration?`,unit:"M",ans:Math.pow(10,-(14-pH_C)),tol:T},
        {html:`The hydroxide ion concentration in a cup of baking soda water is <b>${sci(c_C)}&nbsp;M</b>. What is its pOH? Give three decimal places.`,unit:"pOH",ans:-Math.log10(c_C),tol:0.01/Math.abs(-Math.log10(c_C))},
        {html:`What is the pH of that same <b>${sci(c_C)}&nbsp;M</b> solution? Give three decimal places.`,unit:"pH",ans:14+Math.log10(c_C),tol:0.01/Math.abs(14+Math.log10(c_C))}]},
      {t:"Hand soap", story:"Liquid hand soap is a base that feels slippery on your hands.",

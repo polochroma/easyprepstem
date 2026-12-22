@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Work and Power Pixel Art Practice | EasyPrep STEM</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
@@ -35,7 +36,7 @@ input[type=text]{font:inherit;font-weight:600;padding:9px 11px;border:2px solid 
 canvas{display:block;width:100%;height:auto;border-radius:8px;image-rendering:pixelated;background:#E7E1D2}
 .bar{height:12px;border-radius:99px;background:#34406a;margin-top:12px;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .4s}
-.who{color:var(--ivory);font-size:15px;margin-top:8px;opacity:.95}
+.who{color:var(--ivory);font-size:15px;margin-top:8px;opacity:.95;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.who b{font-weight:600}
 .sets{display:grid;gap:14px}
 .sethead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
 .tag{background:var(--navy);color:var(--gold);border-radius:999px;padding:3px 12px;font-size:14px;font-weight:700;white-space:nowrap}
@@ -71,7 +72,7 @@ footer{color:#c9cfe4;font-size:14px;text-align:center;padding:0 16px 22px}
 </style>
 </head>
 <body>
-<header><div class="brand">easy<span>prep</span> STEM</div><div class="room">Work and Power · Pixel Art Practice</div></header>
+<header><div class="brand">easy<span>prep</span> STEM</div><div class="room">Work and Power Pixel Art Practice</div></header>
 <main>
   <section id="start" class="card">
     <h1>Work and Power</h1>
@@ -230,7 +231,7 @@ function reveal(groups){
 }
 function progress(){
   const n=nOk(); $("barFill").style.width=(n/NQ*100)+"%";
-  $("who").textContent=studentName+" · "+n+" of "+NQ+" right";
+  const w=$("who"); w.textContent=""; const wa=document.createElement("b"); wa.textContent=studentName; const wb=document.createElement("span"); wb.textContent=n+" of "+NQ+" right"; w.append(wa,wb);
 }
 
 /* ---------- question sets ---------- */

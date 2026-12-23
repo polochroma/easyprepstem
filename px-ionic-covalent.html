@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ionic and Covalent Bonds Pixel Art Practice | EasyPrep STEM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1B2440;--navy2:#263257;--ivory:#F5EEDF;--gold:#F3B62F;--red:#E2533A;--teal:#3FA39A;--ink:#1B2440;--mute:#5A5F78;--line:#D9D0BC}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Jost,system-ui,sans-serif;font-weight:500;background:var(--navy);color:var(--ink);font-size:17px;line-height:1.45}
+header{display:flex;align-items:center;gap:12px;padding:12px 20px;color:var(--ivory)}
+header .brand{font-weight:700;letter-spacing:.02em}
+header .brand span{color:var(--gold)}
+header .room{margin-left:auto;font-style:italic;opacity:.9;text-align:right}
+main{max-width:1180px;margin:0 auto;padding:0 16px 28px}
+.card{background:var(--ivory);border-radius:14px;padding:20px 22px}
+h1{font-size:30px;line-height:1.15;margin:0 0 10px;font-weight:700}
+h2{font-size:21px;margin:0;font-weight:700}
+p{margin:0 0 10px}
+.mute{color:var(--mute)}
+button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:11px 20px;cursor:pointer;background:var(--navy);color:var(--ivory)}
+button.ghost{background:transparent;color:var(--navy);border:2px solid var(--navy);padding:9px 16px}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input[type=text]{font:inherit;font-weight:600;padding:9px 11px;border:2px solid var(--navy);border-radius:9px;background:#fff;color:var(--ink);width:140px}
+#inName{width:100%;max-width:340px}
+#start{max-width:760px;margin:10px auto 0}
+#start .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+#start .lines p{margin:0 0 14px}
+#work{display:none;grid-template-columns:minmax(280px,440px) 1fr;gap:18px;align-items:start}
+.artbox{background:var(--navy2);border-radius:14px;padding:14px;position:sticky;top:10px}
+canvas{display:block;width:100%;height:auto;border-radius:8px;image-rendering:pixelated;background:#E7E1D2}
+.bar{height:12px;border-radius:99px;background:#34406a;margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .4s}
+.who{color:var(--ivory);font-size:15px;margin-top:8px;opacity:.95;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.who b{font-weight:600}
+.sets{display:grid;gap:14px}
+.sethead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.tag{background:var(--navy);color:var(--gold);border-radius:999px;padding:3px 12px;font-size:14px;font-weight:700;white-space:nowrap}
+.eq small.mm{margin-top:5px;padding-top:5px;border-top:1px dashed var(--line);color:var(--ink);font-weight:600}
+.eq{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:9px 13px;margin:8px 0 6px;font-weight:600}
+.eq small{display:block;color:var(--mute);font-weight:500}
+.q{display:grid;grid-template-columns:1fr auto;gap:8px 14px;align-items:center;padding:10px 0;border-top:1.5px solid var(--line)}
+.q.w{grid-template-columns:1fr} .q.w .ans input{width:min(100%,330px);text-align:left} .chart{width:100%;border-collapse:collapse;margin:8px 0 4px;font-size:15px} .chart caption{text-align:left;font-weight:700;padding-bottom:4px} .chart td{border:1px solid var(--line);padding:4px 9px;background:#fff} .chart td:first-child{border-left:8px solid var(--c);font-weight:600}
+@media(max-width:400px){.chart{font-size:14px}.chart td{padding:4px 6px}.chart td:last-child{white-space:nowrap}} .fbd{display:block;width:100%;max-width:230px;height:auto;margin:8px 0;background:#fff;border:1.5px solid var(--line);border-radius:10px} .three{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0} .three .fbd{margin:0;flex:1 1 180px;max-width:210px} .q .ans{display:flex;align-items:center;gap:7px;white-space:nowrap}
+.q.bad input{border-color:var(--red);background:#fdeeea}
+.q.good input{border-color:var(--teal);background:#eaf6f4}
+.q .mk{font-weight:700;color:var(--teal);min-width:1.1em}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.fb{margin-top:10px;border-radius:10px;padding:9px 13px;display:none;font-weight:600}
+.fb.no{display:block;background:#fdeeea;border:1.5px solid var(--red)}
+.fb.yes{display:block;background:#eaf6f4;border:1.5px solid var(--teal)}
+.hint{margin-top:10px;border-radius:10px;padding:10px 13px;background:#fff7dd;border:1.5px solid var(--gold);display:none}
+.done{text-align:center;display:none}
+.code{display:inline-block;font-size:28px;font-weight:700;letter-spacing:.06em;background:var(--navy);color:var(--gold);border-radius:12px;padding:10px 20px;margin:8px 0;white-space:nowrap}
+.bigpic{display:none;margin:12px auto 4px;max-width:420px}
+table.sum{border-collapse:collapse;margin:10px auto 0;font-size:15px;text-align:left}
+table.sum td{padding:3px 12px;border-bottom:1px solid var(--line)}
+footer{color:#c9cfe4;font-size:14px;text-align:center;padding:0 16px 22px}
+@media (max-width:359px){.q .ans{flex-wrap:wrap} .code{font-size:19px!important;padding:9px 10px!important;letter-spacing:.03em}}
+@media (max-width:820px){
+  #work{grid-template-columns:1fr}
+  .artbox{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center;padding:8px 10px;border-radius:0 0 14px 14px;margin:0 -16px}
+  .artbox .bar{margin-top:0}
+  .q{grid-template-columns:1fr}
+  h1{font-size:25px}
+  .code{font-size:22px;padding:9px 14px}
+  .bigpic{display:block}
+  header .room{font-size:15px}
+}
+</style>
+</head>
+<body>
+<header><div class="brand">easy<span>prep</span> STEM</div><div class="room">Ionic and Covalent Bonds Pixel Art Practice</div></header>
+<main>
+  <section id="start" class="card">
+    <h1>Ionic and Covalent Bonds</h1>
+    <div class="lines">
+      <p>A picture is hidden under the gray squares.</p>
+      <p>Each right answer fills in part of it.</p>
+      <p>Answer all twelve to see the whole picture and get your completion code.</p>
+    </div>
+    <p class="mute" id="startNote">Your numbers come from your name, so type it the same way every time. You need a calculator. Give answers to three significant figures.</p>
+    <div id="resume" style="display:none"><p><b id="resName"></b> has a practice in progress on this device.</p><div class="row"><button id="btnResume">Continue</button><button class="ghost" id="btnNew">I am someone else</button></div></div>
+    <div class="row" id="nameRow"><input id="inName" type="text" placeholder="First and last name" autocomplete="off" maxlength="40" aria-label="Your first and last name"><button id="btnStart">Start</button></div>
+    <p id="nameMsg" class="mute" style="margin-top:8px"></p>
+  </section>
+
+  <section id="work">
+    <div class="artbox">
+      <canvas id="art" width="512" height="512" role="img" aria-label="Pixel art picture that fills in as answers check"></canvas>
+      <div><div class="bar" aria-hidden="true"><i id="barFill"></i></div><div class="who" id="who"></div></div>
+    </div>
+    <div>
+      <div class="card done" id="done" style="margin-bottom:14px"></div>
+      <div class="card" id="leadCard" style="margin-bottom:14px"><p id="lead"></p><p style="margin:0"><b id="answerLine">Give answers to three significant figures.</b></p></div>
+      <div class="sets" id="sets"></div>
+    </div>
+  </section>
+</main>
+<footer>© EasyPrep STEM. One teacher, one classroom per license.</footer>
+
+<script>
+"use strict";
+const ART={"w":32,"h":32,"palette":["#2B2F3A","#3F7FE0","#4A4F5C","#6B7280","#9CD0FF","#A9CDC4","#C4C9D2","#CFE3DD","#F2B53A","#F9D65C","#FFF0A8","#FFFFFF"],"cells":[[5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5],[7,7,7,7,7,5,7,7,7,7,7,7,7,7,5,7,7,11,11,7,7,7,7,5,7,7,7,7,7,7,7,7],[7,7,7,7,7,5,7,7,7,11,11,7,7,7,5,7,7,7,11,11,7,7,7,5,7,7,7,7,7,7,7,7],[7,7,7,7,7,5,7,7,7,7,11,11,7,7,5,7,7,7,11,11,7,7,7,5,7,7,7,7,7,7,7,7],[7,7,7,7,7,5,7,7,7,7,11,11,7,7,5,7,7,11,11,7,7,7,7,5,7,7,7,7,7,7,7,7],[7,7,7,7,7,5,7,7,7,11,11,7,7,7,5,7,11,11,7,7,7,7,7,5,7,7,7,7,7,7,7,7],[7,7,7,7,7,5,7,7,11,11,7,7,7,7,5,7,11,11,7,7,7,7,7,5,7,7,7,7,7,7,7,7],[7,7,7,7,7,5,7,7,11,11,7,7,7,7,5,7,7,11,11,7,7,7,7,5,7,7,7,7,7,7,7,7],[5,5,5,5,5,5,5,5,5,11,11,5,5,5,5,5,5,5,11,11,5,5,5,5,5,5,5,5,5,5,5,5],[7,7,7,7,7,5,7,7,7,7,11,11,7,7,5,7,7,7,7,7,7,7,7,5,7,7,7,7,7,7,7,7],[7,7,7,7,7,5,7,7,10,10,10,10,10,10,10,7,7,7,7,7,7,7,7,5,7,7,7,7,7,7,7,7],[7,7,7,7,7,5,7,7,10,10,10,10,10,10,10,7,7,7,7,7,7,7,7,5,7,7,7,7,7,7,7,7],[7,7,7,7,7,5,7,7,9,9,9,9,9,9,9,7,7,7,7,7,7,7,7,5,7,7,7,7,7,7,7,7],[7,7,7,7,7,5,7,7,9,9,9,9,9,9,9,7,7,7,7,7,7,7,7,5,7,7,7,7,7,7,7,7],[7,7,0,3,3,3,3,8,9,9,9,9,9,9,9,8,3,3,3,3,3,0,7,5,7,7,7,7,7,7,7,7],[7,0,3,3,3,8,8,8,8,8,8,8,8,8,8,8,8,8,8,3,3,3,0,5,7,7,7,7,7,2,2,2],[5,0,3,3,8,8,8,8,8,8,8,8,8,8,8,8,8,8,3,3,3,3,2,2,2,2,2,2,2,2,2,2],[7,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,0,7],[7,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,0,0,0,0,0,0,0,7,7],[7,7,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,7,7,7,7,7,7,7,7,7,7],[7,7,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,7,7,7,7,7,7,7,7,7,7],[7,7,7,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,7,7,7,7,7,7,7,7,7,7,7],[7,7,7,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7,7,7,7,7,7,7,7,7,7,7,7],[7,7,7,0,7,1,7,1,7,1,7,1,7,1,7,1,7,1,7,7,0,7,7,7,7,7,7,7,7,7,7,7],[7,7,7,0,7,1,7,1,7,1,7,1,7,1,7,1,7,1,7,7,0,7,7,7,7,7,7,7,7,7,7,7],[7,7,7,0,7,4,1,4,1,4,1,4,1,4,1,4,1,4,1,7,0,7,7,7,7,7,7,7,7,7,7,7],[7,7,7,0,7,1,1,1,1,1,1,1,1,1,1,1,1,1,1,7,0,7,7,7,7,7,7,7,7,7,7,7],[7,7,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7,7,7,7,7,7,7,7,7,7,7],[11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11],[6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6],[6,6,6,6,6,6,2,2,6,6,6,6,6,2,2,6,6,6,6,6,2,2,6,6,6,6,6,2,2,6,6,6],[6,6,6,6,6,6,2,2,6,6,6,6,6,2,2,6,6,6,6,6,2,2,6,6,6,6,6,2,2,6,6,6]],"region":[[2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2],[1,1,1,1,1,2,1,1,1,1,1,1,1,1,2,1,1,6,6,1,1,1,1,2,1,1,1,1,1,1,1,1],[1,1,1,1,1,2,1,1,1,6,6,1,1,1,2,1,1,1,6,6,1,1,1,2,1,1,1,1,1,1,1,1],[1,1,1,1,1,2,1,1,1,1,6,6,1,1,2,1,1,1,6,6,1,1,1,2,1,1,1,1,1,1,1,1],[1,1,1,1,1,2,1,1,1,1,6,6,1,1,2,1,1,6,6,1,1,1,1,2,1,1,1,1,1,1,1,1],[1,1,1,1,1,2,1,1,1,6,6,1,1,1,2,1,6,6,1,1,1,1,1,2,1,1,1,1,1,1,1,1],[1,1,1,1,1,2,1,1,6,6,1,1,1,1,2,1,6,6,1,1,1,1,1,2,1,1,1,1,1,1,1,1],[1,1,1,1,1,2,1,1,6,6,1,1,1,1,2,1,1,6,6,1,1,1,1,2,1,1,1,1,1,1,1,1],[2,2,2,2,2,2,2,2,2,6,6,2,2,2,2,2,2,2,6,6,2,2,2,2,2,2,2,2,2,2,2,2],[1,1,1,1,1,2,1,1,1,1,6,6,1,1,2,1,1,1,1,1,1,1,1,2,1,1,1,1,1,1,1,1],[1,1,1,1,1,2,1,1,11,11,11,11,11,11,11,1,1,1,1,1,1,1,1,2,1,1,1,1,1,1,1,1],[1,1,1,1,1,2,1,1,11,11,11,11,11,11,11,1,1,1,1,1,1,1,1,2,1,1,1,1,1,1,1,1],[1,1,1,1,1,2,1,1,10,10,10,10,10,10,10,1,1,1,1,1,1,1,1,2,1,1,1,1,1,1,1,1],[1,1,1,1,1,2,1,1,10,10,10,10,10,10,10,1,1,1,1,1,1,1,1,2,1,1,1,1,1,1,1,1],[1,1,8,7,7,7,7,9,10,10,10,10,10,10,10,9,7,7,7,7,7,8,1,2,1,1,1,1,1,1,1,1],[1,8,7,7,7,9,9,9,9,9,9,9,9,9,9,9,9,9,9,7,7,7,8,2,1,1,1,1,1,12,12,12],[2,8,7,7,9,9,9,9,9,9,9,9,9,9,9,9,9,9,7,7,7,7,12,12,12,12,12,12,12,12,12,12],[1,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,8,1],[1,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,8,8,8,8,8,8,8,1,1],[1,1,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,1,1,1,1,1,1,1,1,1,1],[1,1,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,1,1,1,1,1,1,1,1,1,1],[1,1,1,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,1,1,1,1,1,1,1,1,1,1,1],[1,1,1,1,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,1,1,1,1,1,1,1,1,1,1,1,1],[1,1,1,8,1,4,1,4,1,4,1,4,1,4,1,4,1,4,1,1,8,1,1,1,1,1,1,1,1,1,1,1],[1,1,1,8,1,4,1,4,1,4,1,4,1,4,1,4,1,4,1,1,8,1,1,1,1,1,1,1,1,1,1,1],[1,1,1,8,1,5,4,5,4,5,4,5,4,5,4,5,4,5,4,1,8,1,1,1,1,1,1,1,1,1,1,1],[1,1,1,8,1,4,4,4,4,4,4,4,4,4,4,4,4,4,4,1,8,1,1,1,1,1,1,1,1,1,1,1],[1,1,1,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,1,1,1,1,1,1,1,1,1,1,1],[6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6],[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3],[3,3,3,3,3,3,12,12,3,3,3,3,3,12,12,3,3,3,3,3,12,12,3,3,3,3,3,12,12,3,3,3],[3,3,3,3,3,3,12,12,3,3,3,3,3,12,12,3,3,3,3,3,12,12,3,3,3,3,3,12,12,3,3,3]]};
+/* PACK: Ionic and Covalent Bonds. Pixel art practice, 12 questions in 4 sets of 3. Written by Marketing, Dec 23, 2026, from bank-ionic-covalent.md. */
+const sub=f=>f.replace(/(\d+)/g,"<sub>$1</sub>");
+const I="ionic", C="covalent";
+const PACK={
+  id:"ic", prefix:"PXIC", c1:563, c2:35051, c3:12, ls:"easyprep-pixel-ic-v1",
+  title:"Ionic and Covalent Bonds", short:"Ionic and Covalent Bonds", nq:12,
+  note:"Your questions come from your name, so type it the same way every time. Keep a periodic table next to you.",
+  answerLine:"For a type of bond, type ionic or covalent. For a formula, use plain numbers, like Fe2O3.",
+  lead:"Atoms can hold together in two main ways. In an ionic bond, electrons move from a metal to a nonmetal, and the ions attract each other. In a covalent bond, two nonmetals share electrons. The type of bond changes how a substance melts, breaks and conducts electricity.",
+  sets(k,j){
+    const r0=j%8, r1=(k+3)%8, r2=(j+k)%8, r3=(3*j+k+1)%8;
+    const TYPE=(w,ans)=>({html:w,unit:"",kind:"bond",ans}), NUM=(w,ans)=>({html:w,unit:"",kind:"count",ans});
+    const PICK=(w,o,i)=>({html:w+o.slice(0,2).map(f=>" <b>"+sub(f)+"</b>").join(",")+" or <b>"+sub(o[2])+"</b>?",unit:"",kind:"pick",opts:o.map(f=>[f]),ans:o[i]});
+    const a1=[["potassium","bromine",I],["carbon","oxygen",C],["magnesium","sulfur",I],["nitrogen","hydrogen",C],["calcium","fluorine",I],["sulfur","chlorine",C],["lithium","oxygen",I],["phosphorus","chlorine",C]][r0];
+    const a2=[[["CO","KCl","SO2"],1],[["NaF","HF","NF3"],0],[["CH4","NO2","CaS"],2],[["SiO2","MgBr2","CCl4"],1],[["Li2O","N2O","H2O"],0],[["PCl5","SO3","K2S"],2],[["H2S","CaI2","CS2"],1],[["MgO","NO","CO2"],0]][r0];
+    const a3=[["calcium","lose",2],["bromine","gain",1],["aluminum","lose",3],["sulfur","gain",2],["potassium","lose",1],["nitrogen","gain",3],["magnesium","lose",2],["iodine","gain",1]][r0];
+    const b1=[["H\u2013O\u2013H",4],["O=C=O",8],["N\u2261N",6],["H\u2013C\u2261C\u2013H",10],["Cl\u2013Cl",2],["O=O",4],["H\u2013C\u2261N",8],["H\u2013Cl",2]][r1];
+    const b2=[["a nitrogen",3],["a hydrogen",1],["an oxygen",2],["a fluorine",1],["a carbon",4],["a phosphorus",3],["a sulfur",2],["a bromine",1]][r1];
+    const b3=[[["KF","CaO","SO2"],2],[["NH3","NaBr","MgS"],0],[["Li2S","PH3","KI"],1],[["CaBr2","Na2O","H2O2"],2],[["NO","AlF3","K2O"],0],[["MgI2","CCl4","NaI"],1],[["LiCl","CaS","CO"],2],[["N2O4","CaF2","KBr"],0]][r1];
+    const Y="Its solution in water conducts electricity.", N="Its solution in water does not conduct electricity.", M="It does not conduct electricity, not even when it is melted.";
+    const c1=[[801,Y,I],[186,N,C],[681,Y,I],[80,M,C],[772,Y,I],[133,N,C],[993,Y,I],[60,M,C]][r2];
+    const c2=[["Mg<sup>2+</sup>","Cl<sup>\u2212</sup>","MgCl2"],["K<sup>+</sup>","S<sup>2\u2212</sup>","K2S"],["Al<sup>3+</sup>","F<sup>\u2212</sup>","AlF3"],["Ca<sup>2+</sup>","O<sup>2\u2212</sup>","CaO"],["Li<sup>+</sup>","N<sup>3\u2212</sup>","Li3N"],["Al<sup>3+</sup>","O<sup>2\u2212</sup>","Al2O3"],["Na<sup>+</sup>","I<sup>\u2212</sup>","NaI"],["Ca<sup>2+</sup>","P<sup>3\u2212</sup>","Ca3P2"]][r2];
+    const SU=["table sugar","C12H22O11"], GL=["glucose","C6H12O6"], UR=["urea","CH4N2O"], ET=["ethanol","C2H6O"], AC=["acetone","C3H6O"], GY=["glycerin","C3H8O3"];
+    const c3=[[SU,["potassium chloride","KCl"],ET,1],[["sodium bromide","NaBr"],GL,UR,0],[AC,SU,["calcium chloride","CaCl2"],2],[GY,["potassium iodide","KI"],GL,1],[["lithium chloride","LiCl"],ET,SU,0],[UR,AC,["sodium fluoride","NaF"],2],[GL,["magnesium chloride","MgCl2"],GY,1],[["potassium bromide","KBr"],SU,AC,0]][r2];
+    const d1=[["NH3",C],["CaCl2",I],["CF4",C],["KF",I],["H2S",C],["Na2O",I],["SO3",C],["MgO",I]][r3];
+    const d2=[[["NH4Cl","NaCl","HCl"],0],[["CO2","CaCO3","CaO"],1],[["KBr","H2O","KNO3"],2],[["Na2SO4","Na2S","SO2"],0],[["MgF2","Mg(OH)2","H2O"],1],[["LiF","PF3","Li3PO4"],2],[["KOH","K2O","H2O2"],0],[["NH3","NH4Br","NaBr"],1]][r3];
+    const d3=[["Al2O3",6],["MgCl2",2],["K3N",3],["CaS",2],["AlF3",3],["Mg3N2",6],["LiBr",1],["Li2S",2]][r3];
+    return [
+     {t:"Hammer test", story:"A hammer hits a crystal of rock salt, and the crystal breaks into pieces with flat sides. The same hammer hits a candle, and the wax gets a dent.",
+      eq:"Ionic: electrons move. Covalent: electrons are shared.", eqsub:"A metal and a nonmetal usually form an ionic bond. Two nonmetals form a covalent bond.",
+      hint:"Find each element on the periodic table. Metals are on the left side and in the middle, and nonmetals are on the right side, with hydrogen. A metal atom loses its valence electrons. A nonmetal atom gains electrons until it has 8.",
+      qs:[TYPE("A compound forms from <b>"+a1[0]+"</b> and <b>"+a1[1]+"</b>. Are its bonds ionic or covalent?",a1[2]),PICK("Which of these is an ionic compound:",...a2),NUM("How many electrons does each <b>"+a3[0]+"</b> atom "+a3[1]+" when it forms an ionic bond?",a3[2])]},
+     {t:"Warm kitchen", story:"Butter gets soft on the counter of a warm kitchen. The salt next to it does not change, not even in a hot pan.",
+      eq:"One line between two atoms = 2 shared electrons", eqsub:"Two lines are a double bond, and three lines are a triple bond.",
+      hint:"Count every line in the structure and multiply by 2. For the number of bonds, subtract the valence electrons from 8, because each covalent bond adds one electron. Hydrogen needs only 2 electrons, so it forms 1 bond. For the last question, look for a formula with two nonmetals.",
+      qs:[NUM('Here is a molecule: <b style="white-space:nowrap">'+b1[0]+"</b>. How many electrons are shared in all its bonds together?",b1[1]),NUM("How many covalent bonds does "+b2[0]+" atom usually form?",b2[1]),PICK("Which of these is made of molecules with covalent bonds:",...b3)]},
+     {t:"Two glasses of water", story:"A battery, a small bulb and two wires make a circuit with a gap. With both wires in a glass of salt water, the bulb lights. In a glass of sugar water, it stays dark.",
+      eq:"The charges in an ionic compound add up to zero", eqsub:"Example: one Ba<sup>2+</sup> and two Br<sup>\u2212</sup> make BaBr<sub>2</sub>.",
+      hint:"Ionic compounds melt at high temperatures, and their ions carry the current when the solid is dissolved or melted. Most substances made of small molecules melt at much lower temperatures. For the formula, find the smallest number of each ion so that the charges add up to zero, and write the metal first.",
+      qs:[TYPE("A white solid melts at <b>"+c1[0]+"\u00a0\u00b0C</b>. "+c1[1]+" Are its bonds ionic or covalent?",c1[2]),{html:"What is the formula of the compound that forms from <b>"+c2[0]+"</b> and <b>"+c2[1]+"</b>?",unit:"",kind:"formula",ans:c2[2]},
+          {html:"Three substances are mixed with water. Which one lets the bulb light: "+c3.slice(0,3).map((o,i)=>(i===2?" or ":i?", ":"")+"<b>"+o[0]+"</b> ("+sub(o[1])+")").join("")+"?",unit:"",kind:"pick",opts:c3.slice(0,3),ans:c3[c3[3]][0]}]},
+     {t:"Gas, liquid, solid", story:"In the same kitchen, the methane in the stove pipe is a gas, the cooking oil is a liquid and the salt is a solid. All three are at the same temperature.",
+      eq:"The atoms inside a polyatomic ion share electrons", eqsub:"Example: chlorate, ClO<sub>3</sub><sup>\u2212</sup>",
+      hint:"A compound of a metal and a polyatomic ion has both types of bonds. Ammonium, NH<sub>4</sub><sup>+</sup>, takes the place of a metal. For the last question, find how many electrons one metal atom loses, and multiply by the number of metal atoms in the formula.",
+      qs:[TYPE("Are the bonds in <b>"+sub(d1[0])+"</b> ionic or covalent?",d1[1]),PICK("Which of these has both ionic and covalent bonds:",...d2),NUM("Look at the formula <b>"+sub(d3[0])+"</b>. How many electrons in all move from the metal atoms to the nonmetal atoms?",d3[1])]}
+    ];
+  }
+};
+/* ---------- reading typed answers ---------- */
+const plain=s=>String(s||"").replace(/[\u2080-\u2089]/g,c=>c.charCodeAt(0)-0x2080);
+const lt=s=>plain(s).toLowerCase().replace(/[^a-z0-9]/g,"");
+const near=(a,b)=>{ if(a===b||a.length<4||Math.abs(a.length-b.length)>1) return false; let i=0; while(i<a.length&&a[i]===b[i]) i++; const x=a.slice(i), y=b.slice(i); return x.slice(1)===y.slice(1)||x.slice(1)===y||x===y.slice(1)||(x.length>1&&x[0]===y[1]&&x[1]===y[0]&&x.slice(2)===y.slice(2)); };
+/* 1 right, 0 wrong, or a sentence when only the way it is written needs a change */
+function mark(q,v){
+  if(q.kind==="count") return parseNum(v)===q.ans?1:0;
+  const s=lt(v);
+  if(q.kind==="bond"){ const w=s.replace(/(bonds?|bonding|compound)$/,""); if(w==="molecular") return q.ans===C?1:0; if([I,C].includes(w)) return w===q.ans?1:0; if(near(w,I)||near(w,C)) return "That is very close. Check your spelling."; return "Type ionic or covalent."; }
+  if(q.kind==="formula"){ if(s===lt(q.ans)) return 1; const p=(q.ans.match(/[A-Z][a-z]?\d*/g)||[]); if(s===lt(p[1]+p[0])) return "Write the metal first."; if(/[+\-\u2212\u207a\u207b]\s*$/.test(String(v))) return "Leave the charges out of the formula."; return /[a-z]/.test(s)?0:"Type a formula, like Fe2O3."; }
+  const hit=q.opts.findIndex(o=>o.some(n=>lt(n)===s)), i=q.opts.findIndex(o=>o[0]===q.ans);
+  if(hit>=0) return hit===i?1:0;
+  if(q.opts.some(o=>o[0].length>5&&/[a-z]{4}/.test(o[0])&&near(s,lt(o[0])))) return "That is very close. Check your spelling.";
+  return "Type one of the three choices in the question.";
+}
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[<>&"]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]));
+const LOCKED=["#E7E1D2","#DDD6C5","#CFC7B4"], NQ=12;
+
+/* ---------- names and codes (same hashes as the labs and rooms) ---------- */
+let studentName="";
+function up(n){ return (n||"").trim().replace(/\s+/g," ").toUpperCase(); }
+function h31(n){ n=up(n); let h=0; for(let i=0;i<n.length;i++) h=(h*31+n.charCodeAt(i))%9973; return h; }
+function h37(n){ n=up(n); let h=7; for(let i=0;i<n.length;i++) h=(h*37+n.charCodeAt(i))%10007; return h; }
+function Lt(x){ return String.fromCharCode(65+(((x%26)+26)%26)); }
+const kk=()=>h31(studentName)%10, jj=()=>h37(studentName)%16;
+const SETS=()=>PACK.sets(kk(),jj());
+
+/* ---------- state ---------- */
+let st={ok:Array(NQ).fill(0),tries:0,hints:[0,0,0,0],vals:{}};
+function save(){ try{ localStorage.setItem(PACK.ls,JSON.stringify({studentName,st})); }catch(e){} }
+function load(){ try{ return JSON.parse(localStorage.getItem(PACK.ls)||"null"); }catch(e){ return null; } }
+const nOk=()=>st.ok.reduce((s,x)=>s+x,0);
+function makeCode(){
+  if(nOk()<NQ) return "…";
+  const k=kk(), j=jj(), a=1+st.hints.reduce((s,x)=>s+x,0), b=Math.min(9,1+st.tries);
+  return PACK.prefix+"-"+String(k).padStart(2,"0")+String(j).padStart(2,"0")+a+b+"-"+Lt(k*7+j*3+a*11+b*5+h31(studentName)+PACK.c1)+Lt(h37(studentName)*11+(k*1009+j*31+a*7+b+PACK.c2)*13+3)+(PACK.c3===undefined?"":Lt(h31(studentName)*7+k*3+j*5+a*9+b+PACK.c3));
+}
+function parseNum(s){
+  /* Reads "0.545", "1,200", "4.2e-5", "3.01 x 10^23", "3.01×10⁻⁵", each with or without a unit typed after it ("24.0 Ω", "4.18 kJ", "25.0 g H2O", "80.5%"). */
+  s=String(s||"").trim().replace(/,/g,"").replace(/[\u2212\u2013]/g,"-");
+  const SUP={"\u2070":"0","\u00b9":"1","\u00b2":"2","\u00b3":"3","\u2074":"4","\u2075":"5","\u2076":"6","\u2077":"7","\u2078":"8","\u2079":"9","\u207b":"-","\u207a":"+"};
+  const m=s.match(/^([-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?)(?:\s*(?:x|\u00d7|\*|\u00b7)\s*10\s*(?:\^|\*\*)?\s*([-+]?\d+|[\u207a\u207b]?[\u2070\u00b9\u00b2\u00b3\u2074-\u2079]+))?\s*(?:[A-Za-z\u00b0\u00b5\u03a9\u03bc\u2126%][^0-9\s]*(?:\s+(?:[^0-9\s]+[0-9]*)+)*)?\s*$/i);
+  if(!m) return NaN;
+  return parseFloat(m[1]+(m[2]?"e"+m[2].replace(/[\u2070-\u207b\u00b2\u00b3\u00b9]/g,c=>SUP[c]||c):""));
+}
+
+/* ---------- picture: every square belongs to one of 12 groups; question n uncovers group n.
+   If the picture has a region map (1 to 12, Design's pictures: one color group each), that is the grouping.
+   If it has none, the squares are scattered into 12 groups. ---------- */
+const GROUP=(()=>{ const W=ART.w,H=ART.h,idx=[];
+  if(ART.region){ const g=[]; for(let y=0;y<H;y++) for(let x=0;x<W;x++) g.push(Math.min(NQ,Math.max(1,ART.region[y][x]))-1); return g; }
+  for(let i=0;i<0;i++); for(let i=0;i<W*H;i++) idx.push(i);
+  let s=20261215; const rnd=()=>{ s=(s*1103515245+12345)%2147483648; return s/2147483648; };
+  for(let i=idx.length-1;i>0;i--){ const r=Math.floor(rnd()*(i+1)); const t=idx[i]; idx[i]=idx[r]; idx[r]=t; }
+  const g=new Array(W*H); idx.forEach((cell,n)=>{ g[cell]=n%NQ; }); return g; })();
+function draw(fadeGroup,t,target){
+  const c=target||$("art"), g=c.getContext("2d"), W=ART.w, s=c.width/W;
+  for(let y=0;y<ART.h;y++) for(let x=0;x<W;x++){
+    const gr=GROUP[y*W+x], shown=st.ok[gr];
+    g.globalAlpha=1; g.fillStyle=LOCKED[(x+y)%2]; g.fillRect(x*s,y*s,s,s);
+    if(shown){ g.globalAlpha=(gr===fadeGroup)?t:1; g.fillStyle=ART.palette[ART.cells[y][x]]; g.fillRect(x*s,y*s,s,s); }
+    else { g.strokeStyle=LOCKED[2]; g.lineWidth=1; g.strokeRect(x*s+.5,y*s+.5,s-1,s-1); }
+  }
+  g.globalAlpha=1;
+}
+function reveal(groups){
+  const t0=performance.now(), dur=600;
+  (function step(now){ const t=Math.min(1,(now-t0)/dur); groups.forEach(gr=>draw(gr,t)); if(t<1) requestAnimationFrame(step); else draw(-1,1); })(t0);
+}
+function progress(){
+  const n=nOk(); $("barFill").style.width=(n/NQ*100)+"%";
+  const w=$("who"); w.textContent=""; const wa=document.createElement("b"); wa.textContent=studentName; const wb=document.createElement("span"); wb.textContent=n+" of "+NQ+" right"; w.append(wa,wb);
+}
+
+/* ---------- question sets ---------- */
+function render(){
+  const S=SETS(); let h="";
+  S.forEach((set,si)=>{
+    h+=`<div class="card" id="set${si}"><div class="sethead"><span class="tag">Questions ${si*3+1} to ${si*3+3}</span><h2>${esc(set.t)}</h2></div><p style="margin:0">${set.story}</p><div class="eq">${set.eq}<small>${set.eqsub}</small>${set.mm?`<small class="mm">Molar masses (g/mol) &nbsp; ${set.mm}</small>`:""}</div>${set.chart||""}`;
+    set.qs.forEach((q,qi)=>{
+      const n=si*3+qi, id="a"+n, v=st.vals[id]||"", ok=st.ok[n];
+      h+=`<div class="q${q.kind!=="count"?" w":""}${ok?" good":""}" id="q${n}"><label for="${id}"><b>${n+1}.</b> ${q.html}</label><div class="ans"><input type="text" inputmode="${q.kind==="count"?"numeric":"text"}" autocapitalize="off" autocorrect="off" spellcheck="false" id="${id}" value="${esc(v)}" autocomplete="off" ${ok?"disabled":""}><span>${q.unit}</span><span class="mk" aria-hidden="true">${ok?"✓":""}</span></div></div>`;
+    });
+    h+=`<div class="btns"><button id="chk${si}">Check these three</button><button class="ghost" id="hb${si}">${st.hints[si]?"Hint is showing":"Show a hint"}</button></div><div class="fb" id="fb${si}" role="status" aria-live="polite"></div><div class="hint" id="hint${si}">${set.hint}</div></div>`;
+  });
+  $("sets").innerHTML=h; $("lead").textContent=PACK.lead;
+  S.forEach((set,si)=>{
+    if(st.hints[si]) $("hint"+si).style.display="block";
+    $("chk"+si).onclick=()=>check(si);
+    $("hb"+si).onclick=()=>{ st.hints[si]=1; $("hint"+si).style.display="block"; $("hb"+si).textContent="Hint is showing"; save(); };
+    if([0,1,2].every(qi=>st.ok[si*3+qi])){ $("chk"+si).disabled=true; $("hb"+si).disabled=true; }
+  });
+  $("sets").querySelectorAll("input").forEach(el=>{
+    el.addEventListener("input",()=>{ st.vals[el.id]=el.value; save(); });
+    el.addEventListener("keydown",e=>{ if(e.key==="Enter") check(Math.floor(+el.id.slice(1)/3)); });
+  });
+  progress(); if(nOk()>=NQ) showEnd(false);
+}
+function check(si){
+  const S=SETS()[si], fb=$("fb"+si); let bad=0, blank=0, form=""; const fresh=[];
+  S.qs.forEach((q,qi)=>{
+    const n=si*3+qi; if(st.ok[n]) return;
+    const el=$("a"+n), row=$("q"+n), base=q.kind!=="count"?"q w":"q";
+    if(el.value.trim()===""){ blank++; row.className=base; return; }
+    const r=mark(q,el.value), ok=r===1;
+    if(typeof r==="string"){ form=r; row.className=base+" bad"; return; }
+    if(ok){ st.ok[n]=1; fresh.push(n); row.className=base+" good"; el.disabled=true; row.querySelector(".mk").textContent="✓"; }
+    else { bad++; row.className=base+" bad"; }
+  });
+  if(bad) st.tries++;
+  save(); progress();
+  if(fresh.length) reveal(fresh);
+  const left=[0,1,2].filter(qi=>!st.ok[si*3+qi]).length;
+  if(!left){ fb.className="fb yes"; fb.textContent="All three are right. More of the picture is showing."; $("chk"+si).disabled=true; $("hb"+si).disabled=true; }
+  else if(bad){ fb.className="fb no"; fb.textContent=(bad===1?"One answer is":bad+" answers are")+" not there yet. The box marked in red needs another look."+(fresh.length?" The right ones are saved.":""); if(bad>1) fb.textContent=fb.textContent.replace("The box marked in red needs","The boxes marked in red need"); }
+  else if(form){ fb.className="fb no"; fb.textContent=form+(fresh.length?" The right ones are saved.":""); }
+  else if(blank){ fb.className="fb "+(fresh.length?"yes":"no"); fb.textContent=fresh.length?"Saved. Fill in the rest of this set when you are ready.":"Type an answer in at least one box, then check."; }
+  if(form&&bad) fb.textContent+=" "+form;
+  if(nOk()>=NQ) showEnd(true);
+}
+function showEnd(scroll){
+  const hints=st.hints.reduce((s,x)=>s+x,0), d=$("done");
+  d.innerHTML=`<span class="tag">All 12 right</span><h2 style="margin-top:10px">The whole picture is showing.</h2>
+  <canvas id="artBig" class="bigpic" width="512" height="512" role="img" aria-label="The finished pixel art picture"></canvas>
+  <p style="margin-top:6px">Give your teacher this completion code with your name.</p>
+  <div class="code" id="code">${makeCode()}</div>
+  <table class="sum"><tr><td>Name</td><td><b>${esc(studentName)}</b></td></tr><tr><td>Hints opened</td><td><b>${hints}</b></td></tr><tr><td>Checks with a wrong answer</td><td><b>${st.tries}</b></td></tr></table>
+  <p class="mute" style="margin-top:12px">The completion code only matches the name typed at the start.</p>
+  <div class="btns" style="justify-content:center"><button class="ghost" id="btnAgain">Start over with a new name</button></div>`;
+  d.style.display="block"; $("leadCard").style.display="none"; draw(-1,1,$("artBig"));
+  $("btnAgain").onclick=()=>{ if(!window.__again){ window.__again=1; $("btnAgain").textContent="Press again to erase this run"; return; }
+    try{ localStorage.removeItem(PACK.ls); }catch(e){} location.reload(); };
+  if(scroll) d.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+/* ---------- start ---------- */
+function begin(){ $("start").style.display="none"; $("work").style.display="grid"; draw(-1,1); render(); }
+$("btnStart").onclick=()=>{
+  const n=$("inName").value.trim().replace(/\s+/g," ");
+  if(n.length<3||!/\s/.test(n)){ $("nameMsg").textContent="Type your first and last name."; return; }
+  studentName=n; st={ok:Array(NQ).fill(0),tries:0,hints:[0,0,0,0],vals:{}}; save(); begin();
+};
+$("inName").addEventListener("keydown",e=>{ if(e.key==="Enter") $("btnStart").click(); });
+(function(){ const s=load(); if(s&&s.studentName&&s.st&&Array.isArray(s.st.ok)&&s.st.ok.length===NQ){
+  $("resName").textContent=s.studentName; $("resume").style.display="block"; $("nameRow").style.display="none";
+  $("btnResume").onclick=()=>{ studentName=s.studentName; st=s.st; begin(); };
+  $("btnNew").onclick=()=>{ $("resume").style.display="none"; $("nameRow").style.display="flex"; $("inName").focus(); };
+} })();
+/* a pack may set its own start note and answer line (whole number answers, no calculator) */
+if(PACK.note)$("startNote").textContent=PACK.note; if(PACK.answerLine)$("answerLine").textContent=PACK.answerLine;
+</script>
+</body>
+</html>

@@ -487,6 +487,21 @@ const LABS=[
    const c=j%4, e=Math.floor(j/4), i=k%5, FM=["alkali metal","alkaline earth metal","transition metal","halogen","noble gas"];
    return "Opened all five locks with "+(a-1)+(a===2?" hint":" hints")+". Answers: lock 1: "+[11,12,13,14,15,16,17,19,20,35][k]+", "+["iron","copper","silver","gold"][c]+"; lock 2: "+[1,2,13,14,15,16,17,18,2,17][k]+", "+[3,4,5,6][c]+", "+["magnesium","chlorine","potassium","oxygen"][e]+"; lock 3: "+FM[[1,2,3,4,0][i]]+", "+FM[[3,4,0,1][c]]+", "+[1,2,3,4,5,6,7,8,1,2][k]+"; lock 4: "+["sodium","potassium","magnesium","bromine","calcium"][i]+", "+["fluorine","magnesium","bromine","neon"][c]+", "+["fluorine","chlorine","sulfur","oxygen"][e]+"; lock 5: "+["rubidium","sodium","potassium","cesium","potassium"][i]+", "+["fluorine","chlorine","bromine","fluorine"][c]+", 11, gold.";
  }},
+ {lab:"St. Patrick's Day Science Escape Room", re:/^ESCK-(\d{2})(\d{2})([1-9])([1-9])-([A-Z])([A-Z])([A-Z])$/, f(m,name){
+   const k=+m[1], j=+m[2], a=+m[3], b=+m[4]; if(k!==h31(name)%10||j!==h37(name)%16) return null;
+   if(L(k*7+j*3+a*11+b*5+h31(name)+247)!==m[5] || L2(name,k*1009+j*31+a*7+b+2927)!==m[6] || L(h31(name)*7+k*3+j*5+a*9+b+21)!==m[7]) return null;
+   const c=j%4, e=Math.floor(j/4), i=k%5, s3=x=>Number(x.toPrecision(3)), sci=x=>{const p=x.toExponential(2).split("e");return p[0]+" × 10^"+(+p[1]);};
+   const D=[19.3,5.0,8.5,11.3,8.96], MT=["gold","pyrite","brass","lead","copper"], MG=[9.85,19.7,39.4,98.5], CM=[221.13,134.45,123.56,97.57,159.61], CQ=[2,1,1,1,1], MS=(k<5?[10,20,25,50]:[15,30,40,60])[c], FM=["copper","strontium","sodium","potassium"], WL=[510,520,530,540,550], VR=[90,120,150,180], GL=[0.25,0.3,0.4,0.5];
+   const pct=CQ[i]*63.55/CM[i]*100, mol=MG[e]/197;
+   return "Opened all five locks with "+(a-1)+(a===2?" hint":" hints")+". Answers: lock 1: "+D[i]+" g/cm³, "+MT[i]+"; lock 2: "+s3(mol)+" mol, "+sci(mol*6.022e23)+" atoms; lock 3: "+s3(pct)+"%, "+s3(MS*pct/100)+" g; lock 4: "+FM[c]+", "+sci(3e8/(WL[i]*1e-9))+" Hz; lock 5: 18,000 g, "+s3(18/VR[e])+" mg/L, "+s3(18/VR[e]*GL[c])+" mg.";
+ }},
+ {lab:"Waves and Sound Escape Room", re:/^ESCW-(\d{2})(\d{2})([1-9])([1-9])-([A-Z])([A-Z])([A-Z])$/, f(m,name){
+   const k=+m[1], j=+m[2], a=+m[3], b=+m[4]; if(k!==h31(name)%10||j!==h37(name)%16) return null;
+   if(L(k*7+j*3+a*11+b*5+h31(name)+245)!==m[5] || L2(name,k*1009+j*31+a*7+b+2925)!==m[6] || L(h31(name)*7+k*3+j*5+a*9+b+19)!==m[7]) return null;
+   const c=j%4, e=Math.floor(j/4), i=k%5, h=k<5?0:1, s3=x=>Number(x.toPrecision(3));
+   const F1=[2,4,5,8,10], NB=[12,15,18,24], TB=[30,60], FS=[2.5,4,5,8], LAM=[0.6,0.8,1.2,1.5,2.0], FN=[196,245,440,880], T1=["longitudinal","transverse","transverse","longitudinal","transverse"], T2=["longitudinal","transverse","transverse","longitudinal"], LS=[0.8,1.2,1.6,2.4], FAC=[2,4], TE=[1.2,1.6,2.0,2.4,3.0], TS=[0.4,0.6,0.8,1.2], DW=[120,150,180,240], FD=[50000,75000,100000,120000,150000];
+   return "Opened all five locks with "+(a-1)+(a===2?" hint":" hints")+". Answers: lock 1: "+s3(1/F1[i])+" s, "+s3(NB[c]/TB[h])+" Hz; lock 2: "+s3(FS[e]*LAM[i])+" m/s, "+s3(343/FN[c])+" m; lock 3: "+T1[i]+", "+T2[c]+", "+s3(LS[e]/FAC[h])+" m; lock 4: "+s3(343*TE[i]/2)+" m, "+s3(1500*TS[c]/2)+" m; lock 5: "+s3(2*DW[e]/343)+" s, 17.2 m, "+s3(1500/FD[i])+" m.";
+ }},
 
  {lab:"Harbor Ramp", re:/^RAMP-(\d{2})(\d{2})([1-9])([1-9])-([A-Z])([A-Z])$/, f(m,name){
    const k=+m[1], j=+m[2], a=+m[3], b=+m[4]; if(k!==h31(name)%10||j!==h37(name)%16) return null;

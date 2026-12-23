@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Intermolecular Forces Pixel Art Practice | EasyPrep STEM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1B2440;--navy2:#263257;--ivory:#F5EEDF;--gold:#F3B62F;--red:#E2533A;--teal:#3FA39A;--ink:#1B2440;--mute:#5A5F78;--line:#D9D0BC}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Jost,system-ui,sans-serif;font-weight:500;background:var(--navy);color:var(--ink);font-size:17px;line-height:1.45}
+header{display:flex;align-items:center;gap:12px;padding:12px 20px;color:var(--ivory)}
+header .brand{font-weight:700;letter-spacing:.02em}
+header .brand span{color:var(--gold)}
+header .room{margin-left:auto;font-style:italic;opacity:.9;text-align:right}
+main{max-width:1180px;margin:0 auto;padding:0 16px 28px}
+.card{background:var(--ivory);border-radius:14px;padding:20px 22px}
+h1{font-size:30px;line-height:1.15;margin:0 0 10px;font-weight:700}
+h2{font-size:21px;margin:0;font-weight:700}
+p{margin:0 0 10px}
+.mute{color:var(--mute)}
+button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:11px 20px;cursor:pointer;background:var(--navy);color:var(--ivory)}
+button.ghost{background:transparent;color:var(--navy);border:2px solid var(--navy);padding:9px 16px}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input[type=text]{font:inherit;font-weight:600;padding:9px 11px;border:2px solid var(--navy);border-radius:9px;background:#fff;color:var(--ink);width:140px}
+#inName{width:100%;max-width:340px}
+#start{max-width:760px;margin:10px auto 0}
+#start .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+#start .lines p{margin:0 0 14px}
+#work{display:none;grid-template-columns:minmax(280px,440px) 1fr;gap:18px;align-items:start}
+.artbox{background:var(--navy2);border-radius:14px;padding:14px;position:sticky;top:10px}
+canvas{display:block;width:100%;height:auto;border-radius:8px;image-rendering:pixelated;background:#E7E1D2}
+.bar{height:12px;border-radius:99px;background:#34406a;margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .4s}
+.who{color:var(--ivory);font-size:15px;margin-top:8px;opacity:.95;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.who b{font-weight:600}
+.sets{display:grid;gap:14px}
+.sethead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.tag{background:var(--navy);color:var(--gold);border-radius:999px;padding:3px 12px;font-size:14px;font-weight:700;white-space:nowrap}
+.eq small.mm{margin-top:5px;padding-top:5px;border-top:1px dashed var(--line);color:var(--ink);font-weight:600}
+.eq{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:9px 13px;margin:8px 0 6px;font-weight:600}
+.eq small{display:block;color:var(--mute);font-weight:500}
+.q{display:grid;grid-template-columns:1fr auto;gap:8px 14px;align-items:center;padding:10px 0;border-top:1.5px solid var(--line)}
+.q.w{grid-template-columns:1fr} .q.w .ans input{width:min(100%,330px);text-align:left} .chart{width:100%;border-collapse:collapse;margin:8px 0 4px;font-size:15px} .chart caption{text-align:left;font-weight:700;padding-bottom:4px} .chart td{border:1px solid var(--line);padding:4px 9px;background:#fff} .chart td:first-child{border-left:8px solid var(--c);font-weight:600}
+@media(max-width:400px){.chart{font-size:14px}.chart td{padding:4px 6px}.chart td:last-child{white-space:nowrap}} .q .ans{display:flex;align-items:center;gap:7px;white-space:nowrap}
+.q.bad input{border-color:var(--red);background:#fdeeea}
+.q.good input{border-color:var(--teal);background:#eaf6f4}
+.q .mk{font-weight:700;color:var(--teal);min-width:1.1em}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.fb{margin-top:10px;border-radius:10px;padding:9px 13px;display:none;font-weight:600}
+.fb.no{display:block;background:#fdeeea;border:1.5px solid var(--red)}
+.fb.yes{display:block;background:#eaf6f4;border:1.5px solid var(--teal)}
+.hint{margin-top:10px;border-radius:10px;padding:10px 13px;background:#fff7dd;border:1.5px solid var(--gold);display:none}
+.done{text-align:center;display:none}
+.code{display:inline-block;font-size:28px;font-weight:700;letter-spacing:.06em;background:var(--navy);color:var(--gold);border-radius:12px;padding:10px 20px;margin:8px 0;white-space:nowrap}
+.bigpic{display:none;margin:12px auto 4px;max-width:420px}
+table.sum{border-collapse:collapse;margin:10px auto 0;font-size:15px;text-align:left}
+table.sum td{padding:3px 12px;border-bottom:1px solid var(--line)}
+footer{color:#c9cfe4;font-size:14px;text-align:center;padding:0 16px 22px}
+@media (max-width:359px){.q .ans{flex-wrap:wrap} .code{font-size:19px!important;padding:9px 10px!important;letter-spacing:.03em}}
+@media (max-width:820px){
+  #work{grid-template-columns:1fr}
+  .artbox{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center;padding:8px 10px;border-radius:0 0 14px 14px;margin:0 -16px}
+  .artbox .bar{margin-top:0}
+  .q{grid-template-columns:1fr}
+  h1{font-size:25px}
+  .code{font-size:22px;padding:9px 14px}
+  .bigpic{display:block}
+  header .room{font-size:15px}
+}
+</style>
+</head>
+<body>
+<header><div class="brand">easy<span>prep</span> STEM</div><div class="room">Intermolecular Forces Pixel Art Practice</div></header>
+<main>
+  <section id="start" class="card">
+    <h1>Intermolecular Forces</h1>
+    <div class="lines">
+      <p>A picture is hidden under the gray squares.</p>
+      <p>Each right answer fills in part of it.</p>
+      <p>Answer all twelve to see the whole picture and get your completion code.</p>
+    </div>
+    <p class="mute" id="startNote">Your numbers come from your name, so type it the same way every time. You need a calculator. Give answers to three significant figures.</p>
+    <div id="resume" style="display:none"><p><b id="resName"></b> has a practice in progress on this device.</p><div class="row"><button id="btnResume">Continue</button><button class="ghost" id="btnNew">I am someone else</button></div></div>
+    <div class="row" id="nameRow"><input id="inName" type="text" placeholder="First and last name" autocomplete="off" maxlength="40" aria-label="Your first and last name"><button id="btnStart">Start</button></div>
+    <p id="nameMsg" class="mute" style="margin-top:8px"></p>
+  </section>
+
+  <section id="work">
+    <div class="artbox">
+      <canvas id="art" width="512" height="512" role="img" aria-label="Pixel art picture that fills in as answers check"></canvas>
+      <div><div class="bar" aria-hidden="true"><i id="barFill"></i></div><div class="who" id="who"></div></div>
+    </div>
+    <div>
+      <div class="card done" id="done" style="margin-bottom:14px"></div>
+      <div class="card" id="leadCard" style="margin-bottom:14px"><p id="lead"></p><p style="margin:0"><b id="answerLine">Give answers to three significant figures.</b></p></div>
+      <div class="sets" id="sets"></div>
+    </div>
+  </section>
+</main>
+<footer>© EasyPrep STEM. One teacher, one classroom per license.</footer>
+
+<script>
+"use strict";
+const ART={"w":32,"h":32,"palette":["#151A33","#2A2350","#2F8F55","#3B2F73","#5A3F8C","#5CC46A","#8A5A36","#8C4F98","#A5E88B","#B57F50","#C9658F","#F0CF7C","#F2D9A8","#F58A1F","#FFD23F","#FFE9A8","#FFFFFF"],"cells":[[6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6],[6,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,6],[6,6,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,6,6],[6,6,3,3,3,3,3,3,3,16,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,15,15,15,3,3,6,6],[6,6,3,3,3,16,3,3,3,3,3,3,3,3,3,2,2,2,2,3,3,3,3,3,15,11,15,15,15,3,6,6],[6,6,3,3,3,3,3,3,3,3,3,3,16,3,2,5,5,5,5,2,3,3,3,3,15,15,15,15,15,3,6,6],[6,6,3,3,3,3,3,3,12,3,3,3,3,3,0,5,8,5,5,0,3,3,3,3,15,15,15,11,15,3,6,6],[6,6,3,3,3,3,12,3,2,3,12,3,3,3,14,5,8,5,5,14,3,3,3,3,3,15,15,15,3,3,6,6],[6,6,4,4,4,4,4,2,2,2,4,4,4,4,2,8,8,5,5,2,4,4,4,4,4,4,4,4,4,4,6,6],[6,6,4,4,4,4,12,2,2,2,12,4,4,4,2,8,5,5,2,4,4,4,4,12,4,4,4,4,4,4,6,6],[6,6,4,4,4,4,4,4,2,2,4,4,4,4,2,8,5,13,2,4,4,12,4,2,4,12,4,4,4,4,6,6],[6,6,4,4,4,4,4,4,4,2,2,4,2,2,5,8,5,5,2,4,4,4,2,2,2,4,4,4,4,4,6,6],[6,6,4,4,4,4,4,4,4,4,2,2,2,2,5,8,5,5,2,2,4,12,2,2,2,12,4,4,4,4,6,6],[6,6,4,4,4,4,4,4,4,4,4,4,4,2,13,8,13,5,2,2,2,2,2,2,4,4,4,4,4,4,6,6],[6,6,4,4,4,4,4,4,4,4,4,4,4,2,5,8,5,13,2,4,4,4,4,4,4,4,4,4,16,4,6,6],[6,6,4,4,16,4,4,4,4,4,4,4,4,2,5,8,5,5,2,4,4,4,4,4,4,4,4,4,4,4,6,6],[6,6,7,7,7,7,7,7,7,7,7,7,7,2,5,13,5,5,2,7,7,7,7,7,7,7,7,7,7,7,6,6],[6,6,9,9,9,9,9,9,9,9,9,9,9,2,13,8,5,5,2,9,9,9,9,9,9,9,9,9,9,9,6,6],[6,6,6,6,6,6,6,6,6,6,2,2,2,2,5,8,8,13,2,2,2,2,6,6,6,6,6,6,6,6,6,6],[6,6,7,7,7,7,7,7,7,2,2,2,2,2,2,5,8,5,2,2,2,2,2,7,7,7,7,7,7,7,6,6],[6,6,7,7,7,7,12,2,2,2,12,7,7,7,2,5,8,5,5,2,7,7,2,2,7,7,7,16,7,7,6,6],[6,6,7,7,7,7,7,2,2,2,7,7,7,7,7,2,5,8,5,2,7,12,2,2,2,12,7,7,7,7,6,6],[6,6,7,7,7,7,12,7,2,7,12,7,7,7,7,7,2,8,13,2,7,7,2,2,2,7,7,7,7,7,6,6],[6,6,7,7,7,7,7,7,12,7,7,7,7,7,7,7,2,5,5,2,7,12,7,2,7,12,7,7,7,7,6,6],[6,6,1,1,1,1,1,10,10,10,10,10,10,10,10,10,2,5,5,2,10,10,10,12,10,10,10,10,10,10,6,6],[6,6,1,1,1,1,1,1,1,1,1,10,10,10,10,10,2,13,5,2,10,10,10,10,10,10,10,10,10,10,6,6],[6,6,1,1,1,1,1,1,1,2,2,1,1,1,2,2,5,5,2,10,10,10,10,10,10,10,10,10,10,10,6,6],[6,6,1,1,1,1,1,1,2,5,5,2,2,2,5,5,5,2,1,1,10,10,10,10,1,1,1,1,1,1,6,6],[6,6,1,1,1,1,1,1,1,2,5,5,5,5,5,5,2,1,1,1,1,1,1,1,1,1,1,1,1,1,6,6],[6,6,1,1,1,1,1,1,1,1,2,2,2,2,2,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,6,6],[6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6],[6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6]],"region":[[5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5],[5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5],[5,5,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,5,5],[5,5,1,1,1,1,1,1,1,7,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,7,7,7,1,1,5,5],[5,5,1,1,1,7,1,1,1,1,1,1,1,1,1,8,8,8,8,1,1,1,1,1,7,7,7,7,7,1,5,5],[5,5,1,1,1,1,1,1,1,1,1,1,7,1,8,12,12,12,12,8,1,1,1,1,7,7,7,7,7,1,5,5],[5,5,1,1,1,1,1,1,9,1,1,1,1,1,10,12,12,12,12,10,1,1,1,1,7,7,7,7,7,1,5,5],[5,5,1,1,1,1,9,1,8,1,9,1,1,1,10,12,12,12,12,10,1,1,1,1,1,7,7,7,1,1,5,5],[5,5,2,2,2,2,2,8,8,8,2,2,2,2,8,12,12,12,12,8,2,2,2,2,2,2,2,2,2,2,5,5],[5,5,2,2,2,2,9,8,8,8,9,2,2,2,8,12,12,12,8,2,2,2,2,9,2,2,2,2,2,2,5,5],[5,5,2,2,2,2,2,2,8,8,2,2,2,2,8,12,12,11,8,2,2,9,2,8,2,9,2,2,2,2,5,5],[5,5,2,2,2,2,2,2,2,8,8,2,8,8,12,12,12,12,8,2,2,2,8,8,8,2,2,2,2,2,5,5],[5,5,2,2,2,2,2,2,2,2,8,8,8,8,12,12,12,12,8,8,2,9,8,8,8,9,2,2,2,2,5,5],[5,5,2,2,2,2,2,2,2,2,2,2,2,8,11,12,11,12,8,8,8,8,8,8,2,2,2,2,2,2,5,5],[5,5,2,2,2,2,2,2,2,2,2,2,2,8,12,12,12,11,8,2,2,2,2,2,2,2,2,2,7,2,5,5],[5,5,2,2,7,2,2,2,2,2,2,2,2,8,12,12,12,12,8,2,2,2,2,2,2,2,2,2,2,2,5,5],[5,5,3,3,3,3,3,3,3,3,3,3,3,8,12,11,12,12,8,3,3,3,3,3,3,3,3,3,3,3,5,5],[5,5,5,5,5,5,5,5,5,5,5,5,5,8,11,12,12,12,8,5,5,5,5,5,5,5,5,5,5,5,5,5],[5,5,5,5,5,5,5,5,5,5,8,8,8,8,12,12,12,11,8,8,8,8,5,5,5,5,5,5,5,5,5,5],[5,5,3,3,3,3,3,3,3,8,8,8,8,8,8,12,12,12,8,8,8,8,8,3,3,3,3,3,3,3,5,5],[5,5,3,3,3,3,9,8,8,8,9,3,3,3,8,12,12,12,12,8,3,3,8,8,3,3,3,7,3,3,5,5],[5,5,3,3,3,3,3,8,8,8,3,3,3,3,3,8,12,12,12,8,3,9,8,8,8,9,3,3,3,3,5,5],[5,5,3,3,3,3,9,3,8,3,9,3,3,3,3,3,8,12,11,8,3,3,8,8,8,3,3,3,3,3,5,5],[5,5,3,3,3,3,3,3,9,3,3,3,3,3,3,3,8,12,12,8,3,9,3,8,3,9,3,3,3,3,5,5],[5,5,6,6,6,6,6,4,4,4,4,4,4,4,4,4,8,12,12,8,4,4,4,9,4,4,4,4,4,4,5,5],[5,5,6,6,6,6,6,6,6,6,6,4,4,4,4,4,8,11,12,8,4,4,4,4,4,4,4,4,4,4,5,5],[5,5,6,6,6,6,6,6,6,8,8,6,6,6,8,8,12,12,8,4,4,4,4,4,4,4,4,4,4,4,5,5],[5,5,6,6,6,6,6,6,8,12,12,8,8,8,12,12,12,8,6,6,4,4,4,4,6,6,6,6,6,6,5,5],[5,5,6,6,6,6,6,6,6,8,12,12,12,12,12,12,8,6,6,6,6,6,6,6,6,6,6,6,6,6,5,5],[5,5,6,6,6,6,6,6,6,6,8,8,8,8,8,8,6,6,6,6,6,6,6,6,6,6,6,6,6,6,5,5],[5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5],[5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5]]};
+/* PACK: Intermolecular Forces. Pixel art practice, 12 questions in 4 sets of 3. Written by Marketing, Dec 22, 2026, from bank-intermolecular-forces.md.
+   Every set takes all three questions from one row of its tables (row index under each set). Answers are a type of force, one of three named substances, or a whole number. */
+const sub=f=>f.replace(/(\d+)/g,"<sub>$1</sub>"), M=n=>String(n).replace("-","\u2212");
+const D="London dispersion", P="dipole-dipole", H="hydrogen bonding";
+const PACK={
+  id:"im", prefix:"PXIM", c1:509, c2:30011, c3:14, ls:"easyprep-pixel-im-v1",
+  title:"Intermolecular Forces", short:"Intermolecular Forces", nq:12,
+  note:"Your questions come from your name, so type it the same way every time. Keep a periodic table next to you.",
+  answerLine:"When a question asks for a substance, type its name or its formula. Use plain numbers in a formula, like C2H4.",
+  lead:"Intermolecular forces are the attractions between molecules. There are three main types: London dispersion forces, dipole-dipole forces and hydrogen bonding. The stronger the attractions, the higher the temperature a substance needs before it boils.",
+  sets(k,j){
+    const r0=j%8, r1=(k+3)%8, r2=(j+k)%8, r3=(3*j+k+1)%8, b=s=>"<b>"+s+"</b>";
+    const NUM=(html,ans,unit)=>({html,unit,kind:"count",ans});
+    const FORCE=(html,ans)=>({html,unit:"",kind:"force",ans});
+    /* o: three substances as [name, formula, other names]; i: which one is right */
+    const PICK=(html,o,i)=>({html:html+" "+o.map(x=>b(x[0])+" ("+sub(x[1])+")").join(", ").replace(/, (?!.*, <b>)/," or ")+"?",unit:"",kind:"pick",opts:o,ans:o[i][0]});
+    const a1=[["propane","C3H8",26],["methane","CH4",10],["butane","C4H10",34],["ethane","C2H6",18],["octane","C8H18",66],["pentane","C5H12",42],["hexane","C6H14",50],["heptane","C7H16",58]][r0];
+    const A={9:["nonane","C9H20"],10:["decane","C10H22"],12:["dodecane","C12H26"],13:["tridecane","C13H28"],14:["tetradecane","C14H30"],15:["pentadecane","C15H32"],16:["hexadecane","C16H34"],18:["octadecane","C18H38"],20:["icosane","C20H42","eicosane"]};
+    const a2=[[12,9,10,0],[10,16,13,1],[12,9,14,2],[13,18,15,1],[20,16,18,0],[9,14,15,2],[10,13,12,1],[16,14,12,0]][r0];
+    const a3=[[-60,"ethane"],[80,"hexane"],[-20,"propane"],[50,"pentane"],[-120,"methane"],[20,"butane"],[110,"heptane"],[5,"butane"]][r0];
+    const b1=[["Nail polish remover can contain acetone,","(CH3)2CO",P],["Hydrogen peroxide,","HOOH",H,"is sold in brown bottles at the pharmacy."],["The fuel in many pocket lighters is butane,","C4H10",D],["Some dried fruit is preserved with sulfur dioxide,","SO2",P,"Its molecules are bent."],["Vinegar gets its sour taste from acetic acid,","CH3COOH",H],["Many car air conditioners use a coolant called R\u2011134a,","CF3CH2F",P],["Rubbing alcohol contains isopropyl alcohol,","(CH3)2CHOH",H],["The fizz in a soft drink is carbon dioxide,","CO2",D]][r1];
+    const b2=[["Bags of chips are filled with nitrogen,","N2",D],["Some glues contain ethyl acetate,","CH3COOCH2CH3",P],["Windshield washer fluid can contain methanol,","CH3OH",H],["Many candles are made of a wax that contains","C25H52",D],["Cans of dust remover for keyboards can contain","CHF2CH3",P],["A welder\u2019s tank can hold oxygen,","O2",D],["Some sprays that freeze warts contain dimethyl ether,","CH3OCH3",P],["Many hand sanitizers contain ethanol,","CH3CH2OH",H]][r1];
+    const b3=[["glycerol, used in many soaps","HOCH2CH(OH)CH2OH",3],["xylitol, a sweetener in some chewing gum","HOCH2(CHOH)3CH2OH",5],["urea, used in some hand creams","(NH2)2CO",4],["sorbitol, a sweetener in some toothpaste","HOCH2(CHOH)4CH2OH",6],["ethylene glycol, used in many antifreezes","HOCH2CH2OH",2],["erythritol, a sweetener in some drinks","HOCH2(CHOH)2CH2OH",4],["propylene glycol, used in some stage fog","CH3CH(OH)CH2OH",2],["glycerol, used in many soaps","HOCH2CH(OH)CH2OH",3]][r1];
+    const s3=(x)=>"<b>"+x+"</b>";
+    /* three liquids or gases with nearly the same molar mass: dispersion only, dipole-dipole, hydrogen bonding */
+    const T=[[["propane","C3H8"],["dimethyl ether","CH3OCH3"],["ethanol","CH3CH2OH","ethyl alcohol","alcohol"],"44 to 46"],[["ethane","C2H6"],["fluoromethane","CH3F","methyl fluoride"],["methanol","CH3OH","methyl alcohol"],"30 to 34"],[["butane","C4H10"],["ethyl methyl ether","CH3OCH2CH3","methyl ethyl ether","methoxyethane"],["1-propanol","CH3CH2CH2OH","propanol","propan-1-ol","n-propanol","n-propyl alcohol"],"58 to 60"],[["pentane","C5H12"],["butanone","CH3COCH2CH3","2-butanone"],["1-butanol","CH3CH2CH2CH2OH","butanol","butan-1-ol","n-butanol","n-butyl alcohol"],"72 to 74"],[["hexane","C6H14"],["2-pentanone","CH3COCH2CH2CH3","pentanone","pentan-2-one"],["1-pentanol","CH3CH2CH2CH2CH2OH","pentanol","pentan-1-ol","n-pentanol"],"86 to 88"],[["butane","C4H10"],["propanal","CH3CH2CHO"],["ethylene glycol","HOCH2CH2OH"],"58 to 62"],[["propane","C3H8"],["acetaldehyde","CH3CHO","ethanal"],["formic acid","HCOOH","methanoic acid"],"44 to 46"],[["pentane","C5H12"],["methyl acetate","CH3COOCH3","methyl ethanoate"],["propanoic acid","CH3CH2COOH","propionic acid"],"72 to 74"]][r2];
+    const o1=[[0,2,1],[2,0,1],[1,0,2],[0,1,2],[1,2,0],[2,1,0],[0,2,1],[1,2,0]][r2], o2=[[1,0,2],[0,1,2],[2,1,0],[2,0,1],[0,2,1],[1,2,0],[2,1,0],[0,1,2]][r2];
+    const c3=[["propylamine","CH3CH2CH2NH2",47,"trimethylamine","(CH3)3N",3,"C3H9N"],["1\u2011butanol","CH3CH2CH2CH2OH",118,"diethyl ether","CH3CH2OCH2CH3",35,"C4H10O"],["ethanol","CH3CH2OH",78,"dimethyl ether","CH3OCH3",-25,"C2H6O"],["acetic acid","CH3COOH",118,"methyl formate","HCOOCH3",32,"C2H4O2"],["isopropyl alcohol","(CH3)2CHOH",82,"ethyl methyl ether","CH3OCH2CH3",7,"C3H8O"],["tert\u2011butyl alcohol","(CH3)3COH",82,"diethyl ether","CH3CH2OCH2CH3",35,"C4H10O"],["1\u2011propanol","CH3CH2CH2OH",97,"ethyl methyl ether","CH3OCH2CH3",7,"C3H8O"],["isobutyl alcohol","(CH3)2CHCH2OH",108,"diethyl ether","CH3CH2OCH2CH3",35,"C4H10O"]][r2];
+    const F2=["fluorine","F2"],Cl2=["chlorine","Cl2"],Br2=["bromine","Br2"],I2=["iodine","I2"],HF=["hydrogen fluoride","HF"],HCl=["hydrogen chloride","HCl"],HBr=["hydrogen bromide","HBr"],HI=["hydrogen iodide","HI"],W=["water","H2O"],HS=["hydrogen sulfide","H2S"],HSe=["hydrogen selenide","H2Se"],N=["ammonia","NH3"],PH=["phosphine","PH3"],As=["arsine","AsH3"],CH=["methane","CH4"],Si=["silane","SiH4"],Ge=["germane","GeH4"];
+    const d1=[[[Cl2,Br2,F2],1],[[["argon","Ar"],["helium","He"],["neon","Ne"]],0],[[Br2,Cl2,I2],2],[[HCl,HI,HBr],1],[[HF,HCl,HBr],0],[[HSe,HS,W],2],[[As,N,PH],1],[[Ge,Si,CH],0]][r3];
+    const d2=[["hydrogen chloride","HCl",P],["hydrogen fluoride","HF",H],["ammonia","NH3",H],["fluorine","F2",D],["hydrogen sulfide","H2S",P,"The molecule is bent."],["hydrogen bromide","HBr",P],["chlorine","Cl2",D],["water","H2O",H]][r3];
+    const S8=["sulfur","S8","sulphur"],wax=["candle wax","C25H52","wax"],nap=["naphthalene","C10H8"],dry=["dry ice","CO2","carbon dioxide"],caf=["caffeine","C8H10N4O2"];
+    const d3=[[[S8,["table salt","NaCl","salt","sodium chloride"],wax],1],[[["magnesium oxide","MgO"],I2,nap],0],[[wax,caf,["copper","Cu"]],2],[[S8,["calcium fluoride","CaF2"],nap],1],[[["iron","Fe"],nap,I2],0],[[S8,wax,["potassium bromide","KBr"]],2],[[caf,["silver","Ag"],wax],1],[[["lithium fluoride","LiF"],dry,I2],0]][r3];
+    return [
+     {t:"Camp stove", story:"A camp stove burns propane or butane, and an old lantern burns kerosene. These fuels are all made of only carbon and hydrogen, but propane is a gas at room temperature and kerosene is a liquid.",
+      eq:"Example: C<sub>2</sub>H<sub>4</sub> has 2 \u00d7 6 + 4 \u00d7 1 = 16 electrons", eqsub:"Add up the atomic numbers of all the atoms in the molecule.",
+      hint:"Molecules made of only carbon and hydrogen are nonpolar, so London dispersion forces are the only attractions between them. These forces get stronger when a molecule has more electrons, and the boiling point goes up. A substance is a gas when the temperature is above its boiling point.",
+      qs:[NUM("How many electrons are in one molecule of "+b(a1[0])+" ("+sub(a1[1])+")?",a1[2],"electrons"),
+          PICK("Lamp oil, diesel and candle wax contain larger molecules. Which of these has the highest boiling point:",a2.slice(0,3).map(n=>A[n]),a2[3]),
+          {html:"The boiling points of seven fuels are: methane \u2212162\u00a0\u00b0C, ethane \u221289\u00a0\u00b0C, propane \u221242\u00a0\u00b0C, butane \u22121\u00a0\u00b0C, pentane 36\u00a0\u00b0C, hexane 69\u00a0\u00b0C and heptane 98\u00a0\u00b0C. At "+b(M(a3[0])+"\u00a0\u00b0C")+", which fuel that is a "+b("gas")+" has the largest molecules?",unit:"",kind:"pick",ans:a3[1],opts:[["methane","CH4"],["ethane","C2H6"],["propane","C3H8"],["butane","C4H10"],["pentane","C5H12"],["hexane","C6H14"],["heptane","C7H16"]]}]},
+     {t:"Around the house", story:"Every substance on this card is made of molecules, and all of them can be found at home, in a garage or in a store. The formulas show which atoms are bonded to each other.",
+      eq:"Example: CH<sub>3</sub>NH<sub>2</sub> has hydrogen bonding", eqsub:"All molecules have London dispersion forces. If a molecule also has a stronger type, name the stronger one.",
+      hint:"Ask two questions, in this order. Is a hydrogen atom bonded directly to N, O or F? Then the answer is hydrogen bonding. If not, is the molecule polar? Then it is dipole-dipole. If the molecule is nonpolar, it is London dispersion. Molecules of a single element, molecules made of only C and H, and CO<sub>2</sub> are nonpolar. For the last question, count only the H atoms that are bonded to O or N.",
+      qs:[FORCE(b1[0]+" "+b(sub(b1[1]))+(b1[3]&&!/^Its/.test(b1[3])?", "+b1[3]:"."+(b1[3]?" "+b1[3]:""))+" What is the strongest type of intermolecular force between its molecules?",b1[2]),
+          FORCE(b2[0]+" "+b(sub(b2[1]))+". What is the strongest type of intermolecular force between its molecules?",b2[2]),
+          NUM("The structure of "+b3[0]+", is "+b(sub(b3[1]))+". How many hydrogen atoms in one molecule are able to form hydrogen bonds?",b3[2],"H atoms")]},
+     {t:"Gone in seconds", story:"Hand sanitizer rubbed on your hands is gone in less than a minute. Water takes longer to dry, and a drop of cooking oil can stay there for hours.",
+      eq:"Example: from \u221212\u00a0\u00b0C to 30\u00a0\u00b0C is 42\u00a0\u00b0C", eqsub:"To find how much higher one boiling point is, subtract the lower one from the higher one.",
+      hint:"When molecules have about the same molar mass, their London dispersion forces are similar, so look for a stronger type. Hydrogen bonding needs an H atom bonded to O, N or F. An O or F atom that is bonded only to carbon makes a molecule polar, but it does not give hydrogen bonding between those molecules. Subtracting a negative number is the same as adding.",
+      qs:[PICK("The molar masses of these three are close, "+T[3]+" g/mol. Which one has the highest boiling point:",o1.map(i=>T[i]),o1.indexOf(2)),
+          PICK("Which one has dipole-dipole forces but no hydrogen bonding between its molecules:",o2.map(i=>T[i]),o2.indexOf(1)),
+          NUM("The compounds "+b(c3[0])+" ("+sub(c3[1])+") and "+b(c3[3])+" ("+sub(c3[4])+") contain the same atoms, "+sub(c3[6])+". The first boils at "+M(c3[2])+"\u00a0\u00b0C and the second at "+M(c3[5])+"\u00a0\u00b0C. How many degrees higher is the boiling point of the one with hydrogen bonding?",c3[2]-c3[5],"\u00b0C")]},
+     {t:"Same column", story:"Carbon and silicon are in the same column of the periodic table. Carbon dioxide is a gas in the air, and silicon dioxide is the main substance in beach sand.",
+      eq:"Example: krypton boils at \u2212153\u00a0\u00b0C and xenon at \u2212108\u00a0\u00b0C", eqsub:"Both are in the last column of the periodic table, and xenon has more electrons.",
+      hint:"First look for hydrogen bonding: an H atom bonded to N, O or F. If one substance has it and the others do not, that one boils at the highest temperature here. If none has it, the one with the most electrons does. For the last question, look for a metal or an ionic compound. Its atoms or ions are held together by bonds in every direction, and those are much stronger than the forces between molecules.",
+      qs:[PICK("Which of these has the highest boiling point:",d1[0],d1[1]),
+          FORCE("What is the strongest type of intermolecular force between molecules of "+b(d2[0])+" ("+sub(d2[1])+")?"+(d2[3]?" "+d2[3]:""),d2[2]),
+          PICK("Which one of these is still a solid at 500\u00a0\u00b0C:",d3[0],d3[1])]}
+    ];
+  }
+};
+/* ---------- reading typed words ---------- */
+const plain=s=>String(s||"").replace(/[\u2080-\u2089]/g,c=>c.charCodeAt(0)-0x2080).replace(/[\u2010\u2011\u2212\u2013\u2014]/g,"-").replace(/[\[{]/g,"(").replace(/[\]}]/g,")");
+const lt=s=>plain(s).toLowerCase().replace(/[^a-z0-9]/g,"");
+const near=(a,b)=>{ if(a===b||Math.abs(a.length-b.length)>1) return false; let i=0; while(i<a.length&&a[i]===b[i]) i++; const x=a.slice(i), y=b.slice(i); return x.slice(1)===y.slice(1)||x.slice(1)===y||x===y.slice(1)||(x.length>1&&x[0]===y[1]&&x[1]===y[0]&&x.slice(2)===y.slice(2)); };
+const FN={[D]:["londondispersion","dispersion","london","ldf","ldfs","inducedipole","induceddipole","induceddipoleinduceddipole","temporarydipole","instantaneousdipole","instantaneousdipoleinduceddipole"],[P]:["dipoledipole","dipole","permanentdipole","permanentdipoledipole"],[H]:["hydrogenbonding","hydrogenbond","hydrogenbonds","hbonding","hbond","hbonds"]};
+const readForce=v=>{ const s=lt(v).replace(/(forces?|interactions?|attractions?)$/,""); for(const f in FN) if(FN[f].includes(s)) return f; return null; };
+/* 1 right, 0 wrong, or a sentence when only the way it is written needs a change */
+function mark(q,v){
+  if(q.kind==="count") return parseNum(v)===q.ans?1:0;
+  if(q.kind==="force"){
+    const f=readForce(v); if(f) return f===q.ans?1:0; const s=lt(v).replace(/(forces?|interactions?|attractions?)$/,"");
+    if(/vanderwaal/.test(s)) return "Van der Waals can mean more than one type. Name the type.";
+    if(["covalent","ionic","metallic","polarcovalent","nonpolarcovalent"].includes(s.replace(/bond(s|ing)?$/,""))) return "That is a type of bond. Name the force between the molecules.";
+    if(Object.values(FN).flat().some(x=>x.length>5&&near(s,x))) return "That is very close. Check your spelling.";
+    return "Type one of the three types: London dispersion, dipole-dipole or hydrogen bonding."; }
+  const s=lt(v), hit=q.opts.findIndex(o=>lt(o[1])===s||[o[0],...o.slice(2)].some(n=>lt(n)===s||lt(n)===s.replace(lt(o[1]),"")&&s.endsWith(lt(o[1])))), i=q.opts.findIndex(o=>o[0]===q.ans);
+  if(hit>=0) return hit===i?1:0;
+  const dg=x=>x.replace(/\D/g,"");   /* 2-butanol is another compound, not a slip */
+  if(q.opts.some(o=>[o[0],...o.slice(2)].some(n=>near(s,lt(n))&&dg(s)===dg(lt(n))))) return "That is very close. Check your spelling.";
+  return "Type the name or the formula of one of the substances in the question.";
+}
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[<>&"]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]));
+const LOCKED=["#E7E1D2","#DDD6C5","#CFC7B4"], NQ=12;
+
+/* ---------- names and codes (same hashes as the labs and rooms) ---------- */
+let studentName="";
+function up(n){ return (n||"").trim().replace(/\s+/g," ").toUpperCase(); }
+function h31(n){ n=up(n); let h=0; for(let i=0;i<n.length;i++) h=(h*31+n.charCodeAt(i))%9973; return h; }
+function h37(n){ n=up(n); let h=7; for(let i=0;i<n.length;i++) h=(h*37+n.charCodeAt(i))%10007; return h; }
+function Lt(x){ return String.fromCharCode(65+(((x%26)+26)%26)); }
+const kk=()=>h31(studentName)%10, jj=()=>h37(studentName)%16;
+const SETS=()=>PACK.sets(kk(),jj());
+
+/* ---------- state ---------- */
+let st={ok:Array(NQ).fill(0),tries:0,hints:[0,0,0,0],vals:{}};
+function save(){ try{ localStorage.setItem(PACK.ls,JSON.stringify({studentName,st})); }catch(e){} }
+function load(){ try{ return JSON.parse(localStorage.getItem(PACK.ls)||"null"); }catch(e){ return null; } }
+const nOk=()=>st.ok.reduce((s,x)=>s+x,0);
+function makeCode(){
+  if(nOk()<NQ) return "…";
+  const k=kk(), j=jj(), a=1+st.hints.reduce((s,x)=>s+x,0), b=Math.min(9,1+st.tries);
+  return PACK.prefix+"-"+String(k).padStart(2,"0")+String(j).padStart(2,"0")+a+b+"-"+Lt(k*7+j*3+a*11+b*5+h31(studentName)+PACK.c1)+Lt(h37(studentName)*11+(k*1009+j*31+a*7+b+PACK.c2)*13+3)+(PACK.c3===undefined?"":Lt(h31(studentName)*7+k*3+j*5+a*9+b+PACK.c3));
+}
+function parseNum(s){
+  /* Reads "0.545", "1,200", "4.2e-5", "3.01 x 10^23", "3.01×10⁻⁵", each with or without a unit typed after it ("24.0 Ω", "4.18 kJ", "25.0 g H2O", "80.5%"). */
+  s=String(s||"").trim().replace(/,/g,"").replace(/[\u2212\u2013]/g,"-");
+  const SUP={"\u2070":"0","\u00b9":"1","\u00b2":"2","\u00b3":"3","\u2074":"4","\u2075":"5","\u2076":"6","\u2077":"7","\u2078":"8","\u2079":"9","\u207b":"-","\u207a":"+"};
+  const m=s.match(/^([-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?)(?:\s*(?:x|\u00d7|\*|\u00b7)\s*10\s*(?:\^|\*\*)?\s*([-+]?\d+|[\u207a\u207b]?[\u2070\u00b9\u00b2\u00b3\u2074-\u2079]+))?\s*(?:[A-Za-z\u00b0\u00b5\u03a9\u03bc\u2126%][^0-9\s]*(?:\s+(?:[^0-9\s]+[0-9]*)+)*)?\s*$/i);
+  if(!m) return NaN;
+  return parseFloat(m[1]+(m[2]?"e"+m[2].replace(/[\u2070-\u207b\u00b2\u00b3\u00b9]/g,c=>SUP[c]||c):""));
+}
+
+/* ---------- picture: every square belongs to one of 12 groups; question n uncovers group n.
+   If the picture has a region map (1 to 12, Design's pictures: one color group each), that is the grouping.
+   If it has none, the squares are scattered into 12 groups. ---------- */
+const GROUP=(()=>{ const W=ART.w,H=ART.h,idx=[];
+  if(ART.region){ const g=[]; for(let y=0;y<H;y++) for(let x=0;x<W;x++) g.push(Math.min(NQ,Math.max(1,ART.region[y][x]))-1); return g; }
+  for(let i=0;i<0;i++); for(let i=0;i<W*H;i++) idx.push(i);
+  let s=20261215; const rnd=()=>{ s=(s*1103515245+12345)%2147483648; return s/2147483648; };
+  for(let i=idx.length-1;i>0;i--){ const r=Math.floor(rnd()*(i+1)); const t=idx[i]; idx[i]=idx[r]; idx[r]=t; }
+  const g=new Array(W*H); idx.forEach((cell,n)=>{ g[cell]=n%NQ; }); return g; })();
+function draw(fadeGroup,t,target){
+  const c=target||$("art"), g=c.getContext("2d"), W=ART.w, s=c.width/W;
+  for(let y=0;y<ART.h;y++) for(let x=0;x<W;x++){
+    const gr=GROUP[y*W+x], shown=st.ok[gr];
+    g.globalAlpha=1; g.fillStyle=LOCKED[(x+y)%2]; g.fillRect(x*s,y*s,s,s);
+    if(shown){ g.globalAlpha=(gr===fadeGroup)?t:1; g.fillStyle=ART.palette[ART.cells[y][x]]; g.fillRect(x*s,y*s,s,s); }
+    else { g.strokeStyle=LOCKED[2]; g.lineWidth=1; g.strokeRect(x*s+.5,y*s+.5,s-1,s-1); }
+  }
+  g.globalAlpha=1;
+}
+function reveal(groups){
+  const t0=performance.now(), dur=600;
+  (function step(now){ const t=Math.min(1,(now-t0)/dur); groups.forEach(gr=>draw(gr,t)); if(t<1) requestAnimationFrame(step); else draw(-1,1); })(t0);
+}
+function progress(){
+  const n=nOk(); $("barFill").style.width=(n/NQ*100)+"%";
+  const w=$("who"); w.textContent=""; const wa=document.createElement("b"); wa.textContent=studentName; const wb=document.createElement("span"); wb.textContent=n+" of "+NQ+" right"; w.append(wa,wb);
+}
+
+/* ---------- question sets ---------- */
+function render(){
+  const S=SETS(); let h="";
+  S.forEach((set,si)=>{
+    h+=`<div class="card" id="set${si}"><div class="sethead"><span class="tag">Questions ${si*3+1} to ${si*3+3}</span><h2>${esc(set.t)}</h2></div><p style="margin:0">${set.story}</p><div class="eq">${set.eq}<small>${set.eqsub}</small>${set.mm?`<small class="mm">Molar masses (g/mol) &nbsp; ${set.mm}</small>`:""}</div>${set.chart||""}`;
+    set.qs.forEach((q,qi)=>{
+      const n=si*3+qi, id="a"+n, v=st.vals[id]||"", ok=st.ok[n];
+      h+=`<div class="q${q.kind!=="count"?" w":""}${ok?" good":""}" id="q${n}"><label for="${id}"><b>${n+1}.</b> ${q.html}</label><div class="ans"><input type="text" inputmode="${q.kind==="count"?"numeric":"text"}" autocapitalize="off" autocorrect="off" spellcheck="false" id="${id}" value="${esc(v)}" autocomplete="off" ${ok?"disabled":""}><span>${q.unit}</span><span class="mk" aria-hidden="true">${ok?"✓":""}</span></div></div>`;
+    });
+    h+=`<div class="btns"><button id="chk${si}">Check these three</button><button class="ghost" id="hb${si}">${st.hints[si]?"Hint is showing":"Show a hint"}</button></div><div class="fb" id="fb${si}" role="status" aria-live="polite"></div><div class="hint" id="hint${si}">${set.hint}</div></div>`;
+  });
+  $("sets").innerHTML=h; $("lead").textContent=PACK.lead;
+  S.forEach((set,si)=>{
+    if(st.hints[si]) $("hint"+si).style.display="block";
+    $("chk"+si).onclick=()=>check(si);
+    $("hb"+si).onclick=()=>{ st.hints[si]=1; $("hint"+si).style.display="block"; $("hb"+si).textContent="Hint is showing"; save(); };
+    if([0,1,2].every(qi=>st.ok[si*3+qi])){ $("chk"+si).disabled=true; $("hb"+si).disabled=true; }
+  });
+  $("sets").querySelectorAll("input").forEach(el=>{
+    el.addEventListener("input",()=>{ st.vals[el.id]=el.value; save(); });
+    el.addEventListener("keydown",e=>{ if(e.key==="Enter") check(Math.floor(+el.id.slice(1)/3)); });
+  });
+  progress(); if(nOk()>=NQ) showEnd(false);
+}
+function check(si){
+  const S=SETS()[si], fb=$("fb"+si); let bad=0, blank=0, form=""; const fresh=[];
+  S.qs.forEach((q,qi)=>{
+    const n=si*3+qi; if(st.ok[n]) return;
+    const el=$("a"+n), row=$("q"+n), base=q.kind!=="count"?"q w":"q";
+    if(el.value.trim()===""){ blank++; row.className=base; return; }
+    const r=mark(q,el.value), ok=r===1;
+    if(typeof r==="string"){ form=r; row.className=base+" bad"; return; }
+    if(ok){ st.ok[n]=1; fresh.push(n); row.className=base+" good"; el.disabled=true; row.querySelector(".mk").textContent="✓"; }
+    else { bad++; row.className=base+" bad"; }
+  });
+  if(bad) st.tries++;
+  save(); progress();
+  if(fresh.length) reveal(fresh);
+  const left=[0,1,2].filter(qi=>!st.ok[si*3+qi]).length;
+  if(!left){ fb.className="fb yes"; fb.textContent="All three are right. More of the picture is showing."; $("chk"+si).disabled=true; $("hb"+si).disabled=true; }
+  else if(bad){ fb.className="fb no"; fb.textContent=(bad===1?"One answer is":bad+" answers are")+" not there yet. The box marked in red needs another look."+(fresh.length?" The right ones are saved.":""); if(bad>1) fb.textContent=fb.textContent.replace("The box marked in red needs","The boxes marked in red need"); }
+  else if(form){ fb.className="fb no"; fb.textContent=form+(fresh.length?" The right ones are saved.":""); }
+  else if(blank){ fb.className="fb "+(fresh.length?"yes":"no"); fb.textContent=fresh.length?"Saved. Fill in the rest of this set when you are ready.":"Type an answer in at least one box, then check."; }
+  if(form&&bad) fb.textContent+=" "+form;
+  if(nOk()>=NQ) showEnd(true);
+}
+function showEnd(scroll){
+  const hints=st.hints.reduce((s,x)=>s+x,0), d=$("done");
+  d.innerHTML=`<span class="tag">All 12 right</span><h2 style="margin-top:10px">The whole picture is showing.</h2>
+  <canvas id="artBig" class="bigpic" width="512" height="512" role="img" aria-label="The finished pixel art picture"></canvas>
+  <p style="margin-top:6px">Give your teacher this completion code with your name.</p>
+  <div class="code" id="code">${makeCode()}</div>
+  <table class="sum"><tr><td>Name</td><td><b>${esc(studentName)}</b></td></tr><tr><td>Hints opened</td><td><b>${hints}</b></td></tr><tr><td>Checks with a wrong answer</td><td><b>${st.tries}</b></td></tr></table>
+  <p class="mute" style="margin-top:12px">The completion code only matches the name typed at the start.</p>
+  <div class="btns" style="justify-content:center"><button class="ghost" id="btnAgain">Start over with a new name</button></div>`;
+  d.style.display="block"; $("leadCard").style.display="none"; draw(-1,1,$("artBig"));
+  $("btnAgain").onclick=()=>{ if(!window.__again){ window.__again=1; $("btnAgain").textContent="Press again to erase this run"; return; }
+    try{ localStorage.removeItem(PACK.ls); }catch(e){} location.reload(); };
+  if(scroll) d.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+/* ---------- start ---------- */
+function begin(){ $("start").style.display="none"; $("work").style.display="grid"; draw(-1,1); render(); }
+$("btnStart").onclick=()=>{
+  const n=$("inName").value.trim().replace(/\s+/g," ");
+  if(n.length<3||!/\s/.test(n)){ $("nameMsg").textContent="Type your first and last name."; return; }
+  studentName=n; st={ok:Array(NQ).fill(0),tries:0,hints:[0,0,0,0],vals:{}}; save(); begin();
+};
+$("inName").addEventListener("keydown",e=>{ if(e.key==="Enter") $("btnStart").click(); });
+(function(){ const s=load(); if(s&&s.studentName&&s.st&&Array.isArray(s.st.ok)&&s.st.ok.length===NQ){
+  $("resName").textContent=s.studentName; $("resume").style.display="block"; $("nameRow").style.display="none";
+  $("btnResume").onclick=()=>{ studentName=s.studentName; st=s.st; begin(); };
+  $("btnNew").onclick=()=>{ $("resume").style.display="none"; $("nameRow").style.display="flex"; $("inName").focus(); };
+} })();
+/* a pack may set its own start note and answer line (whole number answers, no calculator) */
+if(PACK.note)$("startNote").textContent=PACK.note; if(PACK.answerLine)$("answerLine").textContent=PACK.answerLine;
+</script>
+</body>
+</html>

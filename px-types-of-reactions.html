@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Types of Chemical Reactions Pixel Art Practice | EasyPrep STEM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1B2440;--navy2:#263257;--ivory:#F5EEDF;--gold:#F3B62F;--red:#E2533A;--teal:#3FA39A;--ink:#1B2440;--mute:#5A5F78;--line:#D9D0BC}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Jost,system-ui,sans-serif;font-weight:500;background:var(--navy);color:var(--ink);font-size:17px;line-height:1.45}
+header{display:flex;align-items:center;gap:12px;padding:12px 20px;color:var(--ivory)}
+header .brand{font-weight:700;letter-spacing:.02em}
+header .brand span{color:var(--gold)}
+header .room{margin-left:auto;font-style:italic;opacity:.9;text-align:right}
+main{max-width:1180px;margin:0 auto;padding:0 16px 28px}
+.card{background:var(--ivory);border-radius:14px;padding:20px 22px}
+h1{font-size:30px;line-height:1.15;margin:0 0 10px;font-weight:700}
+h2{font-size:21px;margin:0;font-weight:700}
+p{margin:0 0 10px}
+.mute{color:var(--mute)}
+button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:11px 20px;cursor:pointer;background:var(--navy);color:var(--ivory)}
+button.ghost{background:transparent;color:var(--navy);border:2px solid var(--navy);padding:9px 16px}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input[type=text]{font:inherit;font-weight:600;padding:9px 11px;border:2px solid var(--navy);border-radius:9px;background:#fff;color:var(--ink);width:140px}
+#inName{width:100%;max-width:340px}
+#start{max-width:760px;margin:10px auto 0}
+#start .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+#start .lines p{margin:0 0 14px}
+#work{display:none;grid-template-columns:minmax(280px,440px) 1fr;gap:18px;align-items:start}
+.artbox{background:var(--navy2);border-radius:14px;padding:14px;position:sticky;top:10px}
+canvas{display:block;width:100%;height:auto;border-radius:8px;image-rendering:pixelated;background:#E7E1D2}
+.bar{height:12px;border-radius:99px;background:#34406a;margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .4s}
+.who{color:var(--ivory);font-size:15px;margin-top:8px;opacity:.95;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.who b{font-weight:600}
+.sets{display:grid;gap:14px}
+.sethead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.tag{background:var(--navy);color:var(--gold);border-radius:999px;padding:3px 12px;font-size:14px;font-weight:700;white-space:nowrap}
+.eq small.mm{margin-top:5px;padding-top:5px;border-top:1px dashed var(--line);color:var(--ink);font-weight:600}
+.eq{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:9px 13px;margin:8px 0 6px;font-weight:600}
+.eq small{display:block;color:var(--mute);font-weight:500}
+.q{display:grid;grid-template-columns:1fr auto;gap:8px 14px;align-items:center;padding:10px 0;border-top:1.5px solid var(--line)}
+.q.w{grid-template-columns:1fr} .q.w .ans input{width:min(100%,330px);text-align:left} .chart{width:100%;border-collapse:collapse;margin:8px 0 4px;font-size:15px} .chart caption{text-align:left;font-weight:700;padding-bottom:4px} .chart td{border:1px solid var(--line);padding:4px 9px;background:#fff} .chart td:first-child{border-left:8px solid var(--c);font-weight:600}
+@media(max-width:400px){.chart{font-size:14px}.chart td{padding:4px 6px}.chart td:last-child{white-space:nowrap}} .q .ans{display:flex;align-items:center;gap:7px;white-space:nowrap}
+.q.bad input{border-color:var(--red);background:#fdeeea}
+.q.good input{border-color:var(--teal);background:#eaf6f4}
+.q .mk{font-weight:700;color:var(--teal);min-width:1.1em}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.fb{margin-top:10px;border-radius:10px;padding:9px 13px;display:none;font-weight:600}
+.fb.no{display:block;background:#fdeeea;border:1.5px solid var(--red)}
+.fb.yes{display:block;background:#eaf6f4;border:1.5px solid var(--teal)}
+.hint{margin-top:10px;border-radius:10px;padding:10px 13px;background:#fff7dd;border:1.5px solid var(--gold);display:none}
+.done{text-align:center;display:none}
+.code{display:inline-block;font-size:28px;font-weight:700;letter-spacing:.06em;background:var(--navy);color:var(--gold);border-radius:12px;padding:10px 20px;margin:8px 0;white-space:nowrap}
+.bigpic{display:none;margin:12px auto 4px;max-width:420px}
+table.sum{border-collapse:collapse;margin:10px auto 0;font-size:15px;text-align:left}
+table.sum td{padding:3px 12px;border-bottom:1px solid var(--line)}
+footer{color:#c9cfe4;font-size:14px;text-align:center;padding:0 16px 22px}
+@media (max-width:359px){.q .ans{flex-wrap:wrap} .code{font-size:19px!important;padding:9px 10px!important;letter-spacing:.03em}}
+@media (max-width:820px){
+  #work{grid-template-columns:1fr}
+  .artbox{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center;padding:8px 10px;border-radius:0 0 14px 14px;margin:0 -16px}
+  .artbox .bar{margin-top:0}
+  .q{grid-template-columns:1fr}
+  h1{font-size:25px}
+  .code{font-size:22px;padding:9px 14px}
+  .bigpic{display:block}
+  header .room{font-size:15px}
+}
+</style>
+</head>
+<body>
+<header><div class="brand">easy<span>prep</span> STEM</div><div class="room">Types of Chemical Reactions Pixel Art Practice</div></header>
+<main>
+  <section id="start" class="card">
+    <h1>Types of Chemical Reactions</h1>
+    <div class="lines">
+      <p>A picture is hidden under the gray squares.</p>
+      <p>Each right answer fills in part of it.</p>
+      <p>Answer all twelve to see the whole picture and get your completion code.</p>
+    </div>
+    <p class="mute" id="startNote">Your numbers come from your name, so type it the same way every time. You need a calculator. Give answers to three significant figures.</p>
+    <div id="resume" style="display:none"><p><b id="resName"></b> has a practice in progress on this device.</p><div class="row"><button id="btnResume">Continue</button><button class="ghost" id="btnNew">I am someone else</button></div></div>
+    <div class="row" id="nameRow"><input id="inName" type="text" placeholder="First and last name" autocomplete="off" maxlength="40" aria-label="Your first and last name"><button id="btnStart">Start</button></div>
+    <p id="nameMsg" class="mute" style="margin-top:8px"></p>
+  </section>
+
+  <section id="work">
+    <div class="artbox">
+      <canvas id="art" width="512" height="512" role="img" aria-label="Pixel art picture that fills in as answers check"></canvas>
+      <div><div class="bar" aria-hidden="true"><i id="barFill"></i></div><div class="who" id="who"></div></div>
+    </div>
+    <div>
+      <div class="card done" id="done" style="margin-bottom:14px"></div>
+      <div class="card" id="leadCard" style="margin-bottom:14px"><p id="lead"></p><p style="margin:0"><b id="answerLine">Give answers to three significant figures.</b></p></div>
+      <div class="sets" id="sets"></div>
+    </div>
+  </section>
+</main>
+<footer>© EasyPrep STEM. One teacher, one classroom per license.</footer>
+
+<script>
+"use strict";
+const ART={"w":32,"h":32,"palette":["#2A2A33","#2B7C78","#3FA7A0","#5C8440","#7DA453","#8A3D1E","#8E7FA8","#B5562B","#B9BDC6","#CFEAF2","#F7C58B","#FBE0B4","#FFD23F","#FFF3C9"],"cells":[[10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10],[10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10],[10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10],[10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,13,13,13,10,10,10],[10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,13,13,13,13,13,10,10],[10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,13,13,13,13,13,10,10],[10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,13,13,13,13,13,10,10],[10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,2,7,5,7,2,2,10,10,10,10,10,13,13,13,10,10,10],[11,11,11,11,11,11,11,11,11,11,11,11,11,11,1,2,2,2,2,2,2,2,11,11,11,11,11,11,11,11,11,11],[11,11,11,11,11,11,11,11,11,11,11,11,11,11,1,2,9,9,9,9,9,2,11,11,11,11,11,11,11,11,11,11],[11,11,11,11,11,11,11,11,11,11,11,11,11,11,1,2,9,9,9,9,9,9,11,11,11,11,11,11,11,11,11,11],[11,11,11,11,11,11,11,11,11,11,11,11,11,11,1,2,9,9,9,9,9,9,6,6,11,11,11,11,11,11,11,11],[11,11,11,11,6,6,6,11,11,11,11,11,11,11,1,2,9,9,9,9,9,9,6,6,6,11,11,11,11,11,11,6],[11,11,6,6,6,6,6,6,6,11,11,11,11,11,1,2,9,9,9,9,9,9,6,6,6,6,6,11,11,6,6,6],[6,6,6,6,6,6,6,6,6,6,6,11,11,11,1,2,2,2,2,2,2,2,1,1,1,1,1,1,2,6,6,6],[6,6,1,1,1,1,1,1,1,1,1,1,1,1,2,1,2,2,2,2,2,1,2,2,2,2,2,2,2,6,6,6],[6,6,2,2,2,2,2,2,2,2,7,7,7,2,2,1,2,2,2,8,8,1,2,2,7,7,7,2,2,1,6,6],[6,6,2,2,7,7,2,2,2,2,7,5,7,2,2,1,2,2,2,2,2,1,2,2,7,5,7,2,2,12,6,6],[6,6,2,7,7,5,7,2,2,2,2,7,7,2,2,1,2,7,7,2,2,1,2,2,2,7,7,7,2,12,6,6],[6,6,2,7,5,5,7,2,2,2,2,2,2,2,2,1,7,7,7,7,2,1,2,2,2,2,2,2,2,1,6,6],[4,4,2,7,7,7,7,0,0,2,2,2,2,2,2,1,7,5,5,7,2,1,2,2,0,0,2,7,7,1,4,4],[4,8,2,2,7,0,0,0,0,0,0,2,2,2,2,1,7,7,7,7,2,1,0,0,0,0,0,0,5,1,8,4],[3,8,1,1,1,0,0,0,0,0,0,1,1,1,2,2,2,2,2,2,2,2,0,0,0,0,0,0,1,1,8,3],[3,4,4,4,0,0,0,8,8,0,0,0,4,4,4,4,4,4,4,4,4,0,0,0,8,8,0,0,0,4,4,3],[4,4,4,4,0,0,0,8,8,0,0,0,4,4,4,4,4,4,4,4,4,0,0,0,8,8,0,0,0,4,4,4],[4,4,4,4,4,0,0,0,0,0,0,4,4,4,4,4,4,4,4,4,4,4,0,0,0,0,0,0,4,4,4,4],[4,4,4,3,3,0,0,0,0,0,0,3,3,3,3,3,3,3,3,3,3,3,0,0,0,0,0,0,3,3,3,4],[4,3,4,4,4,4,4,0,0,4,4,4,3,4,4,4,4,4,4,4,4,4,3,4,0,0,4,4,4,4,3,4],[4,3,4,4,4,4,4,4,4,3,4,4,3,4,4,4,3,4,4,4,4,4,3,4,4,3,4,4,4,4,4,4],[4,4,4,4,3,4,4,4,4,3,4,4,4,4,4,4,3,4,4,4,3,4,4,4,4,3,4,4,4,4,4,4],[4,4,4,4,3,4,3,4,4,4,4,4,4,3,4,4,4,4,4,4,3,4,4,4,4,4,4,4,4,3,4,4],[4,4,4,4,4,4,3,4,4,4,4,4,4,3,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,3,4,4]],"region":[[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,6,6,6,1,1,1],[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,6,6,6,6,6,1,1],[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,6,6,6,6,6,1,1],[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,6,6,6,6,6,1,1],[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,11,12,12,12,11,11,1,1,1,1,1,6,6,6,1,1,1],[2,2,2,2,2,2,2,2,2,2,2,2,2,2,10,11,11,11,11,11,11,11,2,2,2,2,2,2,2,2,2,2],[2,2,2,2,2,2,2,2,2,2,2,2,2,2,10,11,9,9,9,9,9,11,2,2,2,2,2,2,2,2,2,2],[2,2,2,2,2,2,2,2,2,2,2,2,2,2,10,11,9,9,9,9,9,9,2,2,2,2,2,2,2,2,2,2],[2,2,2,2,2,2,2,2,2,2,2,2,2,2,10,11,9,9,9,9,9,9,3,3,2,2,2,2,2,2,2,2],[2,2,2,2,3,3,3,2,2,2,2,2,2,2,10,11,9,9,9,9,9,9,3,3,3,2,2,2,2,2,2,3],[2,2,3,3,3,3,3,3,3,2,2,2,2,2,10,11,9,9,9,9,9,9,3,3,3,3,3,2,2,3,3,3],[3,3,3,3,3,3,3,3,3,3,3,2,2,2,10,11,11,11,11,11,11,11,10,10,10,10,10,10,11,3,3,3],[3,3,10,10,10,10,10,10,10,10,10,10,10,10,11,10,11,11,11,11,11,10,11,11,11,11,11,11,11,3,3,3],[3,3,11,11,11,11,11,11,11,11,12,12,12,11,11,10,11,11,11,8,8,10,11,11,12,12,12,11,11,10,3,3],[3,3,11,11,12,12,11,11,11,11,12,12,12,11,11,10,11,11,11,11,11,10,11,11,12,12,12,11,11,9,3,3],[3,3,11,12,12,12,12,11,11,11,11,12,12,11,11,10,11,12,12,11,11,10,11,11,11,12,12,12,11,9,3,3],[3,3,11,12,12,12,12,11,11,11,11,11,11,11,11,10,12,12,12,12,11,10,11,11,11,11,11,11,11,10,3,3],[4,4,11,12,12,12,12,7,7,11,11,11,11,11,11,10,12,12,12,12,11,10,11,11,7,7,11,12,12,10,4,4],[4,8,11,11,12,7,7,7,7,7,7,11,11,11,11,10,12,12,12,12,11,10,7,7,7,7,7,7,12,10,8,4],[5,8,10,10,10,7,7,7,7,7,7,10,10,10,11,11,11,11,11,11,11,11,7,7,7,7,7,7,10,10,8,5],[5,4,4,4,7,7,7,8,8,7,7,7,4,4,4,4,4,4,4,4,4,7,7,7,8,8,7,7,7,4,4,5],[4,4,4,4,7,7,7,8,8,7,7,7,4,4,4,4,4,4,4,4,4,7,7,7,8,8,7,7,7,4,4,4],[4,4,4,4,4,7,7,7,7,7,7,4,4,4,4,4,4,4,4,4,4,4,7,7,7,7,7,7,4,4,4,4],[4,4,4,5,5,7,7,7,7,7,7,5,5,5,5,5,5,5,5,5,5,5,7,7,7,7,7,7,5,5,5,4],[4,5,4,4,4,4,4,7,7,4,4,4,5,4,4,4,4,4,4,4,4,4,5,4,7,7,4,4,4,4,5,4],[4,5,4,4,4,4,4,4,4,5,4,4,5,4,4,4,5,4,4,4,4,4,5,4,4,5,4,4,4,4,4,4],[4,4,4,4,5,4,4,4,4,5,4,4,4,4,4,4,5,4,4,4,5,4,4,4,4,5,4,4,4,4,4,4],[4,4,4,4,5,4,5,4,4,4,4,4,4,5,4,4,4,4,4,4,5,4,4,4,4,4,4,4,4,5,4,4],[4,4,4,4,4,4,5,4,4,4,4,4,4,5,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,5,4,4]]};
+/* PACK: Types of Chemical Reactions. Pixel art practice, 12 questions in 4 sets of 3. Written by Marketing, Dec 22, 2026, from bank-types-of-reactions.md.
+   Every set takes all three questions from one row of its tables. Answers are a type of reaction, a formula from a list, or a coefficient. In an equation, _ is a missing coefficient and ? a missing formula. */
+const S="synthesis", D="decomposition", R="single replacement", X="double replacement", B="combustion";
+const sub=f=>f.replace(/(\d+)/g,"<sub>$1</sub>"), bl='\u00a0___\u00a0';
+const nw=x=>'<span style="white-space:nowrap">'+x+"</span>";
+const eqn=e=>"<b>"+e.split(" ").map(w=>w==="+"?"+":w===">"?"\u2192":nw(w[0]==="_"?bl+sub(w.slice(1)):w.endsWith("?")?w.slice(0,-1)+bl:w.replace(/^(\d*)(.*)$/,(m,n,f)=>n+(n?"\u200a":"")+sub(f)))).join(" ")+"</b>";
+const line=e=>'<span style="display:block;margin:5px 0">'+eqn(e)+"</span><!--.-->";
+const PACK={
+  id:"rt", prefix:"PXRT", c1:541, c2:32027, c3:22, ls:"easyprep-pixel-rt-v1",
+  title:"Types of Chemical Reactions", short:"Types of Reactions", nq:12,
+  note:"Your questions come from your name, so type it the same way every time. Keep a periodic table and scratch paper next to you.",
+  answerLine:"For a type, type one of the five names. For a formula, use plain numbers, like CO2.",
+  lead:"Many chemical reactions fit one of five types: synthesis, decomposition, single replacement, double replacement and combustion. The pattern of the reactants and products tells you which one. In a balanced equation, the number of atoms of each element is the same on both sides of the arrow.",
+  sets(k,j){
+    const r0=j%8, r1=(k+3)%8, r2=(j+k)%8, r3=(3*j+k+1)%8;
+    const TYPE=(w,e,ans)=>({html:w+line(e)+"What type of reaction is it?",unit:"",kind:"type",ans});
+    const COEF=(w,e,f,ans)=>({html:w+line(e)+"What number balances the equation?",unit:"",kind:"count",ans});
+    const PICK=(w,e,o,i)=>({html:w+line(e)+"Which formula completes the equation: <b>"+sub(o[0])+"</b>, <b>"+sub(o[1])+"</b> or <b>"+sub(o[2])+"</b>?",unit:"",kind:"pick",opts:o.map(f=>[f,...(NAMES[f]||[])]),ans:o[i]});
+    const NAMES={CO2:["carbon dioxide"],H2O:["water"],O2:["oxygen"],H2:["hydrogen"],N2:["nitrogen"],I2:["iodine"],Br2:["bromine"],Cl2:["chlorine"],Cu:["copper"],Ag:["silver"],Zn:["zinc"],Ni:["nickel"],Pb:["lead"],Mg:["magnesium"],Al:["aluminum","aluminium"],Fe:["iron"],K:["potassium"],Na:["sodium"],S:["sulfur","sulphur"]};
+    const a1=[["Rust forms on an old truck.","4Fe + 3O2 > 2Fe2O3",S],["A mechanic soaks a rusty bolt in acid.","Fe2O3 + 6HCl > 2FeCl3 + 3H2O",X],["A car engine burns octane.","2C8H18 + 25O2 > 16CO2 + 18H2O",B],["An airbag fills with gas in a crash.","2NaN3 > 2Na + 3N2",D],["Shiny aluminum gets a dull layer in the air.","4Al + 3O2 > 2Al2O3",S],["A welder\u2019s torch burns acetylene.","2C2H2 + 5O2 > 4CO2 + 2H2O",B],["Workers join railroad tracks with melted iron made in this reaction.","Fe2O3 + 2Al > Al2O3 + 2Fe",R],["Acid drips on a bucket that is coated with zinc.","Zn + 2HCl > ZnCl2 + H2",R]][r0];
+    const a2=[["Some race cars burn methanol.","2CH3OH + 3O2 > 2CO2 + 4H2O",B],["Some airplanes make oxygen for the masks this way.","2NaClO3 > 2NaCl + 3O2",D],["A steel nail in a blue solution gets a layer of copper.","Fe + CuSO4 > FeSO4 + Cu",R],["A builder mixes quicklime with water.","CaO + H2O > Ca(OH)2",S],["Acid on a garage floor is cleaned up with lime.","Ca(OH)2 + 2HCl > CaCl2 + 2H2O",X],["Electric current makes hydrogen for some fuel cell cars.","2H2O > 2H2 + O2",D],["Gasoline also contains heptane, which burns.","C7H16 + 11O2 > 7CO2 + 8H2O",B],["A copper pipe slowly turns dark.","2Cu + O2 > 2CuO",S]][r0];
+    const a3=[["Hot steel gets a black layer.","3Fe + _O2 > Fe3O4","O2",2],["Aluminum reacts with acid.","2Al + _HCl > 2AlCl3 + 3H2","HCl",6],["Gasoline contains pentane.","C5H12 + _O2 > 5CO2 + 6H2O","O2",8],["Iron is made from iron ore.","Fe2O3 + _CO > 2Fe + 3CO2","CO",3],["A lighter burns butane.","2C4H10 + _O2 > 8CO2 + 10H2O","O2",13],["Lithium burns in oxygen.","_Li + O2 > 2Li2O","Li",4],["Sulfuric acid takes rust off steel.","Fe2O3 + _H2SO4 > Fe2(SO4)3 + 3H2O","H2SO4",3],["Some trucks run on natural gas, which contains ethane.","2C2H6 + _O2 > 4CO2 + 6H2O","O2",7]][r0];
+    const b1=[["Baking soda gets hot in the batter.","2NaHCO3 > Na2CO3 + H2O + CO2",D],["A gas stove burns methane.","CH4 + 2O2 > CO2 + 2H2O",B],["An antacid reacts with stomach acid.","Mg(OH)2 + 2HCl > MgCl2 + 2H2O",X],["Aluminum foil in hot salt water cleans dark silver spoons.","3Ag2S + 2Al > 6Ag + Al2S3",R],["Soda goes flat.","H2CO3 > H2O + CO2",D],["A grill burns propane.","C3H8 + 5O2 > 3CO2 + 4H2O",B],["A factory puts the fizz in sparkling water.","CO2 + H2O > H2CO3",S],["Another antacid reacts with stomach acid.","Al(OH)3 + 3HCl > AlCl3 + 3H2O",X]][r1];
+    const b2=[["Table salt can be made from its elements.","2Na + Cl2 > 2NaCl",S],["Baker\u2019s ammonia, used in some crisp cookies, gets hot.","NH4HCO3 > NH3 + H2O + CO2",D],["A chef lights a dessert that contains ethanol.","C2H5OH + 3O2 > 2CO2 + 3H2O",B],["Lye, used to brown pretzels, is neutralized with acid.","NaOH + HCl > NaCl + H2O",X],["An iron pan is left in a strong acid cleaner.","Fe + 2HCl > FeCl2 + H2",R],["Washing soda takes calcium out of hard tap water.","CaCl2 + Na2CO3 > CaCO3 + 2NaCl",X],["A packet with magnesium and water heats a camping meal.","Mg + 2H2O > Mg(OH)2 + H2",R],["A birthday candle burns wax.","C25H52 + 38O2 > 25CO2 + 26H2O",B]][r1];
+    const b3=[["Eggshells are heated in a very hot oven.","CaCO3 > CaO + ?",["O2","CO2","H2O"],1],["Acid reacts with potassium hydroxide.","HCl + KOH > KCl + ?",["H2O","H2","O2"],0],["Hydrogen peroxide from the pharmacy slowly breaks down.","2H2O2 > 2H2O + ?",["H2","CO2","O2"],2],["Ripe fruit gives off ethylene, which can burn.","C2H4 + 3O2 > 2CO2 + 2?",["H2","H2O","O2"],1],["Iodized salt contains potassium iodide.","Cl2 + 2KI > 2KCl + ?",["I2","K","Br2"],0],["Some antacid tablets contain magnesium carbonate, which breaks down when it is hot.","MgCO3 > MgO + ?",["H2O","O2","CO2"],2],["Limewater turns cloudy when you blow bubbles in it with a straw.","Ca(OH)2 + CO2 > CaCO3 + ?",["O2","H2","H2O"],2],["Salt water is tested with silver nitrate.","NaCl + AgNO3 > NaNO3 + ?",["AgCl","Ag","Cl2"],0]][r1];
+    const c1=[["The sugar in a marshmallow burns.","C6H12O6 + _O2 > 6CO2 + 6H2O","O2",6],["Some camp stove fuels contain hexane.","2C6H14 + _O2 > 12CO2 + 14H2O","O2",19],["Table sugar falls in the fire.","C12H22O11 + _O2 > 12CO2 + 11H2O","O2",12],["Lamp oil can contain nonane.","C9H20 + _O2 > 9CO2 + 10H2O","O2",14],["Kerosene can contain decane.","2C10H22 + _O2 > 20CO2 + 22H2O","O2",31],["Lighter fluid can contain undecane.","C11H24 + _O2 > 11CO2 + 12H2O","O2",17],["The formula C6H10O5 stands for one piece of the cellulose in wood.","C6H10O5 + _O2 > 6CO2 + 5H2O","O2",6],["Rubbing alcohol contains isopropyl alcohol.","2C3H8O + _O2 > 6CO2 + 8H2O","O2",9]][r2];
+    const c2=[["One compound breaks apart into two or more simpler substances.",D],["Two or more substances join and form one compound.",S],["An element takes the place of another element in a compound.",R],["Two compounds trade partners and form two new compounds.",X],["A fuel that contains carbon and hydrogen reacts with oxygen, and carbon dioxide and water form.",B],["The pattern is <b>AB + CD \u2192 AD + CB</b>.",X],["The pattern is <b>A + BC \u2192 AC + B</b>.",R],["The pattern is <b>A + B \u2192 AB</b>.",S]][r2];
+    const c3=[["Rain falls on the ashes of a wood fire.","K2O + H2O > 2KOH",S],["The head of a match gets hot.","2KClO3 > 2KCl + 3O2",D],["Pine wood contains pinene, which burns.","C10H16 + 14O2 > 10CO2 + 8H2O",B],["A green copper mineral gets hot in the fire and turns black.","CuCO3 > CuO + CO2",D],["Iron and sulfur are heated together.","Fe + S > FeS",S],["A piece of sodium falls in water.","2Na + 2H2O > 2NaOH + H2",R],["A factory takes magnesium out of seawater.","MgCl2 + 2NaOH > Mg(OH)2 + 2NaCl",X],["A citronella candle burns an oil that keeps mosquitoes away.","C10H18O + 14O2 > 10CO2 + 9H2O",B]][r2];
+    const d1=[["Copper wire sits in silver nitrate solution.","Cu + 2AgNO3 > Cu(NO3)2 + 2?",["N2","Ag","O2"],1],["Zinc is added to copper(II) chloride solution.","Zn + CuCl2 > ZnCl2 + ?",["Cu","Cl2","H2"],0],["Magnesium is added to hydrochloric acid.","Mg + 2HCl > MgCl2 + ?",["Cl2","O2","H2"],2],["Bromine is added to sodium iodide solution.","Br2 + 2NaI > 2NaBr + ?",["Na","I2","H2"],1],["Aluminum is added to nickel(II) chloride solution.","2Al + 3NiCl2 > 2AlCl3 + 3?",["Ni","Cl2","Al"],0],["Chlorine is used to get bromine from salty water.","Cl2 + 2NaBr > 2NaCl + ?",["Na","H2","Br2"],2],["Magnesium is added to zinc sulfate solution.","Mg + ZnSO4 > MgSO4 + ?",["S","Zn","O2"],1],["Iron is added to lead(II) nitrate solution.","Fe + Pb(NO3)2 > Fe(NO3)2 + ?",["Pb","N2","O2"],0]][r3];
+    const d2=[["A white solid forms.","BaCl2 + K2SO4 > 2KCl + ?",["BaSO4","Ba2SO4","BaS"],0],["A bright yellow solid forms.","Pb(NO3)2 + 2KI > 2KNO3 + ?",["PbI","PbK","PbI2"],2],["A white solid forms.","CaCl2 + 2NaF > 2NaCl + ?",["CaF","CaF2","CaNa"],1],["A rust colored solid forms.","FeCl3 + 3NaOH > 3NaCl + ?",["FeOH","Fe(OH)2","Fe(OH)3"],2],["A pale yellow solid forms.","AgNO3 + NaBr > NaNO3 + ?",["AgBr","AgBr2","AgNa"],0],["A blue solid forms.","CuSO4 + 2NaOH > Na2SO4 + ?",["CuOH","Cu(OH)2","CuNa2"],1],["A white solid forms.","Na2S + ZnCl2 > 2NaCl + ?",["Zn2S","ZnNa","ZnS"],2],["A white solid forms.","MgCl2 + Na2CO3 > 2NaCl + ?",["MgCO3","Mg2CO3","MgC"],0]][r3];
+    const d3=[["Tungsten for old light bulbs is made this way.","WO3 + _H2 > W + 3H2O","H2",3],["Magnesium is added to iron(III) chloride solution.","3Mg + 2FeCl3 > 3MgCl2 + _Fe","Fe",2],["Two solutions are mixed and a white solid forms.","Al(NO3)3 + _NaOH > Al(OH)3 + 3NaNO3","NaOH",3],["Two solutions are mixed and a white solid forms.","2Na3PO4 + 3CaCl2 > Ca3(PO4)2 + _NaCl","NaCl",6],["Titanium for bike frames can be made this way.","TiCl4 + _Na > Ti + 4NaCl","Na",4],["Aluminum is added to sulfuric acid.","2Al + _H2SO4 > Al2(SO4)3 + 3H2","H2SO4",3],["Two solutions are mixed and a rust colored solid forms.","Fe2(SO4)3 + _KOH > 2Fe(OH)3 + 3K2SO4","KOH",6],["Hydrogen turns a black iron ore into iron.","Fe3O4 + _H2 > 3Fe + 4H2O","H2",4]][r3];
+    return [
+     {t:"Old truck", story:"A truck that sits outside for years gets brown and flaky, and holes open up in the metal. A truck that is kept in a dry desert can look almost new.",
+      eq:"Example: "+eqn("MgO + H2O > Mg(OH)2")+" is a synthesis", eqsub:"To balance an equation, change only the numbers in front of the formulas.",
+      hint:"Look at the pattern. If everything joins into one product, it is synthesis. If there is only one reactant, it is decomposition. If an element and a compound make a new element and a new compound, it is single replacement. If two compounds make two new compounds, it is double replacement. If a fuel with carbon and hydrogen reacts with O<sub>2</sub> and makes CO<sub>2</sub> and H<sub>2</sub>O, it is combustion.",
+      qs:[TYPE(...a1),TYPE(...a2),COEF(...a3)]},
+     {t:"In the kitchen", story:"Pancake batter is thin when you pour it on a hot pan. A minute later the pancake is thick, and it is full of small holes.",
+      eq:"Example: "+eqn("2HgO > 2Hg + O2"), eqsub:"Each side has 2 Hg atoms and 2 O atoms.",
+      hint:"For the type, count the reactants and the products first, and then look for elements that stand alone. For the last question, count the atoms of each element on both sides. The missing formula has the atoms that are not on the right side yet.",
+      qs:[TYPE(...b1),TYPE(...b2),PICK(...b3)]},
+     {t:"Campfire", story:"A marshmallow held above a campfire turns golden. A marshmallow that touches the flame catches fire, and a few seconds later it is black.",
+      eq:"Example: "+eqn("2CO + O2 > 2CO2"), eqsub:"Each side has 2 C atoms and 4 O atoms.",
+      hint:"For the first question, count all the O atoms on the right side. If the fuel has O atoms, subtract them. Then divide by 2, because each O<sub>2</sub> molecule has two atoms. For the types, count the reactants and the products and look for elements that stand alone.",
+      qs:[COEF(...c1),{html:c2[0]+" What type of reaction is it?",unit:"",kind:"type",ans:c2[1]},TYPE(...c3)]},
+     {t:"Silver needles", story:"A piece of copper wire is left in a clear liquid overnight. In the morning the wire is covered with shiny needles, and the liquid is blue.",
+      eq:"Example: "+eqn("Zn + NiSO4 > ZnSO4 + Ni"), eqsub:"Zinc takes the place of nickel in the compound.",
+      hint:"In a single replacement, a metal takes the place of a metal or of hydrogen, and a halogen takes the place of a halogen. In a double replacement, the two metals trade partners. Then count the atoms on both sides: the missing formula has the atoms that are not on the right side yet.",
+      qs:[PICK(...d1),PICK(...d2),COEF(...d3)]}
+    ];
+  }
+};
+/* ---------- reading typed answers ---------- */
+const plain=s=>String(s||"").replace(/[\u2080-\u2089]/g,c=>c.charCodeAt(0)-0x2080).replace(/[\[{]/g,"(").replace(/[\]}]/g,")");
+const lt=s=>plain(s).toLowerCase().replace(/[^a-z0-9]/g,"");
+const near=(a,b)=>{ if(a===b||a.length<5||Math.abs(a.length-b.length)>1) return false; let i=0; while(i<a.length&&a[i]===b[i]) i++; const x=a.slice(i), y=b.slice(i); return x.slice(1)===y.slice(1)||x.slice(1)===y||x===y.slice(1)||(x.length>1&&x[0]===y[1]&&x[1]===y[0]&&x.slice(2)===y.slice(2)); };
+const TN={[S]:["synthesis","combination","directcombination"],[D]:["decomposition"],[R]:["singlereplacement","singledisplacement","single","sr"],[X]:["doublereplacement","doubledisplacement","double","dr"],[B]:["combustion"]};
+const cut=v=>lt(v).replace(/reactions?$/,"").replace(/^an?(?=synth|decomp|single|double|comb)/,"");
+/* 1 right, 0 wrong, or a sentence when only the way it is written needs a change */
+function mark(q,v){
+  if(q.kind==="count"){ if(/^\s*\d+\s*[A-Za-z(]/.test(v)) return "Type only the number, without a formula."; return parseNum(v)===q.ans?1:0; }
+  if(q.kind==="type"){
+    const s=cut(v); for(const t in TN) if(TN[t].includes(s)) return t===q.ans?1:0;
+    if(["replacement","displacement"].includes(s)) return "Is it single or double? Type both words.";
+    if(["neutralization","neutralisation","acidbase","precipitation","redox","oxidation","burning","oxidationreduction","metathesis"].includes(s)) return "That word can describe some reactions, but use one of the five names.";
+    if(Object.values(TN).flat().some(x=>x.length>5&&near(s,x))) return "That is very close. Check your spelling.";
+    return "Type one of the five types: synthesis, decomposition, single replacement, double replacement or combustion."; }
+  const s=lt(v), hit=q.opts.findIndex(o=>o.some(n=>lt(n)===s)), i=q.opts.findIndex(o=>o[0]===q.ans);
+  if(hit>=0) return hit===i?1:0;
+  if(q.opts.some(o=>o.slice(1).some(n=>near(s,lt(n))))) return "That is very close. Check your spelling.";
+  if(/^\d/.test(s)&&q.opts.some(o=>lt(o[0])===s.replace(/^\d+/,""))) return "Type only the formula, without a number in front.";
+  return "Type one of the three formulas in the question.";
+}
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[<>&"]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]));
+const LOCKED=["#E7E1D2","#DDD6C5","#CFC7B4"], NQ=12;
+
+/* ---------- names and codes (same hashes as the labs and rooms) ---------- */
+let studentName="";
+function up(n){ return (n||"").trim().replace(/\s+/g," ").toUpperCase(); }
+function h31(n){ n=up(n); let h=0; for(let i=0;i<n.length;i++) h=(h*31+n.charCodeAt(i))%9973; return h; }
+function h37(n){ n=up(n); let h=7; for(let i=0;i<n.length;i++) h=(h*37+n.charCodeAt(i))%10007; return h; }
+function Lt(x){ return String.fromCharCode(65+(((x%26)+26)%26)); }
+const kk=()=>h31(studentName)%10, jj=()=>h37(studentName)%16;
+const SETS=()=>PACK.sets(kk(),jj());
+
+/* ---------- state ---------- */
+let st={ok:Array(NQ).fill(0),tries:0,hints:[0,0,0,0],vals:{}};
+function save(){ try{ localStorage.setItem(PACK.ls,JSON.stringify({studentName,st})); }catch(e){} }
+function load(){ try{ return JSON.parse(localStorage.getItem(PACK.ls)||"null"); }catch(e){ return null; } }
+const nOk=()=>st.ok.reduce((s,x)=>s+x,0);
+function makeCode(){
+  if(nOk()<NQ) return "…";
+  const k=kk(), j=jj(), a=1+st.hints.reduce((s,x)=>s+x,0), b=Math.min(9,1+st.tries);
+  return PACK.prefix+"-"+String(k).padStart(2,"0")+String(j).padStart(2,"0")+a+b+"-"+Lt(k*7+j*3+a*11+b*5+h31(studentName)+PACK.c1)+Lt(h37(studentName)*11+(k*1009+j*31+a*7+b+PACK.c2)*13+3)+(PACK.c3===undefined?"":Lt(h31(studentName)*7+k*3+j*5+a*9+b+PACK.c3));
+}
+function parseNum(s){
+  /* Reads "0.545", "1,200", "4.2e-5", "3.01 x 10^23", "3.01×10⁻⁵", each with or without a unit typed after it ("24.0 Ω", "4.18 kJ", "25.0 g H2O", "80.5%"). */
+  s=String(s||"").trim().replace(/,/g,"").replace(/[\u2212\u2013]/g,"-");
+  const SUP={"\u2070":"0","\u00b9":"1","\u00b2":"2","\u00b3":"3","\u2074":"4","\u2075":"5","\u2076":"6","\u2077":"7","\u2078":"8","\u2079":"9","\u207b":"-","\u207a":"+"};
+  const m=s.match(/^([-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?)(?:\s*(?:x|\u00d7|\*|\u00b7)\s*10\s*(?:\^|\*\*)?\s*([-+]?\d+|[\u207a\u207b]?[\u2070\u00b9\u00b2\u00b3\u2074-\u2079]+))?\s*(?:[A-Za-z\u00b0\u00b5\u03a9\u03bc\u2126%][^0-9\s]*(?:\s+(?:[^0-9\s]+[0-9]*)+)*)?\s*$/i);
+  if(!m) return NaN;
+  return parseFloat(m[1]+(m[2]?"e"+m[2].replace(/[\u2070-\u207b\u00b2\u00b3\u00b9]/g,c=>SUP[c]||c):""));
+}
+
+/* ---------- picture: every square belongs to one of 12 groups; question n uncovers group n.
+   If the picture has a region map (1 to 12, Design's pictures: one color group each), that is the grouping.
+   If it has none, the squares are scattered into 12 groups. ---------- */
+const GROUP=(()=>{ const W=ART.w,H=ART.h,idx=[];
+  if(ART.region){ const g=[]; for(let y=0;y<H;y++) for(let x=0;x<W;x++) g.push(Math.min(NQ,Math.max(1,ART.region[y][x]))-1); return g; }
+  for(let i=0;i<0;i++); for(let i=0;i<W*H;i++) idx.push(i);
+  let s=20261215; const rnd=()=>{ s=(s*1103515245+12345)%2147483648; return s/2147483648; };
+  for(let i=idx.length-1;i>0;i--){ const r=Math.floor(rnd()*(i+1)); const t=idx[i]; idx[i]=idx[r]; idx[r]=t; }
+  const g=new Array(W*H); idx.forEach((cell,n)=>{ g[cell]=n%NQ; }); return g; })();
+function draw(fadeGroup,t,target){
+  const c=target||$("art"), g=c.getContext("2d"), W=ART.w, s=c.width/W;
+  for(let y=0;y<ART.h;y++) for(let x=0;x<W;x++){
+    const gr=GROUP[y*W+x], shown=st.ok[gr];
+    g.globalAlpha=1; g.fillStyle=LOCKED[(x+y)%2]; g.fillRect(x*s,y*s,s,s);
+    if(shown){ g.globalAlpha=(gr===fadeGroup)?t:1; g.fillStyle=ART.palette[ART.cells[y][x]]; g.fillRect(x*s,y*s,s,s); }
+    else { g.strokeStyle=LOCKED[2]; g.lineWidth=1; g.strokeRect(x*s+.5,y*s+.5,s-1,s-1); }
+  }
+  g.globalAlpha=1;
+}
+function reveal(groups){
+  const t0=performance.now(), dur=600;
+  (function step(now){ const t=Math.min(1,(now-t0)/dur); groups.forEach(gr=>draw(gr,t)); if(t<1) requestAnimationFrame(step); else draw(-1,1); })(t0);
+}
+function progress(){
+  const n=nOk(); $("barFill").style.width=(n/NQ*100)+"%";
+  const w=$("who"); w.textContent=""; const wa=document.createElement("b"); wa.textContent=studentName; const wb=document.createElement("span"); wb.textContent=n+" of "+NQ+" right"; w.append(wa,wb);
+}
+
+/* ---------- question sets ---------- */
+function render(){
+  const S=SETS(); let h="";
+  S.forEach((set,si)=>{
+    h+=`<div class="card" id="set${si}"><div class="sethead"><span class="tag">Questions ${si*3+1} to ${si*3+3}</span><h2>${esc(set.t)}</h2></div><p style="margin:0">${set.story}</p><div class="eq">${set.eq}<small>${set.eqsub}</small>${set.mm?`<small class="mm">Molar masses (g/mol) &nbsp; ${set.mm}</small>`:""}</div>${set.chart||""}`;
+    set.qs.forEach((q,qi)=>{
+      const n=si*3+qi, id="a"+n, v=st.vals[id]||"", ok=st.ok[n];
+      h+=`<div class="q${q.kind!=="count"?" w":""}${ok?" good":""}" id="q${n}"><label for="${id}"><b>${n+1}.</b> ${q.html}</label><div class="ans"><input type="text" inputmode="${q.kind==="count"?"numeric":"text"}" autocapitalize="off" autocorrect="off" spellcheck="false" id="${id}" value="${esc(v)}" autocomplete="off" ${ok?"disabled":""}><span>${q.unit}</span><span class="mk" aria-hidden="true">${ok?"✓":""}</span></div></div>`;
+    });
+    h+=`<div class="btns"><button id="chk${si}">Check these three</button><button class="ghost" id="hb${si}">${st.hints[si]?"Hint is showing":"Show a hint"}</button></div><div class="fb" id="fb${si}" role="status" aria-live="polite"></div><div class="hint" id="hint${si}">${set.hint}</div></div>`;
+  });
+  $("sets").innerHTML=h; $("lead").textContent=PACK.lead;
+  S.forEach((set,si)=>{
+    if(st.hints[si]) $("hint"+si).style.display="block";
+    $("chk"+si).onclick=()=>check(si);
+    $("hb"+si).onclick=()=>{ st.hints[si]=1; $("hint"+si).style.display="block"; $("hb"+si).textContent="Hint is showing"; save(); };
+    if([0,1,2].every(qi=>st.ok[si*3+qi])){ $("chk"+si).disabled=true; $("hb"+si).disabled=true; }
+  });
+  $("sets").querySelectorAll("input").forEach(el=>{
+    el.addEventListener("input",()=>{ st.vals[el.id]=el.value; save(); });
+    el.addEventListener("keydown",e=>{ if(e.key==="Enter") check(Math.floor(+el.id.slice(1)/3)); });
+  });
+  progress(); if(nOk()>=NQ) showEnd(false);
+}
+function check(si){
+  const S=SETS()[si], fb=$("fb"+si); let bad=0, blank=0, form=""; const fresh=[];
+  S.qs.forEach((q,qi)=>{
+    const n=si*3+qi; if(st.ok[n]) return;
+    const el=$("a"+n), row=$("q"+n), base=q.kind!=="count"?"q w":"q";
+    if(el.value.trim()===""){ blank++; row.className=base; return; }
+    const r=mark(q,el.value), ok=r===1;
+    if(typeof r==="string"){ form=r; row.className=base+" bad"; return; }
+    if(ok){ st.ok[n]=1; fresh.push(n); row.className=base+" good"; el.disabled=true; row.querySelector(".mk").textContent="✓"; }
+    else { bad++; row.className=base+" bad"; }
+  });
+  if(bad) st.tries++;
+  save(); progress();
+  if(fresh.length) reveal(fresh);
+  const left=[0,1,2].filter(qi=>!st.ok[si*3+qi]).length;
+  if(!left){ fb.className="fb yes"; fb.textContent="All three are right. More of the picture is showing."; $("chk"+si).disabled=true; $("hb"+si).disabled=true; }
+  else if(bad){ fb.className="fb no"; fb.textContent=(bad===1?"One answer is":bad+" answers are")+" not there yet. The box marked in red needs another look."+(fresh.length?" The right ones are saved.":""); if(bad>1) fb.textContent=fb.textContent.replace("The box marked in red needs","The boxes marked in red need"); }
+  else if(form){ fb.className="fb no"; fb.textContent=form+(fresh.length?" The right ones are saved.":""); }
+  else if(blank){ fb.className="fb "+(fresh.length?"yes":"no"); fb.textContent=fresh.length?"Saved. Fill in the rest of this set when you are ready.":"Type an answer in at least one box, then check."; }
+  if(form&&bad) fb.textContent+=" "+form;
+  if(nOk()>=NQ) showEnd(true);
+}
+function showEnd(scroll){
+  const hints=st.hints.reduce((s,x)=>s+x,0), d=$("done");
+  d.innerHTML=`<span class="tag">All 12 right</span><h2 style="margin-top:10px">The whole picture is showing.</h2>
+  <canvas id="artBig" class="bigpic" width="512" height="512" role="img" aria-label="The finished pixel art picture"></canvas>
+  <p style="margin-top:6px">Give your teacher this completion code with your name.</p>
+  <div class="code" id="code">${makeCode()}</div>
+  <table class="sum"><tr><td>Name</td><td><b>${esc(studentName)}</b></td></tr><tr><td>Hints opened</td><td><b>${hints}</b></td></tr><tr><td>Checks with a wrong answer</td><td><b>${st.tries}</b></td></tr></table>
+  <p class="mute" style="margin-top:12px">The completion code only matches the name typed at the start.</p>
+  <div class="btns" style="justify-content:center"><button class="ghost" id="btnAgain">Start over with a new name</button></div>`;
+  d.style.display="block"; $("leadCard").style.display="none"; draw(-1,1,$("artBig"));
+  $("btnAgain").onclick=()=>{ if(!window.__again){ window.__again=1; $("btnAgain").textContent="Press again to erase this run"; return; }
+    try{ localStorage.removeItem(PACK.ls); }catch(e){} location.reload(); };
+  if(scroll) d.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+/* ---------- start ---------- */
+function begin(){ $("start").style.display="none"; $("work").style.display="grid"; draw(-1,1); render(); }
+$("btnStart").onclick=()=>{
+  const n=$("inName").value.trim().replace(/\s+/g," ");
+  if(n.length<3||!/\s/.test(n)){ $("nameMsg").textContent="Type your first and last name."; return; }
+  studentName=n; st={ok:Array(NQ).fill(0),tries:0,hints:[0,0,0,0],vals:{}}; save(); begin();
+};
+$("inName").addEventListener("keydown",e=>{ if(e.key==="Enter") $("btnStart").click(); });
+(function(){ const s=load(); if(s&&s.studentName&&s.st&&Array.isArray(s.st.ok)&&s.st.ok.length===NQ){
+  $("resName").textContent=s.studentName; $("resume").style.display="block"; $("nameRow").style.display="none";
+  $("btnResume").onclick=()=>{ studentName=s.studentName; st=s.st; begin(); };
+  $("btnNew").onclick=()=>{ $("resume").style.display="none"; $("nameRow").style.display="flex"; $("inName").focus(); };
+} })();
+/* a pack may set its own start note and answer line (whole number answers, no calculator) */
+if(PACK.note)$("startNote").textContent=PACK.note; if(PACK.answerLine)$("answerLine").textContent=PACK.answerLine;
+</script>
+</body>
+</html>

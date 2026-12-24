@@ -674,5 +674,34 @@ $("btnResume").onclick=()=>{ const d=load(); if(!d) return; ({studentName,part,p
 $("btnWipe").onclick=()=>{ try{ localStorage.removeItem(LS); }catch(e){} $("btnResume").classList.add("hide"); $("btnWipe").classList.add("hide"); $("inName").value=""; };
 (function init(){ const d=load(); if(d&&d.studentName&&d.p1){ $("btnResume").classList.remove("hide"); $("btnWipe").classList.remove("hide"); $("inName").value=d.studentName; $("btnResume").textContent="Continue as "+d.studentName; } studentName=""; const fm=[...document.querySelectorAll(".col-left .card")].find(c=>/Launch math/i.test(c.textContent)); if(fm&&window.innerWidth>1100) document.querySelector(".col-mid").appendChild(fm); render(); })();
 </script>
+<!-- EasyPrep STEM: the answer to a check shows where the student is looking (Build, Dec 24, 2026). Changes no number and no completion code. -->
+<style id="near-css">.fbnear{margin:10px 0 2px;scroll-margin:14px}#fb{scroll-margin:14px}.fbnear>div{margin:0!important}@media print{.fbnear{display:none!important}}</style>
+<script id="near-js">
+(()=>{
+  const fb=document.getElementById("fb"), stage=document.querySelector(".stage"), main=document.querySelector("main"); if(!fb||!main) return;
+  const calm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let last=null, box=null, trip=null;
+  /* is something in the picture moving because of the last button? */
+  const moving=()=>{ try{ if(anim) return true; }catch(e){} try{ if(run&&typeof run==="object") return true; }catch(e){} return !!document.querySelector(".stage .tag.rec"); };
+  const seen=(el,part)=>{ const r=el.getBoundingClientRect(), h=Math.min(r.bottom,innerHeight)-Math.max(r.top,0); return r.height>0&&h>=Math.min(r.height,innerHeight)*part; };
+  /* will the message be on the screen when the button is back in the middle of it? */
+  const close=a=>{ const r=fb.getBoundingClientRect(), q=a.getBoundingClientRect(), y=r.top-(q.top+q.height/2-innerHeight/2); return y>=0&&y+r.height<=innerHeight; };
+  /* the pressed button again, also after the page has drawn it anew */
+  function find(){ if(!last) return null; if(last.el.isConnected) return last.el; for(const q of last.path){ const e=main.querySelector(q); if(e) return e; } return null; }
+  function mark(b){ const path=[]; if(b.id) path.push("#"+CSS.escape(b.id)); const up=b.parentElement&&b.parentElement.closest("[id]"), d=[...b.attributes].filter(a=>a.name.startsWith("data-")).map(a=>"["+a.name+'="'+CSS.escape(a.value)+'"]').join(""); if(up&&up!==main){ if(d) path.push("#"+CSS.escape(up.id)+" button"+d); path.push("#"+CSS.escape(up.id)); } last={el:b,path,t:Date.now()}; }
+  /* right after a press, a message that is under the edge of the screen comes up into view */
+  function show(e){ if(!trip&&last&&Date.now()-last.t<1000&&!seen(e,.98)) e.scrollIntoView({block:"nearest",behavior:calm?"auto":"smooth"}); }
+  function place(){ const t=fb.textContent.trim(); let a=find(); if(t&&a){ const d=fb.getBoundingClientRect().top-a.getBoundingClientRect().bottom; if(d>=-2&&d<90){ if(box){ box.remove(); box=null; } return show(fb); } }
+    if(!t||!a||(trip?close(a):seen(fb,.9))){ if(box){ box.remove(); box=null; } return; }
+    while(a.parentElement&&a.parentElement!==main&&(/^(TD|TH|TR|THEAD|TBODY|TABLE)$/.test(a.parentElement.tagName)||!/^(block|flow-root|none)$/.test(getComputedStyle(a.parentElement).display))) a=a.parentElement;
+    if(!box){ box=document.createElement("div"); box.className="fbnear"; box.setAttribute("role","status"); } if(box.innerHTML!==fb.innerHTML) box.innerHTML=fb.innerHTML; box.querySelectorAll("[id]").forEach(e=>e.removeAttribute("id")); if(a.nextElementSibling!==box) a.after(box); show(box); }
+  /* the picture is off the screen: show it while it moves, then come back to the button */
+  function go(){ if(!stage||trip||!moving()||seen(stage,.6)) return; trip={y:scrollY,t:0}; stage.scrollIntoView({block:"start",behavior:calm?"auto":"smooth"}); const wait=()=>{ if(!trip) return; if(moving()){ trip.t=0; return setTimeout(wait,120); } trip.t+=120; if(trip.t<1300) return setTimeout(wait,120); place(); const e=box||find(); trip=null; if(e) e.scrollIntoView({block:"center",behavior:calm?"auto":"smooth"}); }; setTimeout(wait,120); }
+  ["wheel","touchmove","keydown","pointerdown"].forEach(k=>addEventListener(k,()=>{ if(trip){ trip=null; place(); } },{passive:true,capture:true}));
+  main.addEventListener("click",e=>{ const b=e.target.closest("button"); if(b) mark(b); },true);
+  main.addEventListener("click",e=>{ if(e.target.closest("button")) setTimeout(()=>{ place(); go(); },30); });
+  new MutationObserver(()=>place()).observe(fb,{childList:true,subtree:true,characterData:true});
+})();
+</script>
 </body>
 </html>

@@ -510,6 +510,18 @@ const LABS=[
    const pct=MQ[i]*26.98/MM[i]*100, al=CAN/26.98, en=al/4*2171;
    return "Opened all five locks with "+(a-1)+(a===2?" hint":" hints")+". Answers: lock 1: "+s3(pct)+"%, "+s3(MS*pct/100)+" g; lock 2: "+s3(al)+" mol, "+s3(al*0.75*44.01)+" g CO2; lock 3: "+s3(NN*0.0821*TA)+" L, "+s3(NN*0.0821*TB)+" L; lock 4: "+s3(OLD*0.897*(660-TS)/1000)+" kJ, "+s3(OLD*0.397)+" kJ; lock 5: "+s3(en)+" kJ, "+s3(EM/en*100)+"%.";
  }},
+ {lab:"Titration Lab", re:/^TITR-(\d{2})(\d{2})([1-9])([1-9])-([A-Z])([A-Z])([A-Z])$/, f(m,name){
+   const k=+m[1], j=+m[2], a=+m[3], b=+m[4]; if(k!==h31(name)%10||j!==h37(name)%16) return null;
+   if(L(k*7+j*3+a*11+b*5+h31(name)+253)!==m[5] || L2(name,k*1009+j*31+a*7+b+2933)!==m[6] || L(h31(name)*7+k*3+j*5+a*9+b+27)!==m[7]) return null;
+   const P=[4.0,5.4,4.3,5.6,4.5,5.2,4.2,5.5,4.4,5.3][k], B=[0.18,0.20,0.22,0.24][j%4], M=P*10/60.05, Q=[0.22,0.23,0.24,0.25,0.26,0.27,0.28,0.29,0.30,0.31][(k*3+j)%10];
+   return "Finished Part 1 in "+a+(a>=9?"+":"")+(a===1?" check":" checks")+". NaOH "+B.toFixed(3)+" M. Vinegar: about "+(M*5/B).toFixed(1)+" mL, "+M.toFixed(3)+" M, "+P.toFixed(1)+"% acid, "+(P>=5?"strong enough":"too weak")+" for the recipe. Lemon juice, "+Q.toFixed(3)+" M: about "+(15*Q/B).toFixed(1)+" mL. Extra tries in Parts 2 and 3: "+(b-1)+(b>=9?"+":"")+"."; }},
+ {lab:"Calorimetry Lab", re:/^CALR-(\d{2})(\d{2})([1-9])([1-9])-([A-Z])([A-Z])([A-Z])$/, f(m,name){
+   const k=+m[1], j=+m[2], a=+m[3], b=+m[4]; if(k!==h31(name)%10||j!==h37(name)%16) return null;
+   if(L(k*7+j*3+a*11+b*5+h31(name)+255)!==m[5] || L2(name,k*1009+j*31+a*7+b+2935)!==m[6] || L(h31(name)*7+k*3+j*5+a*9+b+29)!==m[7]) return null;
+   const N=["aluminum","iron","copper","titanium","silver","titanium","lead","iron","aluminum","copper"][k], S={magnesium:[1.02,45],aluminum:[0.897,50],titanium:[0.523,70],iron:[0.449,80],copper:[0.385,90],silver:[0.235,130],lead:[0.129,180]}[N], R=x=>Math.floor(x*10+0.5)/10;
+   const mm=S[1]+5*(j%4), mw=90+10*Math.floor(j/4), H=[98.9,99.2,99.5][j%3], W=R(20.4+0.3*(k%5)), F=R((mm*S[0]*H+mw*4.184*W)/(mm*S[0]+mw*4.184));
+   const g=Math.round(([2.10,2.24,2.38,2.52][j%4]-[0.14,0.18,0.12,0.16][(k+j)%4])*100)/100, e=[0.24,0.31,0.27,0.34,0.29,0.25,0.33,0.28,0.36,0.30][k], P=[e,e+0.17].map(x=>0.6276*(R(21+x*g*23900/627.6)-21)/g);
+   return "Finished Part 1 in "+a+(a>=9?"+":"")+(a===1?" check":" checks")+". Metal: "+N+", final temperature "+F.toFixed(1)+" °C, specific heat "+(mw*4.184*(F-W)/(mm*(H-F))).toFixed(3)+" J/(g·°C). Chip: "+g.toFixed(2)+" g burned, "+P[0].toFixed(2)+" kJ per g with no shield and "+P[1].toFixed(2)+" with the shield. Extra tries in Parts 2 and 3: "+(b-1)+(b>=9?"+":"")+"."; }},
 
  {lab:"Harbor Ramp", re:/^RAMP-(\d{2})(\d{2})([1-9])([1-9])-([A-Z])([A-Z])$/, f(m,name){
    const k=+m[1], j=+m[2], a=+m[3], b=+m[4]; if(k!==h31(name)%10||j!==h37(name)%16) return null;

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EasyPrep STEM Code Checker</title>
+<title>EasyPrep STEM Completion Code Checker and Class Report</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
 <style>
@@ -31,29 +31,52 @@ th{font-size:13px;letter-spacing:1px;text-transform:uppercase}
 .wrap{overflow-x:auto}
 details{margin-top:6px}
 summary{cursor:pointer;font-weight:700}
+main{max-width:1060px}
+.two{display:grid;grid-template-columns:1.35fr 1fr;gap:18px}@media(max-width:760px){.two{grid-template-columns:1fr}main{padding:24px 14px 50px}h1{font-size:27px}.card{padding:16px}button.ghost{margin-left:0;margin-right:6px}}
+.two textarea{min-height:190px}
+label span{font-weight:400}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}.sum div{border-radius:12px;padding:10px 14px;font-weight:700;line-height:1.2}.sum b{display:block;font-size:32px;line-height:1.05}
+.sum .a{background:#E3F2E9;color:#155C3D}.sum .b{background:#FBE7E2;color:#9C2F1C}.sum .c{background:#EEE9DC;color:#4A4E63}
+.lab{border:2px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}.lab h3{margin:0 0 4px;font-size:19px}.lab p{margin:2px 0;font-size:16px}
+.bar{height:12px;border-radius:12px;background:#EEE9DC;overflow:hidden;margin:7px 0}.bar i{display:block;height:100%;background:var(--green)}
+td.st{font-weight:700;white-space:nowrap}.done{color:var(--green)}.look{color:var(--red)}.none{color:#5B607A}
+tr.r-look td{background:#FDF4F1}tr.r-none td{background:#FAF7EE}
+.grade{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}.grade input{width:74px;font:700 16px 'Jost',Arial,sans-serif;padding:9px;border:2px solid var(--navy);border-radius:9px;color:var(--navy)}.grade button{margin:0}
+#tbl td:nth-child(4){min-width:210px}
+.said{font-size:15px;color:#3b4460}
+@media print{.noprint{display:none!important}body{background:#fff;font-size:13px}.card{border:0;padding:0}main{max-width:none;padding:0}}
+.rep{display:none}#out td:first-child{min-width:130px;font-weight:700}#out td:first-child .small{font-weight:400}
+@media(max-width:700px){#out tr:first-child{display:none}#out,#out tbody,#out tr,#out td{display:block;width:100%}#out tr{border:2px solid var(--line);border-radius:12px;padding:8px 10px;margin-bottom:8px;position:relative}#out td{border:0;padding:2px 0;min-width:0!important}#out td:empty{display:none}#out td.st{position:absolute;right:10px;top:8px;width:auto}.rep{display:inline}.sum div{padding:9px 10px;font-size:14.5px}.sum b{font-size:26px}}
+.said a{color:#2A5DB8;font-weight:700}
 </style>
 </head>
 <body>
 <main>
-<h1><i>easy</i>prep STEM code checker</h1>
-<p>For teachers. Each virtual lab gives the student a completion code that is tied to the name they typed. Paste names and codes here to confirm the codes are real and to see what each student did.</p>
-
-<div class="card">
-<label for="rows">One student per line: name, then code</label>
-<textarea id="rows" spellcheck="false" placeholder="Jordan Rivera, MOLE-L-1023-DX&#10;Maria Lopez&#9;BOUNCE-12057-HN"></textarea>
-<p class="small" style="margin-top:8px">Separate the name and the code with a comma or a tab, so you can paste two columns straight from a spreadsheet. The name must match what the student typed in the lab. Capital letters do not matter.</p>
-<button id="go" type="button">Check codes</button><button id="clear" type="button" class="ghost">Clear</button>
+<h1><i>easy</i>prep STEM completion code checker</h1>
+<p class="noprint">For teachers. Paste your students' names and completion codes. You get back who is done, who still needs to finish, and how each part went. Everything happens on this page. Nothing you paste is saved or sent anywhere.</p>
+<div class="card noprint">
+<div class="two">
+<div><label for="rows">Names and completion codes</label>
+<textarea id="rows" spellcheck="false" placeholder="Student A, OHM-011011-TT&#10;Student B&#9;OHM-021121-PR"></textarea>
+<p class="small" style="margin-top:8px">One student on each line. Paste columns straight from a spreadsheet, or type the name, a comma, and the completion code. The name has to match what the student typed in the lab.</p></div>
+<div><label for="list">Class list <span>(if you want to see who is missing)</span></label>
+<textarea id="list" spellcheck="false" placeholder="Student A&#10;Student B&#10;Student C"></textarea>
+<p class="small" style="margin-top:8px">One name on each line. "Last, First" works too.</p></div>
 </div>
-
+<button id="go" type="button">Check the class</button><button id="clear" type="button" class="ghost">Clear</button><button id="demo" type="button" class="ghost">Show me an example</button>
+</div>
 <div class="card" id="outCard" hidden>
+<div class="sum" id="sum"></div>
+<div id="labs"></div>
 <div class="wrap"><table id="out"></table></div>
 <p class="small" id="tally" style="margin-top:12px"></p>
+<div class="grade noprint"><label for="pts" style="margin:0">Points for a finished lab</label><input id="pts" inputmode="decimal" value="10"><button id="copyG" type="button">Copy for my gradebook</button><button id="copyM" type="button" class="ghost" style="margin:0">Copy the names still missing</button><button id="prt" type="button" class="ghost" style="margin:0">Print</button></div>
+<p class="small noprint" id="copied" aria-live="polite" style="margin:8px 0 0"></p>
 </div>
-
-<div class="card">
-<details><summary>How the codes work</summary>
-<p style="margin-top:10px">A code packs three things: which lab it came from, a few facts about the student's run (for example which orders were delivered, or the reading they recorded), and a check letter worked out from those facts and the student's name. If a student copies a classmate's code, or changes a digit, the check letter almost always stops matching and this page marks it <span class="no">Not valid</span>. Codes from Mole Delivery, Bounce Energy Audit, Chemical ID, the Bungee Safety Challenge, the Collision Lab, the Recoil and Propulsion Lab, the Impulse Drop Lab, the Balancing Equations Lab, the Rocket Boat Lab, the Ammonia Plant Lab, the Density Tower Lab, the Unlabeled Pantry pH Lab and the Coaster Energy Lab end in two check letters, so about 1 copied code in 650 slips through. Labs that still use one check letter let about 1 in 26 through. The last column shows what the code says the student did, which you can compare with their lab sheet.</p>
-<p>Nothing you type here is saved or sent anywhere. The checking happens on your own device.</p>
+<div class="card noprint">
+<details><summary>How completion codes work</summary>
+<p style="margin-top:10px">A completion code holds three things: which lab it came from, a few facts about the student's run, and check letters worked out from those facts and the student's name. If a student hands in a classmate's completion code, or changes a digit, the check letters almost always stop matching, and this page marks it <span class="no">Look again</span>. Most labs end in two or three check letters. With two, about 1 copied completion code in 650 slips through.</p>
+<p><b>Extra tries</b> are the times a student pressed Check and had something left to fix. They show where the class had to work. They are not a grade.</p>
 </details>
 </div>
 </main>
@@ -261,6 +284,16 @@ const LABS=[
     const k=+m[1], j=+m[2], a=+m[3], b=+m[4]; if(k!==h31(name)%10||j!==h37(name)%16) return null;
     if(L(k*7+j*3+a*11+b*5+h31(name)+571)!==m[5] || L2(name,k*1009+j*31+a*7+b+37061)!==m[6] || L(h31(name)*7+k*3+j*5+a*9+b+23)!==m[7]) return null;
     return "All 12 answers right with "+(a-1)+(a-1===1?" hint":" hints")+" and "+(b-1)+(b>=9?"+":"")+(b-1===1?" check":" checks")+" that had a wrong answer."; }},
+ {lab:"Series and Parallel Circuits Mini Lab", re:/^CIRC-(\d{2})(\d{2})([1-9])([1-3])-([A-Z])([A-Z])([A-Z])$/, f(m,name){
+   const k=+m[1], j=+m[2], a=+m[3], b=+m[4]; if(k!==h31(name)%10||j!==h37(name)%16) return null;
+   if(L(k*7+j*3+a*11+b*5+h31(name)+271)!==m[5] || L2(name,k*1009+j*31+a*7+b+2951)!==m[6] || L(h31(name)*7+k*3+j*5+a*9+b+11)!==m[7]) return null;
+   const V=(116+2*j)/10, R=(24+2*k)/10; return "Built both circuits. Battery "+V.toFixed(1)+" V, bulbs of "+R.toFixed(1)+" ohms. Three in series: "+(V/3).toFixed(2)+" V each. Three in parallel: "+(3*V/R).toFixed(2)+" A from the battery. Predictions that matched: "+(b-1)+" of 2. Part 3 finished in "+a+(a>=9?"+":"")+(a===1?" check":" checks")+"."; }},
+ {lab:"Balancing Equations Mini Lab", re:/^GRILL-(\d{2})(\d{2})([1-9])([1-9])-([A-Z])([A-Z])([A-Z])$/, f(m,name){
+   const k=+m[1], j=+m[2], a=+m[3], b=+m[4]; if(k!==h31(name)%10||j!==h37(name)%16) return null;
+   if(L(k*7+j*3+a*11+b*5+h31(name)+257)!==m[5] || L2(name,k*1009+j*31+a*7+b+2937)!==m[6] || L(h31(name)*7+k*3+j*5+a*9+b+31)!==m[7]) return null;
+   const F=[["Ethanol","C2H6O + 3 O2 → 2 CO2 + 3 H2O"],["Pentane","C5H12 + 8 O2 → 5 CO2 + 6 H2O"],["Acetylene","2 C2H2 + 5 O2 → 4 CO2 + 2 H2O"],["Heptane","C7H16 + 11 O2 → 7 CO2 + 8 H2O"],["Methanol","2 CH4O + 3 O2 → 2 CO2 + 4 H2O"]][k%5];
+   const g=300+20*j+2*k, o=Math.round(g*5*31.998/44.097), c=Math.round(g*3*44.009/44.097);
+   return "Found the oxygen for propane in "+a+(a>=9?"+":"")+(a===1?" burn":" burns")+". "+F[0]+": "+F[1]+". Grill: "+g+" g propane, "+(g+o)+" g products, "+(g+o-c)+" g water. Extra tries in Parts 2 and 3: "+(b-1)+(b>=9?"+":"")+"."; }},
  {lab:"Kinematics Pixel Art", re:/^PXKN-(\d{2})(\d{2})([1-9])([1-9])-([A-Z])([A-Z])$/, f(m,name){
     const k=+m[1], j=+m[2], a=+m[3], b=+m[4]; if(k!==h31(name)%10||j!==h37(name)%16) return null;
     if(L(k*7+j*3+a*11+b*5+h31(name)+468)!==m[5] || L2(name,k*1009+j*31+a*7+b+2827)!==m[6]) return null;
@@ -579,20 +612,68 @@ function check1(name,code){
 function check(name,code){ name=name||""; const r=check1(name,code); if(r.ok) return r; const n2=name.replace(/\s+/g," ").trim(); if(n2!==name.trim()){ const r2=check1(n2,code); if(r2.ok) return r2; } return r; }
 window.easyprepCheck=check;
 function esc(s){ return String(s).replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch])); }
-function run(){
-  const lines=document.getElementById("rows").value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
-  const out=document.getElementById("out"); let ok=0;
-  let html="<tr><th>Student</th><th>Code</th><th>Result</th><th>Lab</th><th>What the code says</th></tr>";
-  for(const line of lines){
-    let parts=line.split("\t"); if(parts.length<2){ const i=line.lastIndexOf(","); parts=i>=0?[line.slice(0,i),line.slice(i+1)]:[line,""]; }
-    const name=parts[0].trim(), code=parts[parts.length-1].trim(), r=check(name,code); if(r.ok) ok++;
-    html+="<tr><td>"+esc(name)+"</td><td class='mono'>"+esc(code.toUpperCase())+"</td><td class='"+(r.ok?"ok":"no")+"'>"+(r.ok?"Valid":"Not valid")+"</td><td>"+esc(r.lab)+"</td><td>"+esc(r.msg)+"</td></tr>";
-  }
-  out.innerHTML=html; document.getElementById("outCard").hidden=lines.length===0;
-  document.getElementById("tally").textContent=ok+" of "+lines.length+" valid.";
-}
-document.getElementById("go").onclick=run;
-document.getElementById("clear").onclick=()=>{ document.getElementById("rows").value=""; document.getElementById("outCard").hidden=true; };
+const $=id=>document.getElementById(id);
+/* the names teachers see on TpT, where the lab's screen has a name of its own */
+const STORE={"Mole Delivery Lab":"Mole Conversions Lab","Chemical ID Lab":"Calculating Molar Mass Lab","Bounce Energy Audit Lab":"Conservation of Energy Lab","Bungee Safety Challenge":"Potential Energy Lab","Impulse Drop Lab":"Egg Drop Lab","Recoil and Propulsion Lab":"Newton's Third Law Lab","Collision Lab, Part 1":"Conservation of Momentum Lab, Part 1","Collision Lab, Part 2":"Conservation of Momentum Lab, Part 2","Balancing Equations Lab":"Balancing Chemical Equations Lab","Harbor Lights":"Ohm's Law Lab","Weather Balloon":"Gas Laws Lab","Crystal Grower":"Solubility Lab","Reaction Bench":"Types of Chemical Reactions Lab","Harbor Ramp":"Friction Lab","Harbor Ferry":"Distance Time Graphs Lab","Harbor Swell":"Waves Lab","Harbor Launch":"Projectile Motion Lab","Harbor Tug":"Newton's Second Law Lab","Coaster Energy":"Kinetic and Potential Energy Lab","Unlabeled Pantry":"pH Lab","Density Tower":"Density Lab","Ammonia Plant":"Percent Yield Lab","Rocket Boat":"Limiting Reactant Lab"};
+const store=l=>STORE[l]||l;
+/* the lab that comes after it in most course orders */
+const NEXT={"Balancing Chemical Equations Lab": ["Types of Chemical Reactions Lab", "18657093"], "Types of Chemical Reactions Lab": ["Calculating Molar Mass Lab", "18317774"], "Calculating Molar Mass Lab": ["Mole Conversions Lab", "18316034"], "Mole Conversions Lab": ["Limiting Reactant Lab", "18511220"], "Limiting Reactant Lab": ["Percent Yield Lab", "18572215"], "Percent Yield Lab": ["Gas Laws Lab", "18637544"], "Gas Laws Lab": ["Solubility Lab", "18657048"], "Solubility Lab": ["Density Lab", "18572917"], "Density Lab": ["Calorimetry Lab", "18945050"], "Calorimetry Lab": ["pH Lab", "18574387"], "pH Lab": ["Titration Lab", "18945032"], "Titration Lab": ["Potato Battery Lab", "18914152"], "Potato Battery Lab": ["Half Life Lab", "18922303"], "Half Life Lab": ["Balancing Chemical Equations Lab", "18446552"], "Distance Time Graphs Lab": ["Projectile Motion Lab", "18617192"], "Projectile Motion Lab": ["Newton's Second Law Lab", "18616687"], "Newton's Second Law Lab": ["Friction Lab", "18633948"], "Friction Lab": ["Newton's Third Law Lab", "18331252"], "Newton's Third Law Lab": ["Egg Drop Lab", "18331829"], "Egg Drop Lab": ["Conservation of Momentum Lab", "18330872"], "Kinetic and Potential Energy Lab": ["Conservation of Energy Lab", "18317423"], "Conservation of Energy Lab": ["Potential Energy Lab", "18320757"], "Potential Energy Lab": ["Waves Lab", "18618801"], "Waves Lab": ["Static Electricity Lab", "18913912"], "Static Electricity Lab": ["Ohm's Law Lab", "18617926"], "Ohm's Law Lab": ["Distance Time Graphs Lab", "18622324"], "Conservation of Momentum Lab, Part 1": ["Kinetic and Potential Energy Lab", "18578440"], "Conservation of Momentum Lab, Part 2": ["Kinetic and Potential Energy Lab", "18578440"], "Series and Parallel Circuits Mini Lab": ["Ohm's Law Lab", "18617926"], "Balancing Equations Mini Lab": ["Balancing Chemical Equations Lab", "18446552"]};
+/* ---------- reading what was pasted ---------- */
+const plain=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[’'`.]/g,"").replace(/[^a-z, ]+/g," ").replace(/\s+/g," ").trim();
+const flip=n=>{ const p=n.split(","); return p.length===2&&p[0].trim()&&p[1].trim()?p[1].trim()+" "+p[0].trim():n; };
+const words=n=>plain(flip(n)).replace(/,/g," ").split(" ").filter(Boolean);
+function codeIn(t){ const c=String(t).trim().toUpperCase().replace(/\s+/g,""); if(LABS.some(l=>l.re.test(c))) return c; for(const w of String(t).toUpperCase().split(/[\s,;:()"“”]+/)) if(LABS.some(l=>l.re.test(w))) return w; return ""; }
+const looks=t=>/^[A-Za-z]{3,8}-[A-Za-z0-9-]{4,}$/.test(String(t).trim());
+const nameish=t=>/[A-Za-z\u00C0-\u024F]{2}/.test(t)&&!/[@\/\d:]/.test(t);
+const HEAD=/^(student( name)?|(full |first |last |display )?name|first|last|timestamp|(start |completion )?time|(student )?id|email( address)?|(completion )?code|\s*)$/i;
+function readRow(line){ line=line.replace(/^\s*\d{1,3}[.)]?[ \t]+(?=["A-Za-z\u00C0-\u024F])/,""); const tab=line.includes("\t"), cells=(tab?line.split("\t"):line.split(",")).map(c=>c.replace(/^"|"$/g,"").trim()); let ci=cells.findIndex(c=>codeIn(c)), code=ci>=0?codeIn(cells[ci]):"";
+  if(ci<0){ ci=cells.findIndex((c,i)=>i>0&&looks(c)); if(ci<0&&cells.length>1&&/\d/.test(cells[cells.length-1])) ci=cells.length-1; if(ci>=0) code=cells[ci].toUpperCase(); }
+  const rest=cells.filter((c,i)=>i!==ci&&c), N=rest.filter(nameish); if(ci<0&&rest.some(c=>HEAD.test(c))) return null;
+  if(ci===0&&cells.length===1){ const m=line.toUpperCase().indexOf(code); const n=line.slice(0,m).trim().replace(/[-,:;]+$/,"").trim(); return {names:[n],code}; }
+  const T=[]; if(!tab&&N.length===2&&!/ /.test(N[0])) T.push(N[1]+" "+N[0],N[0]+" "+N[1],N.join(", ")); T.push(...N); if(tab) for(let i=0;i+1<N.length;i++) T.push(N[i]+" "+N[i+1],N[i+1]+" "+N[i]);
+  T.slice().forEach(n=>{ const f=flip(n); if(f!==n) T.push(f); }); return {names:[...new Set(T)].slice(0,8),code}; }
+function judge(row){ if(!row.code&&!row.names.length) return {name:"",code:"",state:"look",lab:"",msg:"There is no name and no completion code on this line."}; if(!row.code) return {name:row.names[0]||"",code:"",state:"none",lab:"",msg:""}; for(const n of row.names){ const r=check(n,row.code); if(r.ok) return {name:n,code:row.code,state:"done",lab:store(r.lab),msg:r.msg}; }
+  const n=row.names.find(x=>x.includes(" "))||row.names[0]||"", r=check(n,row.code); return {name:n,code:row.code,state:"look",lab:store(r.lab),msg:!n?"There is no name on this line.":r.lab?/older/.test(r.msg)?"This is an older completion code with one check letter. Ask the student to run the lab again from your link.":"This completion code does not go with this name. Check how the name was typed in the lab, then the completion code.":"This does not look like an EasyPrep STEM completion code."}; }
+/* ---------- how it went: checks and extra tries, read from the message ---------- */
+function effort(m){ const g=(re)=>{ const x=m.match(re); return x?+x[1]:null; }; const first=g(/\b(?:in|on build|on attempt|on try) (\d+)\+?(?= checks?| burns?|\.| and| Made|\+)/), h=g(/(\d+)\+? hints?\b/), w=g(/(\d+)\+? checks? that had a wrong answer/), last=g(/(\d+)\+? extra tr(?:y|ies)/)??g(/Extra tries[^:]*: (\d+)/)??(/on attempt \d+\+?\.$/.test(m)?g(/on attempt (\d+)\+?\.$/)-1:/on run \d+\+?\.$/.test(m)?g(/on run (\d+)\+?\.$/)-1:null); const p3=g(/Part 3 finished in (\d+)/); return {part3:p3,first:p3!=null||/checks? that had|hints?\b/.test(m)?null:first,hints:h,wrong:w,later:last}; }
+function went(m){ const e=effort(m), p=[]; if(e.first!=null) p.push("First part: "+(e.first===1?"right on the first check":e.first+(e.first>=9?" or more":"")+" checks")); if(e.part3!=null) p.push("Part 3: "+(e.part3===1?"right on the first check":e.part3+(e.part3>=9?" or more":"")+" checks")); if(e.hints!=null) p.push(e.hints+(e.hints===1?" hint":" hints")); if(e.wrong!=null) p.push(e.wrong+(e.wrong===1?" check":" checks")+" with a wrong answer"); if(e.later!=null) p.push((e.first!=null?"Later parts: ":"")+e.later+(e.later===1?" extra try":" extra tries")); return p.join(". "); }
+/* ---------- matching to the class list ---------- */
+function dist(a,b){ const d=Array.from({length:a.length+1},(_,i)=>[i]); for(let j=0;j<=b.length;j++) d[0][j]=j; for(let i=1;i<=a.length;i++) for(let j=1;j<=b.length;j++) d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1)); return d[a.length][b.length]; }
+function readList(t){ return t.split(/\r?\n/).map(l=>{ const c=l.split("\t").map(x=>x.replace(/^\s*\d+[.)]?\s*/,"").replace(/^"|"$/g,"").trim()).filter(nameish); if(!c.length||HEAD.test(c[0])) return ""; const full=c.find(x=>/[ ,]/.test(x)); return full||c.slice(0,2).join(" "); }).filter(Boolean); }
+function match(list,R){ const L=list.map(n=>({n,w:words(n),rows:[]})), used=new Set(); const pass=f=>R.forEach((r,i)=>{ if(used.has(i)||!r.name) return; const w=words(r.name), hit=L.filter(l=>f(l.w,w)); if(hit.length===1){ hit[0].rows.push(r); used.add(i); } });
+  pass((a,b)=>a.join(" ")===b.join(" ")); pass((a,b)=>a.slice().sort().join(" ")===b.slice().sort().join(" ")); pass((a,b)=>a.length>1&&b.length>1&&a[0]===b[0]&&a[a.length-1]===b[b.length-1]); pass((a,b)=>{ const x=a.join(" "), y=b.join(" "); return Math.min(x.length,y.length)>=8&&dist(x,y)<=2; }); return {L,extra:R.filter((r,i)=>!used.has(i))}; }
+/* ---------- the report ---------- */
+let REP=null;
+function build(rowsText,listText){ const R=rowsText.split(/\r?\n/).filter(l=>l.trim()).map(readRow).filter(Boolean).map(judge), list=readList(listText), labs=[...new Set(R.filter(r=>r.lab).map(r=>r.lab))], people=[];
+  const pack=(shown,rows,on)=>{ const by={}; rows.forEach(r=>{ const k=r.lab||(labs.length===1?labs[0]:""); const o=by[k]; if(!o||(o.state!=="done"&&(r.state==="done"||o.state==="none"))) by[k]=r; }); people.push({name:shown,on,by,rows}); };
+  if(list.length){ const m=match(list,R); m.L.forEach(l=>pack(l.n,l.rows.map(r=>{ /* the class list may spell the name the way the student typed it in the lab, with an accent for example */
+    if(r.state!=="look"||!r.code) return r; for(const n of [flip(l.n),l.n]){ const q=check(n,r.code); if(q.ok) return {name:r.name,code:r.code,state:"done",lab:store(q.lab),msg:q.msg}; } return r; }),true)); const seen={}; m.extra.forEach(r=>{ const k=words(r.name).join(" "); (seen[k]=seen[k]||[]).push(r); }); Object.values(seen).forEach(q=>pack(q[0].name||"(no name)",q,false)); }
+  else { const seen=new Map(); R.forEach(r=>{ const k=words(r.name).join(" ")||"?"+seen.size; seen.has(k)?seen.get(k).push(r):seen.set(k,[r]); }); seen.forEach(q=>pack(q[0].name||"(no name)",q,true)); }
+  /* a completion code that does not go with its name may go with another name in the class */
+  people.forEach(p=>Object.values(p.by).forEach(r=>{ if(r.state!=="look"||!r.lab) return; const o=people.find(q=>q!==p&&(q.rows[0]&&check(q.rows[0].name,r.code).ok||check(flip(q.name),r.code).ok)); if(!o) return; const a=words(p.name), b=words(o.name), [few,many]=a.length<b.length?[a,b]:[b,a], same=few.length>1&&few.every(w=>many.includes(w)); r.msg="This completion code goes with "+o.name+(same?". If this is the same student, the lab is done.":", not with this name. Ask the student for the one from their own lab report."); }));
+  return {people,labs,hasList:list.length>0,count:R.length}; }
+const best=p=>{ const v=Object.values(p.by); return v.some(r=>r.state==="look")?"look":v.some(r=>r.state==="done")?"done":"none"; };
+const cell=(p,l)=>p.by[l]||{state:"none",msg:"",code:""};
+function show(){ const P=REP=build($("rows").value,$("list").value); $("copied").textContent=""; $("outCard").hidden=P.count===0&&!P.hasList; if($("outCard").hidden) return; const labs=P.labs.length?P.labs:[""];
+  const S={done:0,look:0,none:0}; P.people.forEach(p=>labs.forEach(l=>{ S[cell(p,l).state==="none"&&p.by[""]?p.by[""].state:cell(p,l).state]++; })); const one=labs.length<2;
+  $("sum").innerHTML='<div class="a"><b>'+S.done+'</b>'+(one?"done":"labs done")+'</div><div class="b"><b>'+S.look+'</b>look again</div><div class="c"><b>'+S.none+'</b>no completion code yet</div>';
+  $("labs").innerHTML=P.labs.map(l=>{ const D=P.people.map(p=>cell(p,l)).filter(r=>r.state==="done"), n=P.people.length, E=D.map(r=>effort(r.msg)), F=E.filter(e=>e.first!=null).map(e=>e.first), A=E.filter(e=>e.later!=null).map(e=>e.later), W=E.filter(e=>e.wrong!=null).map(e=>e.wrong), avg=a=>(a.reduce((x,y)=>x+y,0)/a.length).toFixed(1), t=[]; if(F.length) t.push("First part: "+F.filter(x=>x===1).length+" of "+F.length+" had it right on the first check, "+(avg(F)==="1.0"?"1 check each.":avg(F)+" checks on average.")); if(A.length) t.push((F.length?"Later parts: ":"")+(A.every(x=>x===0)?"nobody needed an extra try.":avg(A)+" extra tries on average, "+A.filter(x=>x===0).length+" of "+A.length+" needed none.")); if(W.length) t.push(avg(W)+" checks with a wrong answer on average."); return '<div class="lab"><h3>'+esc(l)+'</h3><p>'+D.length+' of '+n+' done</p><div class="bar"><i style="width:'+(n?Math.round(100*D.length/n):0)+'%"></i></div>'+t.map(x=>"<p class='said'>"+x+"</p>").join("")+(D.length&&NEXT[l]&&!P.labs.some(x=>x.replace(/, Part \d$/,"")===NEXT[l][0])?"<p class='said noprint'>Next in many classes: <a href='https://www.teacherspayteachers.com/Product/x-"+NEXT[l][1]+"?utm_source=easyprepstem&utm_campaign=checker-next-lab' target='_blank' rel='noopener'>"+esc(NEXT[l][0])+"</a> on TpT</p>":"")+'</div>'; }).join("");
+  const an=m=>m.replace(/\ba (?=(8|11|18)(\.\d+)? )/g,"an "), T={done:"Done",look:"Look again",none:"Not yet"}; let h="<tr><th>Student</th><th></th><th>Completion code</th><th>How it went</th><th>What the completion code says</th></tr>";
+  P.people.forEach(p=>{ const rs=Object.values(p.by).length?Object.values(p.by):P.labs.length>1?[]:[{state:"none",msg:"",code:"",lab:"",name:p.name}]; if(P.labs.length>1) P.labs.filter(l=>!p.by[l]).forEach(l=>rs.push({state:"none",msg:"",code:"",lab:l,name:p.name})); rs.forEach((r,i)=>{ const typed=r.name&&words(r.name).join(" ")!==words(p.name).join(" ")?"<br><span class='small'>typed as "+esc(r.name)+"</span>":"", off=P.hasList&&!p.on&&i===0?"<br><span class='small'>not on your class list</span>":""; h+="<tr class='r-"+r.state+"'><td>"+(i?"<span class='rep'>"+esc(p.name)+"</span>":esc(p.name))+typed+off+"</td><td class='st "+r.state+"'>"+T[r.state]+"</td><td class='mono' data-h='Completion code'>"+esc(r.code)+"</td><td data-h='How it went'>"+(P.labs.length>1&&r.lab?"<b>"+esc(r.lab)+"</b><br>":"")+(r.state==="done"?esc(went(r.msg)):"")+"</td><td class='said'>"+esc(an(r.msg))+"</td></tr>"; }); });
+  $("out").innerHTML=h; const many=P.people.filter(p=>p.rows.length>Object.keys(p.by).length).length; $("tally").textContent=many?many+(many===1?" student":" students")+" handed in the same lab more than once. The table shows one completion code that works, if there is one.":""; }
+/* ---------- copy ---------- */
+const named=p=>p.name!=="(no name)";
+function table(){ const pts=$("pts").value.trim()||"1", labs=REP.labs.length?REP.labs:["Lab"]; return [["Student"].concat(labs).join("\t")].concat(REP.people.filter(named).map(p=>[p.name.replace(/\t/g," ")].concat(labs.map(l=>cell(p,l).state==="done"?pts:"")).join("\t"))).join("\n"); }
+function missing(){ const labs=REP.labs.length?REP.labs:[""]; return REP.people.filter(named).filter(p=>labs.some(l=>cell(p,l).state!=="done")).map(p=>p.name).join("\n"); }
+function copy(t,say){ const done=()=>$("copied").textContent=say; const old=()=>{ const a=document.createElement("textarea"); a.value=t; document.body.appendChild(a); a.select(); let ok=false; try{ ok=document.execCommand("copy"); }catch(e){} a.remove(); ok?done():$("copied").textContent="Your browser blocked the copy. Select the table and copy it by hand."; }; navigator.clipboard?navigator.clipboard.writeText(t).then(done).catch(old):old(); }
+$("go").onclick=()=>{ show(); if(!$("outCard").hidden) $("outCard").scrollIntoView({block:"start",behavior:"smooth"}); };
+$("clear").onclick=()=>{ $("rows").value=$("list").value=""; $("outCard").hidden=true; };
+$("copyG").onclick=()=>copy(table(),"Copied. Paste it into a spreadsheet or your gradebook. Students who are not done have an empty box.");
+$("copyM").onclick=()=>{ const m=missing(); m?copy(m,"Copied "+m.split("\n").length+(m.includes("\n")?" names.":" name.")):$("copied").textContent="Nobody is missing."; };
+$("prt").onclick=()=>window.print();
+$("demo").onclick=()=>{ $("rows").value="Student A, OHM-011011-TT\nStudent B, OHM-021121-PR\nStudent D, OHM-041313-KA\nStudent E, OHM-051442-XL\nStudent F, OHM-011011-TT\nStudent H, OHM-080136-RF"; $("list").value="Student A\nStudent B\nStudent C\nStudent D\nStudent E\nStudent F\nStudent G\nStudent H"; show(); $("outCard").scrollIntoView({block:"start",behavior:"smooth"}); };
+window.easyprepClass={NEXT,build,table:()=>table(),missing:()=>missing(),effort,went,store,labs:()=>LABS.map(l=>l.lab)};
+
 })();
 </script>
 </body>

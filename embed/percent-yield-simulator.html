@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Percent Yield Simulator, EasyPrep STEM</title><meta name="description" content="A free percent yield simulator. Make chalk, filter it, dry it and weigh it, then find the percent yield. Three challenges, no login, works on a phone."><link rel="canonical" href="https://easyprepstem.com/percent-yield-simulator"><meta name="robots" content="noindex">
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700;800&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:'Jost',system-ui,sans-serif;font-weight:500;font-size:19px;line-height:1.5;background:#131A30;color:#F5EEDF;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{display:block;max-width:100%;height:auto}.wrap{max-width:1160px;margin:0 auto;padding-left:22px;padding-right:22px}
+.top{position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(52% 70% at 98% 0%,rgba(255,96,82,.85),rgba(255,96,82,0) 64%),radial-gradient(44% 42% at 80% 108%,rgba(255,190,60,.8),rgba(255,190,60,0) 62%),radial-gradient(54% 72% at 0% 104%,rgba(36,196,170,.75),rgba(36,196,170,0) 66%),radial-gradient(72% 92% at 14% -6%,rgba(104,98,248,.95),rgba(104,98,248,0) 68%),linear-gradient(140deg,#2A3480 0%,#1B2254 55%,#141A3C 100%)}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:20px}
+.hrow nav{display:flex;gap:6px;padding:6px;border-radius:999px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.28);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.hrow nav a{text-decoration:none;font-weight:700;font-size:16px;padding:0 18px;min-height:44px;display:flex;align-items:center;border-radius:999px}
+.hrow nav a:first-child{background:#C9D2FF;color:#1B2A8A}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 500px;gap:48px;align-items:center;padding-top:52px;padding-bottom:70px}
+h1{font-weight:800;font-size:clamp(40px,5.4vw,66px);line-height:1.03;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1 em{display:block;font-family:'Playfair Display',serif;font-style:italic;font-weight:700;letter-spacing:0;color:#FFD45C;font-size:.58em;line-height:1.15;margin-top:14px}
+.lede{font-size:21px;font-weight:600;margin:22px 0 28px;max-width:470px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:6px 28px;border-radius:999px;font-weight:800;font-size:19px;text-decoration:none;text-align:center}
+.main{background:#FFCB3D;color:#131A30;box-shadow:0 16px 34px -14px rgba(255,196,50,.85)}
+.glass{color:#fff;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.1)}
+a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.screens{position:relative;padding-bottom:96px}
+.screens .art{width:74%;margin-left:auto;border-radius:24px;box-shadow:0 0 0 1px rgba(255,255,255,.2),0 26px 50px -20px rgba(0,0,0,.75)}
+.screens .card{position:absolute;left:0;bottom:0;width:78%;border-radius:18px;box-shadow:0 26px 50px -16px rgba(0,0,0,.8)}
+.screens .cap{position:absolute;right:12px;top:12px;margin:0;max-width:62%;padding:10px 14px 11px;border-radius:15px;background:rgba(255,255,255,.95);color:#131A30;font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:19px;line-height:1.15}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid rgba(201,168,106,.45)}
+.facts div{padding:24px 14px;text-align:center;border-left:1px solid rgba(201,168,106,.45);font-size:17px;line-height:1.3}.facts div:first-child{border-left:0}
+.facts b{display:block;font-size:30px;font-weight:800;line-height:1.1;margin-bottom:4px;color:#fff}
+.paper{background:#F5EEDF;color:#1B2440;padding:60px 0 64px}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px;align-items:start}
+h2{font-weight:800;font-size:clamp(27px,3.2vw,36px);line-height:1.12;letter-spacing:-.01em;margin:0 0 12px}
+.paper p{margin:0 0 14px}.paper h2:not(:first-child){margin-top:34px}
+.ex{background:#fff;border-radius:22px;padding:28px 28px 20px;box-shadow:0 20px 40px -28px rgba(27,36,64,.6)}
+.ex .q{font-weight:700}.ex .res{font-weight:800;font-size:21px;padding-top:12px;border-top:1px solid #C9A86A}
+.more{padding:60px 0 20px}.more>.wrap>p{margin:0 0 24px;max-width:640px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.cards a{display:flex;flex-direction:column;text-decoration:none;border-radius:22px;padding:24px 24px 22px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22)}
+.cards a:hover{background:rgba(255,255,255,.14)}.cards b{font-size:23px;font-weight:800;line-height:1.15;color:#fff}.cards span{margin:8px 0 16px;font-size:18px}.cards i{font-style:normal;font-weight:800;color:#FFD45C;margin-top:auto}
+.others{padding:34px 0 10px}.others ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0 18px}
+.others a{display:flex;align-items:center;min-height:56px;font-weight:700;text-decoration:none;border-bottom:1px solid rgba(201,168,106,.5)}.others a:hover{color:#FFD45C}
+footer{padding:34px 0 46px;font-size:15.5px;color:#D9D2C2}footer p{margin:0 0 8px}
+@media(max-width:940px){.hero{grid-template-columns:minmax(0,1fr);gap:36px;padding-top:34px;padding-bottom:48px}.screens{max-width:500px;width:100%;margin:0 auto}.two{grid-template-columns:minmax(0,1fr);gap:36px}.cards,.others ul{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:1fr 1fr}.facts div:nth-child(3){border-left:0}.facts div:nth-child(n+3){border-top:1px solid rgba(201,168,106,.45)}}
+@media(max-width:560px){body{font-size:18px}.hrow img{width:118px}.hrow nav a{padding:0 13px;font-size:15px}.btn{width:100%}.lede{font-size:19px}.screens{padding-bottom:74px}.screens .cap{font-size:16px}.paper{padding:44px 0 46px}.more{padding-top:46px}.ex{padding:22px 20px 14px}}
+.see{padding:60px 0 64px}.see>.wrap>p{margin:0 0 22px;max-width:760px}
+.tries{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start}
+.tries div{border-radius:22px;padding:22px 24px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22)}.tries p{margin:0 0 12px;font-weight:600}
+.tries summary{cursor:pointer;font-weight:800;color:#FFD45C;min-height:44px;display:flex;align-items:center;list-style:none}.tries summary::-webkit-details-marker{display:none}.tries summary:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.tries details p{font-weight:500;margin:4px 0 0}.ex sup{font-size:.68em;line-height:0}.ex .q2{font-weight:800;margin-top:18px}.ex svg{display:block;width:100%;height:auto;margin:4px 0 14px}
+.photo .art{width:88%;aspect-ratio:5/3;object-fit:cover}.photo .card{width:74%}
+@media(max-width:940px){.tries{grid-template-columns:minmax(0,1fr)}.see{padding:44px 0 46px}}
+
+.sh{padding-top:30px;padding-bottom:44px}.sh h1{font-size:clamp(32px,4.4vw,54px)}.sh h1 em{font-size:.55em;margin-top:8px}.sh .lede{max-width:760px;margin:12px 0 20px}
+.sim{background:#F5EEDF;color:#1B2440;border-radius:26px;padding:16px;box-shadow:0 30px 60px -24px rgba(0,0,0,.8);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px}
+.sim svg{display:block;width:100%;height:auto;border-radius:18px;-webkit-user-select:none;user-select:none}#g{background:#fff;margin-top:12px}
+.dot{cursor:ns-resize;touch-action:none;outline:none}.dot .hit{fill:transparent}.dot .c{fill:#E4572E;stroke:#fff;stroke-width:3}.dot:focus-visible .c{stroke:#131A30;stroke-width:5}
+.side{display:flex;flex-direction:column;gap:12px}.side h2{font-size:24px;margin:4px 0 0}.pick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pick button,.go button{font:inherit;font-weight:800;border-radius:999px;min-height:48px;cursor:pointer;border:2px solid #1B2A8A;background:#fff;color:#1B2A8A;padding:0 8px}.pick button[aria-pressed=true]{background:#1B2A8A;color:#fff}
+.go{display:grid;grid-template-columns:1.4fr 1fr;gap:8px}.go #play{background:#FFCB3D;border-color:#FFCB3D;color:#131A30}
+.sim button:focus-visible{outline:3px solid #131A30;outline-offset:3px}
+.task{background:#fff;border-radius:18px;padding:16px 18px}.task p{margin:0}.say{background:#1B2254;color:#fff;border-radius:18px;padding:14px 18px;min-height:88px}.say p{margin:0}
+.read{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.read div{background:#fff;border-radius:16px;padding:9px 4px;font-size:15px;line-height:1.25}.read b{display:block;font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+@media(max-width:940px){.sim{grid-template-columns:minmax(0,1fr);padding:12px;border-radius:22px}.sh{padding-top:20px}}
+
+@media(max-width:560px){#g .ax{font-size:23px}#tk text{font-size:19px}.wrap.sh{padding-left:12px;padding-right:12px}.sh h1,.sh .lede{padding:0 8px}.sh .lede{margin:8px 0 14px;font-size:18px}.side h2{font-size:21px}}
+
+.put{background:#fff;border-radius:22px;padding:26px 28px;margin-top:36px;box-shadow:0 20px 40px -28px rgba(27,36,64,.6)}.put textarea{width:100%;font:600 15px/1.45 ui-monospace,Menlo,Consolas,monospace;border:2px solid #C9A86A;border-radius:14px;padding:12px;min-height:104px;background:#FBF7EC;color:#1B2440;resize:vertical}.put .row{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 14px}.put button{font:inherit;font-weight:800;border-radius:999px;min-height:48px;padding:0 24px;cursor:pointer;border:0;background:#1B2A8A;color:#fff}.put button.alt{background:#C9D2FF;color:#1B2A8A}.put button:focus-visible{outline:3px solid #131A30;outline-offset:3px}.put p{margin:0 0 10px}
+.fs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.fs a{display:flex;flex-direction:column;text-decoration:none;border-radius:24px;overflow:hidden;background:#fff;color:#1B2440;box-shadow:0 20px 40px -28px rgba(27,36,64,.7)}.fs img{width:100%;aspect-ratio:40/21;object-fit:cover;object-position:top}.fs div{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}.fs b{font-size:24px;font-weight:800;line-height:1.15}.fs i{font-style:normal;font-weight:800;color:#1B2A8A;margin-top:auto}
+header.top nav a{white-space:nowrap}@media(max-width:430px){header.top nav a{padding-left:12px;padding-right:12px}}
+.show{margin-bottom:0}.show>summary{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:#C9D2FF;color:#1B2A8A;font-weight:800;cursor:pointer;list-style:none}.show>summary::-webkit-details-marker{display:none}.show>summary:focus-visible{outline:3px solid #131A30;outline-offset:3px}.show[open]>summary{margin-bottom:28px}.show .sh1{display:inline}.show .sh2{display:none}.show[open] .sh1{display:none}.show[open] .sh2{display:inline}
+@media(max-width:940px){.fs{grid-template-columns:minmax(0,1fr)}}
+.frame{background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 30px 60px -24px rgba(0,0,0,.8)}.frame iframe{display:block;width:100%;height:700px;border:0}
+
+.left{display:flex;flex-direction:column;gap:12px}.log{background:#fff;border-radius:16px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:4px 14px;font-variant-numeric:tabular-nums}.log span{font-weight:600}
+.amt,.act{display:grid;gap:8px}.amt{grid-template-columns:repeat(4,1fr)}.act{grid-template-columns:1fr 1fr}
+.amt button,.act button,.ans button,.again{font:inherit;font-weight:800;border-radius:999px;min-height:48px;cursor:pointer;border:2px solid #1B2A8A;background:#fff;color:#1B2A8A;padding:0 8px;line-height:1.1}
+.amt button[aria-pressed=true]{background:#C9D2FF}.act button.next{background:#FFCB3D;border-color:#FFCB3D;color:#131A30}.amt button:disabled,.act button:disabled{opacity:.42;cursor:default}
+.two2{grid-template-columns:1fr 1fr}.ans{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:8px;align-items:center;font-weight:700}.ans input{font:inherit;font-weight:700;width:100%;min-height:48px;border-radius:14px;border:2px solid #1B2A8A;padding:0 12px;background:#fff;color:#131A30}.ans input:focus-visible{outline:3px solid #131A30;outline-offset:2px}.ans button{padding:0 18px;background:#1B2A8A;color:#fff}
+.again{background:transparent}#s path,#s g{transition:opacity .7s ease}
+@media(prefers-reduced-motion:reduce){#s path,#s g{transition:none}}
+@media(max-width:940px){.sim>.left,.sim>.side{display:contents}.sim{gap:12px}.side h2,.pick,.task{order:-1}.side h2{display:none}.task{padding:12px 16px}.amt{order:1}.act{order:2}.say{order:3}.read{order:4}.ans{order:5}.again{order:6}}
+body{background:#F5EEDF}.sim{box-shadow:none;border-radius:0;max-width:1100px;margin:0 auto}.by{max-width:1100px;margin:0 auto;padding:0 16px 14px;color:#1B2440;font-size:16px}</style></head><body><h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Percent Yield Simulator</h1><div class="sim" id="sim"><div class="left">
+<svg id="s" viewBox="0 0 700 400" role="img" aria-label="A lab bench with a beaker, a filter funnel, and a dish on a balance under a heat lamp"><rect width="700" height="400" fill="#DCE9F7"/><rect y="336" width="700" height="64" fill="#B98A5E"/><rect y="336" width="700" height="8" fill="#9C6F45"/>
+<g id="bk"><path d="M50 170V322Q50 334 62 334H168Q180 334 180 322V170" fill="rgba(255,255,255,.55)"/><g id="liq"><path d="M54 218H176V320Q176 330 166 330H64Q54 330 54 320Z" fill="#CFE6F3"/><path id="cloud" d="M54 218H176V320Q176 330 166 330H64Q54 330 54 320Z" fill="#fff" opacity="0"/></g><path id="film" d="M54 214H60V318Q62 324 70 324H160Q168 324 170 318V214H176V320Q176 330 166 330H64Q54 330 54 320Z" fill="#fff" stroke="#E6E2D6" opacity="0"/><path d="M50 170V322Q50 334 62 334H168Q180 334 180 322V170" fill="none" stroke="#5A6B8C" stroke-width="5" stroke-linecap="round"/><g stroke="#5A6B8C" stroke-width="3"><line x1="152" x2="172" y1="250" y2="250"/><line x1="152" x2="172" y1="284" y2="284"/></g></g>
+<g id="fn"><path d="M232 176H372L316 246V300H288V246Z" fill="rgba(255,255,255,.55)" stroke="#5A6B8C" stroke-width="5" stroke-linejoin="round"/><path d="M246 180H358L302 246Z" fill="#FBF7EC" stroke="#CDBF9F" stroke-width="2"/><path id="heap" d="M266 204Q302 188 338 204L302 246Z" fill="#fff" stroke="#D8D2C2" stroke-width="2" opacity="0"/><path d="M264 334H340L330 300H274Z" fill="#CFE6F3" stroke="#5A6B8C" stroke-width="4" stroke-linejoin="round"/></g>
+<g id="lamp"><path d="M556 0V40" stroke="#1B2440" stroke-width="8"/><path d="M506 88Q510 40 556 40Q602 40 606 88Z" fill="#E4572E"/><path id="glow" d="M510 90H602L650 232H462Z" fill="#FFD45C" opacity="0"/></g>
+<rect x="446" y="262" width="220" height="74" rx="14" fill="#1B2254"/><rect x="474" y="246" width="164" height="18" rx="8" fill="#5A6B8C"/><rect x="466" y="276" width="180" height="46" rx="8" fill="#0E1430"/><text id="bal" x="632" y="311" text-anchor="end" font-size="34" font-weight="700" fill="#8EF0C6" style="font-variant-numeric:tabular-nums">0.00 g</text>
+<g id="dish"><path d="M484 218H628Q622 246 600 246H512Q490 246 484 218Z" fill="#fff" stroke="#5A6B8C" stroke-width="4"/><path id="pile" d="M500 220Q556 150 612 220Z" fill="#fff" stroke="#CFC8B6" stroke-width="3" opacity="0"/><path id="wetp" d="M500 220Q556 150 612 220Z" fill="#6FA9D8" opacity="0"/></g>
+<g id="steam" fill="none" stroke="#7FA6C6" stroke-width="5" stroke-linecap="round" opacity="0"><path d="M530 168q-12 -14 0 -28t0 -28"/><path d="M556 162q-12 -14 0 -28t0 -28"/><path d="M582 168q-12 -14 0 -28t0 -28"/></g>
+<g font-size="19" font-weight="700" fill="#1B2440" text-anchor="middle"><text x="115" y="368">beaker</text><text x="302" y="368">filter</text><text x="556" y="368">balance, dish at zero</text></g></svg>
+<div class="log" aria-live="polite"><b>Balance readings</b><span id="log">none yet</span></div>
+<div class="read two2"><div><b id="r1"></b>calcium chloride used</div><div><b id="r2"></b>chalk it can make</div></div>
+<form class="ans" id="f"><label for="py">Percent yield</label><input id="py" inputmode="decimal" autocomplete="off" maxlength="8"><span>%</span><button>Check</button></form></div>
+<div class="side"><h2 id="th">Make some chalk</h2><div class="pick" role="group" aria-label="Pick a challenge"><button aria-pressed="true">Free</button><button aria-pressed="false">1</button><button aria-pressed="false">2</button><button aria-pressed="false">3</button></div><div class="task"><p id="tx"></p></div>
+<div class="amt" role="group" aria-label="Grams of calcium chloride"><button>2 g</button><button>4 g</button><button>6 g</button><button>8 g</button></div>
+<div class="act"><button id="a1">Mix and filter</button><button id="a2">Rinse the beaker</button><button id="a3">Weigh it</button><button id="a4">Dry 10 minutes</button></div>
+<div class="say" aria-live="polite"><p id="msg"></p></div><button id="reset" class="again">Start over</button></div></div><p class="by">Free from <a href="https://easyprepstem.com/percent-yield-simulator" target="_blank" rel="noopener">EasyPrep STEM</a></p><script>(function(){var $=function(i){return document.getElementById(i)},K=100.09/110.98,LEFT=[.12,.05,.02,.01],A=4,step=0,rin=0,dry=0,log=[],mode=0,busy=0;
+function r2(v){return Math.round(v*100)/100}function th(){return r2(A*K)}function chalk(){return A*K*(1-LEFT[rin])}function mass(){return r2(chalk()*(1+.6*Math.exp(-dry*10/3.5)))}function last(){return log[log.length-1]}
+var M=[{h:'Make some chalk',t:'Calcium chloride and sodium carbonate make chalk, CaCO₃. Mix, filter, weigh and dry. How close can you get to the mass the reaction can make?',a:4},
+{h:'Challenge 1',t:'Start with 4 g. Dry the chalk until the balance reads the same twice in a row. Then find the percent yield.',a:4},
+{h:'Challenge 2',t:'Start with 6 g. Weigh the chalk one time, with no drying, and find the percent yield. What is odd about the answer?',a:6},
+{h:'Challenge 3',t:'You need at least 5.00 g of dry chalk. Pick the smallest start amount that gets you there, and make it.',a:2}];
+function say(t){$('msg').textContent=t}
+function show(){var on=step>0,w=step>1?.6*Math.exp(-dry*10/3.5):0;$('cloud').setAttribute('opacity',0);$('liq').setAttribute('opacity',on?0:1);$('film').setAttribute('opacity',on?[.95,.45,.2,.1][rin]:0);$('heap').setAttribute('opacity',step==1?1:0);$('pile').setAttribute('opacity',step>1?1:0);$('wetp').setAttribute('opacity',Math.min(.75,w*1.25));
+$('bal').textContent=(step>1?mass():0).toFixed(2)+' g';$('r1').textContent=A.toFixed(2)+' g';$('r2').textContent=th().toFixed(2)+' g';$('log').textContent=log.length?log.map(function(v){return v.toFixed(2)+' g'}).join(',  '):'none yet';
+[].forEach.call(document.querySelectorAll('.amt button'),function(b,i){b.setAttribute('aria-pressed',(i+1)*2==A);b.disabled=step>0});
+$('a1').disabled=step>0||busy;$('a2').disabled=step!=1||rin>2||busy;$('a3').disabled=step!=1||busy;$('a4').disabled=step<2||busy||dry>7;
+['a1','a2','a3','a4'].forEach(function(i){$(i).className=''});$(step==0?'a1':step==1?(rin<3?'a2':'a3'):'a4').className='next'}
+function wait(ms,f){busy=1;show();setTimeout(function(){busy=0;f();show()},ms)}
+$('a1').onclick=function(){say('The clear liquids turn cloudy. The white solid is chalk.');busy=1;show();$('cloud').setAttribute('opacity',.95);setTimeout(function(){busy=0;step=1;show();say('The filter holds the chalk. Look at the beaker. Did all of it come out?')},1300)};
+$('a2').onclick=function(){rin++;show();say(rin==1?'More chalk is on the filter. There is still some in the beaker.':rin==2?'Only a thin film is left in the beaker.':'Almost all of it is on the filter now.')};
+$('a3').onclick=function(){step=2;log=[mass()];show();say('The balance reads '+last().toFixed(2)+' g. The reaction can make '+th().toFixed(2)+' g.')};
+$('a4').onclick=function(){$('glow').setAttribute('opacity',.45);$('steam').setAttribute('opacity',dry<3?.9:.15);wait(1200,function(){dry++;log.push(mass());$('glow').setAttribute('opacity',0);$('steam').setAttribute('opacity',0);var d=r2(log[log.length-2]-last());say(d>0?'It lost '+d.toFixed(2)+' g while it dried.':'The reading did not change.')})};
+function same(){return log.length>1&&log[log.length-1]==log[log.length-2]}
+function check(){var v=parseFloat(String($('py').value).replace(',','.').replace('%',''));if(step<2)return'Make the chalk and weigh it first.';if(isNaN(v))return'Type a number for the percent yield.';
+var m=last(),t=th(),y=m/t*100;if(Math.abs(v-y)>.6){if(Math.abs(v-t/m*100)<.6)return'You divided the other way round. Put the mass on the balance on top.';if(Math.abs(v-m/A*100)<.6)return'You divided by the calcium chloride. Divide by the chalk it can make.';if(Math.abs(v-y/100)<.02)return'That is the decimal. Multiply by 100 to get a percent.';return'Divide '+m.toFixed(2)+' g by '+t.toFixed(2)+' g, then multiply by 100.'}
+var p=y.toFixed(1)+'%';if(mode==1){if(A!=4)return'Right for this batch, '+p+'. The challenge starts with 4 g.';return same()?p+' is right, and the mass has stopped changing, so the chalk is dry. '+(rin<3?'Where is the missing chalk?':'Try challenge 2.'):p+' is right for this reading. Has the mass stopped changing? Dry it again and see.'}
+if(mode==2){if(A!=6)return'Right for this batch, '+p+'. The challenge starts with 6 g.';return log.length==1?p+' is right. The reaction cannot make that much chalk. So what else is on the balance? Dry it and find out.':p+' is right for this reading. Start over and weigh it with no drying.'}
+if(mode==3){if(!same())return p+' is right for this reading. Dry it until the mass stops changing.';if(m<5)return p+' is right, but '+m.toFixed(2)+' g is not enough. '+(rin<3?'Did chalk stay in the beaker? ':'')+'Start over with a new plan.';return A==6?p+' is right. You made '+m.toFixed(2)+' g from 6 g, and a 4 g start cannot reach 5.00 g.':p+' is right, and '+m.toFixed(2)+' g is enough. Is there a smaller start that works?'}
+return p+' is right.'+(y>100?' Can a reaction make more than 100%? Dry the chalk and watch.':same()?' The chalk is dry, so this is your real yield.':'')}
+function start(){step=0;rin=0;dry=0;log=[];busy=0;$('py').value='';show();say('Press Mix and filter.')}
+function go(m){mode=m;A=M[m].a;$('th').textContent=M[m].h;$('tx').textContent=M[m].t;[].forEach.call(document.querySelectorAll('.pick button'),function(b,k){b.setAttribute('aria-pressed',k==m)});start()}
+[].forEach.call(document.querySelectorAll('.pick button'),function(b,k){b.onclick=function(){if(!busy)go(k)}});[].forEach.call(document.querySelectorAll('.amt button'),function(b,k){b.onclick=function(){A=(k+1)*2;show()}});$('reset').onclick=function(){if(!busy)start()};$('f').onsubmit=function(e){e.preventDefault();say(check());$('msg').parentNode.scrollIntoView({block:'nearest'})};go(0)})();</script></body></html>

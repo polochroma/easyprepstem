@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Distance Time Graph Simulator, EasyPrep STEM</title><meta name="description" content="A free distance time graph simulator. Drag the dots to draw a graph, press play, and watch a dog walk it. Three challenges, no login, works on a phone."><link rel="canonical" href="https://easyprepstem.com/distance-time-graph-simulator"><meta name="robots" content="noindex">
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700;800&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:'Jost',system-ui,sans-serif;font-weight:500;font-size:19px;line-height:1.5;background:#131A30;color:#F5EEDF;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{display:block;max-width:100%;height:auto}.wrap{max-width:1160px;margin:0 auto;padding-left:22px;padding-right:22px}
+.top{position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(52% 70% at 98% 0%,rgba(255,96,82,.85),rgba(255,96,82,0) 64%),radial-gradient(44% 42% at 80% 108%,rgba(255,190,60,.8),rgba(255,190,60,0) 62%),radial-gradient(54% 72% at 0% 104%,rgba(36,196,170,.75),rgba(36,196,170,0) 66%),radial-gradient(72% 92% at 14% -6%,rgba(104,98,248,.95),rgba(104,98,248,0) 68%),linear-gradient(140deg,#2A3480 0%,#1B2254 55%,#141A3C 100%)}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:20px}
+.hrow nav{display:flex;gap:6px;padding:6px;border-radius:999px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.28);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.hrow nav a{text-decoration:none;font-weight:700;font-size:16px;padding:0 18px;min-height:44px;display:flex;align-items:center;border-radius:999px}
+.hrow nav a:first-child{background:#C9D2FF;color:#1B2A8A}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 500px;gap:48px;align-items:center;padding-top:52px;padding-bottom:70px}
+h1{font-weight:800;font-size:clamp(40px,5.4vw,66px);line-height:1.03;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1 em{display:block;font-family:'Playfair Display',serif;font-style:italic;font-weight:700;letter-spacing:0;color:#FFD45C;font-size:.58em;line-height:1.15;margin-top:14px}
+.lede{font-size:21px;font-weight:600;margin:22px 0 28px;max-width:470px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:6px 28px;border-radius:999px;font-weight:800;font-size:19px;text-decoration:none;text-align:center}
+.main{background:#FFCB3D;color:#131A30;box-shadow:0 16px 34px -14px rgba(255,196,50,.85)}
+.glass{color:#fff;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.1)}
+a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.screens{position:relative;padding-bottom:96px}
+.screens .art{width:74%;margin-left:auto;border-radius:24px;box-shadow:0 0 0 1px rgba(255,255,255,.2),0 26px 50px -20px rgba(0,0,0,.75)}
+.screens .card{position:absolute;left:0;bottom:0;width:78%;border-radius:18px;box-shadow:0 26px 50px -16px rgba(0,0,0,.8)}
+.screens .cap{position:absolute;right:12px;top:12px;margin:0;max-width:62%;padding:10px 14px 11px;border-radius:15px;background:rgba(255,255,255,.95);color:#131A30;font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:19px;line-height:1.15}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid rgba(201,168,106,.45)}
+.facts div{padding:24px 14px;text-align:center;border-left:1px solid rgba(201,168,106,.45);font-size:17px;line-height:1.3}.facts div:first-child{border-left:0}
+.facts b{display:block;font-size:30px;font-weight:800;line-height:1.1;margin-bottom:4px;color:#fff}
+.paper{background:#F5EEDF;color:#1B2440;padding:60px 0 64px}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px;align-items:start}
+h2{font-weight:800;font-size:clamp(27px,3.2vw,36px);line-height:1.12;letter-spacing:-.01em;margin:0 0 12px}
+.paper p{margin:0 0 14px}.paper h2:not(:first-child){margin-top:34px}
+.ex{background:#fff;border-radius:22px;padding:28px 28px 20px;box-shadow:0 20px 40px -28px rgba(27,36,64,.6)}
+.ex .q{font-weight:700}.ex .res{font-weight:800;font-size:21px;padding-top:12px;border-top:1px solid #C9A86A}
+.more{padding:60px 0 20px}.more>.wrap>p{margin:0 0 24px;max-width:640px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.cards a{display:flex;flex-direction:column;text-decoration:none;border-radius:22px;padding:24px 24px 22px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22)}
+.cards a:hover{background:rgba(255,255,255,.14)}.cards b{font-size:23px;font-weight:800;line-height:1.15;color:#fff}.cards span{margin:8px 0 16px;font-size:18px}.cards i{font-style:normal;font-weight:800;color:#FFD45C;margin-top:auto}
+.others{padding:34px 0 10px}.others ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0 18px}
+.others a{display:flex;align-items:center;min-height:56px;font-weight:700;text-decoration:none;border-bottom:1px solid rgba(201,168,106,.5)}.others a:hover{color:#FFD45C}
+footer{padding:34px 0 46px;font-size:15.5px;color:#D9D2C2}footer p{margin:0 0 8px}
+@media(max-width:940px){.hero{grid-template-columns:minmax(0,1fr);gap:36px;padding-top:34px;padding-bottom:48px}.screens{max-width:500px;width:100%;margin:0 auto}.two{grid-template-columns:minmax(0,1fr);gap:36px}.cards,.others ul{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:1fr 1fr}.facts div:nth-child(3){border-left:0}.facts div:nth-child(n+3){border-top:1px solid rgba(201,168,106,.45)}}
+@media(max-width:560px){body{font-size:18px}.hrow img{width:118px}.hrow nav a{padding:0 13px;font-size:15px}.btn{width:100%}.lede{font-size:19px}.screens{padding-bottom:74px}.screens .cap{font-size:16px}.paper{padding:44px 0 46px}.more{padding-top:46px}.ex{padding:22px 20px 14px}}
+.see{padding:60px 0 64px}.see>.wrap>p{margin:0 0 22px;max-width:760px}
+.tries{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start}
+.tries div{border-radius:22px;padding:22px 24px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22)}.tries p{margin:0 0 12px;font-weight:600}
+.tries summary{cursor:pointer;font-weight:800;color:#FFD45C;min-height:44px;display:flex;align-items:center;list-style:none}.tries summary::-webkit-details-marker{display:none}.tries summary:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.tries details p{font-weight:500;margin:4px 0 0}.ex sup{font-size:.68em;line-height:0}.ex .q2{font-weight:800;margin-top:18px}.ex svg{display:block;width:100%;height:auto;margin:4px 0 14px}
+.photo .art{width:88%;aspect-ratio:5/3;object-fit:cover}.photo .card{width:74%}
+@media(max-width:940px){.tries{grid-template-columns:minmax(0,1fr)}.see{padding:44px 0 46px}}
+
+.sh{padding-top:30px;padding-bottom:44px}.sh h1{font-size:clamp(32px,4.4vw,54px)}.sh h1 em{font-size:.55em;margin-top:8px}.sh .lede{max-width:760px;margin:12px 0 20px}
+.sim{background:#F5EEDF;color:#1B2440;border-radius:26px;padding:16px;box-shadow:0 30px 60px -24px rgba(0,0,0,.8);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px}
+.sim svg{display:block;width:100%;height:auto;border-radius:18px;-webkit-user-select:none;user-select:none}#g{background:#fff;margin-top:12px}
+.dot{cursor:ns-resize;touch-action:none;outline:none}.dot .hit{fill:transparent}.dot .c{fill:#E4572E;stroke:#fff;stroke-width:3}.dot:focus-visible .c{stroke:#131A30;stroke-width:5}
+.side{display:flex;flex-direction:column;gap:12px}.side h2{font-size:24px;margin:4px 0 0}.pick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pick button,.go button{font:inherit;font-weight:800;border-radius:999px;min-height:48px;cursor:pointer;border:2px solid #1B2A8A;background:#fff;color:#1B2A8A;padding:0 8px}.pick button[aria-pressed=true]{background:#1B2A8A;color:#fff}
+.go{display:grid;grid-template-columns:1.4fr 1fr;gap:8px}.go #play{background:#FFCB3D;border-color:#FFCB3D;color:#131A30}
+.sim button:focus-visible{outline:3px solid #131A30;outline-offset:3px}
+.task{background:#fff;border-radius:18px;padding:16px 18px}.task p{margin:0}.say{background:#1B2254;color:#fff;border-radius:18px;padding:14px 18px;min-height:88px}.say p{margin:0}
+.read{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.read div{background:#fff;border-radius:16px;padding:9px 4px;font-size:15px;line-height:1.25}.read b{display:block;font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+@media(max-width:940px){.sim{grid-template-columns:minmax(0,1fr);padding:12px;border-radius:22px}.sh{padding-top:20px}}
+
+@media(max-width:560px){#g .ax{font-size:23px}#tk text{font-size:19px}.wrap.sh{padding-left:12px;padding-right:12px}.sh h1,.sh .lede{padding:0 8px}.sh .lede{margin:8px 0 14px;font-size:18px}.side h2{font-size:21px}}
+
+.put{background:#fff;border-radius:22px;padding:26px 28px;margin-top:36px;box-shadow:0 20px 40px -28px rgba(27,36,64,.6)}.put textarea{width:100%;font:600 15px/1.45 ui-monospace,Menlo,Consolas,monospace;border:2px solid #C9A86A;border-radius:14px;padding:12px;min-height:104px;background:#FBF7EC;color:#1B2440;resize:vertical}.put .row{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 14px}.put button{font:inherit;font-weight:800;border-radius:999px;min-height:48px;padding:0 24px;cursor:pointer;border:0;background:#1B2A8A;color:#fff}.put button.alt{background:#C9D2FF;color:#1B2A8A}.put button:focus-visible{outline:3px solid #131A30;outline-offset:3px}.put p{margin:0 0 10px}
+.fs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.fs a{display:flex;flex-direction:column;text-decoration:none;border-radius:24px;overflow:hidden;background:#fff;color:#1B2440;box-shadow:0 20px 40px -28px rgba(27,36,64,.7)}.fs img{width:100%;aspect-ratio:40/21;object-fit:cover;object-position:top}.fs div{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}.fs b{font-size:24px;font-weight:800;line-height:1.15}.fs i{font-style:normal;font-weight:800;color:#1B2A8A;margin-top:auto}
+header.top nav a{white-space:nowrap}@media(max-width:430px){header.top nav a{padding-left:12px;padding-right:12px}}
+.show{margin-bottom:0}.show>summary{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:#C9D2FF;color:#1B2A8A;font-weight:800;cursor:pointer;list-style:none}.show>summary::-webkit-details-marker{display:none}.show>summary:focus-visible{outline:3px solid #131A30;outline-offset:3px}.show[open]>summary{margin-bottom:28px}.show .sh1{display:inline}.show .sh2{display:none}.show[open] .sh1{display:none}.show[open] .sh2{display:inline}
+@media(max-width:940px){.fs{grid-template-columns:minmax(0,1fr)}}
+.frame{background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 30px 60px -24px rgba(0,0,0,.8)}.frame iframe{display:block;width:100%;height:700px;border:0}
+@media(max-width:940px){.sim>div,.sim>.side{display:contents}.sim{gap:12px}#g{margin-top:0}.side h2,.pick,.task{order:-1}.side h2{display:none}.task{padding:12px 16px}.go{order:1}.read{order:2}.say{order:3}}body{background:#F5EEDF}.sim{box-shadow:none;border-radius:0;max-width:1100px;margin:0 auto}.by{max-width:1100px;margin:0 auto;padding:0 16px 14px;color:#1B2440;font-size:16px}</style></head><body><h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Distance Time Graph Simulator</h1><div class="sim" id="sim"><div>
+<svg id="s" viewBox="0 0 700 170" role="img" aria-label="A dog on a sidewalk. A house is at 0 meters and the sidewalk ends at 20 meters."><rect width="700" height="170" fill="#BFE3F5"/><rect y="118" width="700" height="52" fill="#8CC06B"/><rect y="124" width="700" height="24" fill="#E3DACB"/><g id="tk"></g><path d="M8 118V74L34 50L60 74V118Z" fill="#E4572E"/><path d="M2 78L34 46L66 78" fill="none" stroke="#1B2440" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><rect x="26" y="92" width="16" height="26" rx="2" fill="#1B2440"/>
+<g fill="#4E8F4A"><circle cx="655" cy="72" r="26"/><circle cx="676" cy="88" r="20"/><circle cx="636" cy="90" r="18"/></g><rect x="650" y="94" width="9" height="26" fill="#7A5533"/>
+<g id="dog"><g id="flip"><g stroke="#8A5A33" stroke-width="6" stroke-linecap="round"><line id="l1" x1="-13" y1="-16" x2="-13" y2="0"/><line id="l2" x1="-9" y1="-16" x2="-9" y2="0"/><line id="l3" x1="11" y1="-16" x2="11" y2="0"/><line id="l4" x1="15" y1="-16" x2="15" y2="0"/></g><path id="tail" d="M-18 -24Q-30 -30 -30 -42" fill="none" stroke="#B9783F" stroke-width="6" stroke-linecap="round"/><rect x="-21" y="-31" width="42" height="18" rx="9" fill="#B9783F"/><circle cx="24" cy="-37" r="11" fill="#B9783F"/><rect x="27" y="-37" width="15" height="9" rx="4.5" fill="#D9A06A"/><circle cx="41" cy="-34" r="2.6" fill="#1B2440"/><path d="M17 -46Q9 -42 13 -29Q21 -31 22 -44Z" fill="#7A4A25"/><circle cx="27" cy="-40" r="1.9" fill="#1B2440"/><rect x="14" y="-30" width="6" height="12" rx="3" fill="#1B2A8A"/></g></g></svg>
+<svg id="g" viewBox="-18 0 718 400" aria-label="Distance time graph with six dots to drag"><g id="grid"></g><path id="line" fill="none" stroke="#2F55C8" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path id="done" fill="none" stroke="#17A06F" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" opacity=".55"/><line id="now" y1="24" y2="344" stroke="#131A30" stroke-width="2" stroke-dasharray="5 5" visibility="hidden"/><circle id="nd" r="9" fill="#17A06F" stroke="#fff" stroke-width="3" visibility="hidden"/><g id="dots"></g></svg></div>
+<div class="side"><h2 id="th">Draw anything</h2><div class="pick" role="group" aria-label="Pick a challenge"><button aria-pressed="true">Free</button><button aria-pressed="false">1</button><button aria-pressed="false">2</button><button aria-pressed="false">3</button></div><div class="task"><p id="tx"></p></div>
+<div class="go"><button id="play">Play</button><button id="reset">Reset</button></div><div class="read"><div><b id="rt">0.0 s</b>time</div><div><b id="rd">0.0 m</b>from home</div><div><b id="rv">0.0 m/s</b>velocity</div></div><div class="say" aria-live="polite"><p id="msg">Drag a dot up or down. Then press Play.</p></div></div></div><p class="by">Free from <a href="https://easyprepstem.com/distance-time-graph-simulator" target="_blank" rel="noopener">EasyPrep STEM</a></p><script>(function(){var $=function(i){return document.getElementById(i)},N='http://www.w3.org/2000/svg',P=[0,4,8,8,14,6],START=[0,4,8,8,14,6],mode=0,run=null,X=function(t){return 66+t*61},Y=function(d){return 344-d*16},SX=function(d){return 76+d*27.5};
+function el(n,a,p,t){var e=document.createElementNS(N,n);for(var k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;p.appendChild(e);return e}
+var g=$('grid'),i;for(i=0;i<=10;i++){el('line',{x1:X(i),x2:X(i),y1:24,y2:344,stroke:'#DDD3BE'},g);if(i%2==0)el('text',{x:X(i),y:374,'text-anchor':'middle','class':'ax','font-size':19,'font-weight':600,fill:'#1B2440'},g,i)}
+for(i=0;i<=20;i+=2){el('line',{x1:66,x2:676,y1:Y(i),y2:Y(i),stroke:'#DDD3BE'},g);if(i%4==0)el('text',{x:44,y:Y(i)+6,'text-anchor':'end','class':'ax','font-size':19,'font-weight':600,fill:'#1B2440'},g,i)}
+el('path',{d:'M66 24V344H676',fill:'none',stroke:'#1B2440','stroke-width':3},g);el('text',{x:371,y:396,'text-anchor':'middle','font-size':19,'font-weight':700,fill:'#1B2440'},g,'time (s)');el('text',{x:-2,y:184,'text-anchor':'middle','font-size':19,'font-weight':700,fill:'#1B2440',transform:'rotate(-90 -2 184)'},g,'distance from home (m)');
+for(i=0;i<=20;i+=5){el('line',{x1:SX(i),x2:SX(i),y1:146,y2:153,stroke:'#1B2440','stroke-width':2},$('tk'));el('text',{x:SX(i),y:167,'text-anchor':'middle','font-size':15,'font-weight':700,fill:'#1B2440'},$('tk'),i+' m')}
+var D=P.map(function(_,k){var e=el('g',{'class':'dot',tabindex:0,role:'slider','aria-valuemin':0,'aria-valuemax':20,'aria-label':'Distance at '+k*2+' seconds, in meters'},$('dots'));el('rect',{'class':'hit',x:-54,y:-54,width:108,height:108,rx:30},e);el('circle',{'class':'c',r:13},e);
+function mv(ev){var r=$('g').getBoundingClientRect(),d=Math.round((344-(ev.clientY-r.top)*400/r.height)/16);set(k,d)}
+e.addEventListener('pointerdown',function(ev){stop();e.setPointerCapture(ev.pointerId);e.d=1;ev.preventDefault();e.focus({preventScroll:true});mv(ev)});e.addEventListener('pointermove',function(ev){if(e.d)mv(ev)});['pointerup','pointercancel'].forEach(function(n){e.addEventListener(n,function(){e.d=0})});
+e.addEventListener('keydown',function(ev){var s={ArrowUp:1,ArrowRight:1,ArrowDown:-1,ArrowLeft:-1}[ev.key];if(s){ev.preventDefault();stop();set(k,P[k]+s)}});return e});
+function set(k,d){P[k]=Math.max(0,Math.min(20,d));draw();pose(0)}
+function pt(){return P.map(function(d,k){return X(k*2)+' '+Y(d)})}
+function draw(){$('line').setAttribute('d','M'+pt().join('L'));D.forEach(function(e,k){e.setAttribute('transform','translate('+X(k*2)+' '+Y(P[k])+')');e.setAttribute('aria-valuenow',P[k])})}
+function at(t){var k=Math.min(4,Math.floor(t/2)),v=(P[k+1]-P[k])/2;return{k:k,v:v,d:P[k]+v*(t-k*2)}}
+var dir=1,ph=0;function pose(t,live){var a=at(t);if(live&&a.v)dir=a.v>0?1:-1;if(!live)dir=1;$('dog').setAttribute('transform','translate('+SX(a.d)+' 140)');$('flip').setAttribute('transform','scale('+dir+' 1)');
+var w=live&&a.v?Math.sin(ph)*8:0;[['l1',-13,w],['l2',-9,-w],['l3',11,-w],['l4',15,w]].forEach(function(q){$(q[0]).setAttribute('x2',q[1]+q[2])});$('tail').setAttribute('transform','rotate('+(live?Math.sin(ph*1.3)*12:0)+' -18 -24)');
+$('rt').textContent=t.toFixed(1)+' s';$('rd').textContent=a.d.toFixed(1)+' m';$('rv').textContent=(live?a.v:0).toFixed(1).replace('-','\u2212')+' m/s';
+var on=live?'visible':'hidden';$('now').setAttribute('visibility',on);$('nd').setAttribute('visibility',on);if(live){$('now').setAttribute('x1',X(t));$('now').setAttribute('x2',X(t));$('nd').setAttribute('cx',X(t));$('nd').setAttribute('cy',Y(a.d));$('done').setAttribute('d','M'+pt().slice(0,a.k+1).concat(X(t)+' '+Y(a.d)).join('L'))}else $('done').setAttribute('d','')}
+function stop(){if(run){cancelAnimationFrame(run);run=null}$('play').textContent='Play'}
+function say(t){$('msg').textContent=t}
+function n(v){return Math.abs(v).toFixed(1).replace('.0','')}
+function tell(k){var v=(P[k+1]-P[k])/2;return v==0?'Flat line: the dog stands still.':v>0?'The line goes up: '+n(v)+' m/s away from home.':'The line goes down: '+n(v)+' m/s back toward home.'}
+var M=[{h:'Draw anything',t:'Make any trip you like. What does the dog do when the line is steep? When it is flat? When it goes down?',s:START},
+{h:'Challenge 1',t:'The dog walks 10 m from home at a steady speed in 4 seconds. It sniffs a tree for 4 seconds. Then it runs home in 2 seconds.',s:[0,2,2,2,2,2],a:[0,5,10,10,10,0]},
+{h:'Challenge 2',t:'The dog starts at home. It walks at 1 m/s for 4 seconds, runs at 3 m/s for 4 seconds, and then stops.',s:[0,8,8,8,8,8],a:[0,2,4,10,16,16]},
+{h:'Challenge 3',t:'The dog starts 12 m from home and moves the whole time. It ends where it started. There is more than one right graph.',s:[0,0,0,0,0,0]}];
+function check(){var m=M[mode],k;if(!mode)return'Trip done. Change a dot and play it again.';
+if(m.a){if(P[0]!=m.a[0])return'Look at 0 seconds. How far from home does the dog start?';for(k=1;k<6;k++)if(P[k]!=m.a[k]){return'From '+(k*2-2)+' to '+k*2+' s your dog '+(P[k]==P[k-1]?'stands still':'moves '+n((P[k]-P[k-1])/2)+' m/s '+(P[k]>P[k-1]?'away from home':'toward home'))+'. Read that part of the trip again.'}return'That matches the trip. '+(mode<3?'Try challenge '+(mode+1)+'.':'')}
+if(P[0]!=12)return'Look at 0 seconds. The dog should start 12 m from home.';for(k=1;k<6;k++)if(P[k]==P[k-1])return'From '+(k*2-2)+' to '+k*2+' s the line is flat, so the dog stands still.';if(P[5]!=12)return'The dog ends '+P[5]+' m from home. Where did it start?';return'That works. Compare with a classmate. Can two different graphs both be right?'}
+$('play').onclick=function(){if(run){stop();pose(0);return}var t0=null,last=-1;$('play').textContent='Stop';function f(ts){if(t0===null)t0=ts;var t=Math.min(10,(ts-t0)/1000);ph=(ts-t0)/(70+260/(1+Math.abs(at(t).v)));pose(t,1);var k=at(t).k;if(k!=last&&t<10){last=k;say(tell(k))}if(t<10)run=requestAnimationFrame(f);else{run=null;$('play').textContent='Play again';say(check())}}run=requestAnimationFrame(f)};
+function go(m){mode=m;stop();P=M[m].s.slice();$('th').textContent=M[m].h;$('tx').textContent=M[m].t;[].forEach.call(document.querySelectorAll('.pick button'),function(b,k){b.setAttribute('aria-pressed',k==m)});draw();pose(0);say('Drag a dot up or down. Then press Play.')}
+[].forEach.call(document.querySelectorAll('.pick button'),function(b,k){b.onclick=function(){go(k)}});$('reset').onclick=function(){go(mode)};go(0);window.__sim={set:function(a){P=a.slice();draw();pose(0)},go:go,check:check}})();</script></body></html>

@@ -530,12 +530,12 @@ function run3(){
     fbMsg={c:"warn",t:"Your prediction does not match this release height yet. "+hint}; save(); render(); return;
   }
   fbMsg=null;
-  const good=v>=VMIN&&v<=VMAX;
+  const vr=Math.round((v+1e-9)*10)/10, good=vr>=VMIN&&vr<=VMAX;
   runCar(good?-1:1,()=>{
-    const r=good?"in the window":(v<VMIN?"too slow":"too fast");
+    const r=good?"in the window":(vr<VMIN?"too slow":"too fast");
     p3.log.push({h,pr,v,r});
     if(good){ p3.done=true; fbMsg={c:"ok",t:"<b>Through the loop at "+f1(v)+" m/s.</b> Fast enough to hold the track and under the park's limit. Press Finish &amp; get code."}; }
-    else { p3.tries++; fbMsg={c:"warn",t: v<VMIN ? "The gate read "+f1(v)+" m/s, under the "+f1(VMIN)+" m/s the loop needs. The safety brakes held the car at the gate. Your math was right for this height, so use it to pick a better one." : "The gate read "+f1(v)+" m/s, over the park's "+f1(VMAX)+" m/s limit. The ride computer stopped the car. Your math was right for this height, so use it to pick a better one."}; }
+    else { p3.tries++; fbMsg={c:"warn",t: vr<VMIN ? "The gate read "+f1(v)+" m/s, under the "+f1(VMIN)+" m/s the loop needs. The safety brakes held the car at the gate. Your math was right for this height, so use it to pick a better one." : "The gate read "+f1(v)+" m/s, over the park's "+f1(VMAX)+" m/s limit. The ride computer stopped the car. Your math was right for this height, so use it to pick a better one."}; }
     live=null; save(); render();
   });
 }

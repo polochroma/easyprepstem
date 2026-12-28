@@ -126,6 +126,7 @@ canvas{display:block;width:100%;height:auto}
 .foot{font-size:11.5px;color:var(--muted);text-align:center;padding:0 18px 18px;line-height:1.4}
 @media print{header,.col-left,.col-right,.controls,.scrub,.foot{display:none!important}main{display:block}.ov{position:static;background:none}.modal{box-shadow:none;max-width:none}}
 </style>
+<style id="fit-main">@media(max-width:640px){main{grid-template-columns:minmax(0,1fr)!important}}</style>
 </head>
 <body>
 <div class="app">
@@ -133,19 +134,19 @@ canvas{display:block;width:100%;height:auto}
   <h1><i class="logo"></i>BUNGEE <span>SAFETY</span> CHALLENGE <span class="pill" id="lvlPill">Virtual Lab</span></h1>
   <div class="spacer"></div>
   <div class="prog"><span id="progTxt">0 / 6 steps</span><div class="dots" id="dots"></div></div>
-  <button class="btn lemon sm" id="finishBtn" disabled>Finish &amp; get code →</button>
+  <button class="btn lemon sm" id="finishBtn" disabled>Get my completion code →</button>
 </header>
 
 <main>
 <!-- LEFT -->
 <section class="col-left">
   <div class="card" id="jumpCard">
-    <h2>1 · Pick your jumper</h2>
+    <h2>1. Pick your jumper</h2>
     <div class="shelf" id="shelf"></div>
     <div class="note" id="jumpNote">Pick a jumper. Its mass shows on the kitchen scale.</div>
   </div>
   <div class="card" id="buildCard">
-    <h2>2 · Build the bungee cord</h2>
+    <h2>2. Build the bungee cord</h2>
     <div class="bandrow"><i class="sw" style="background:#FFC9A8;border-color:#F09A6B"></i><div class="nm">Long bands<small>big loops, stretchier</small></div><div class="ct"><button id="lMinus">−</button><b id="lCount">0</b><button id="lPlus">+</button></div></div>
     <div class="bandrow"><i class="sw" style="background:#9FE6C4;border-color:#5EC79A"></i><div class="nm">Short bands<small>small loops, stiffer</small></div><div class="ct"><button id="sMinus">−</button><b id="sCount">0</b><button id="sPlus">+</button></div></div>
     <div class="note" id="buildNote">Chain the bands loop through loop. You can change the cord any time before the official drop. Changing it erases your calibration, because a new cord needs new measurements.</div>
@@ -160,7 +161,7 @@ canvas{display:block;width:100%;height:auto}
 <section class="col-mid">
   <div class="stage">
     <canvas id="cv" width="900" height="720"></canvas>
-    <div class="hud"><span class="tag" id="tagJ">No jumper</span><span class="tag" id="tagM">— g</span><span class="tag" id="tagCord">0 bands</span><span class="tag go hide" id="tagGo">CLEARED FOR LAUNCH</span><span class="tag rec hide" id="tagRec">SLOW-MO REC</span></div>
+    <div class="hud"><span class="tag" id="tagJ">No jumper</span><span class="tag" id="tagM">— g</span><span class="tag" id="tagCord">0 bands</span><span class="tag go hide" id="tagGo">Cleared for launch</span><span class="tag rec hide" id="tagRec">Slow motion</span></div>
   </div>
   <div class="controls" id="calControls">
     <button class="btn lav" id="btnHangCord">Hang the cord alone</button>
@@ -169,13 +170,13 @@ canvas{display:block;width:100%;height:auto}
     <span class="hint" id="stageHint">Build a cord, then hang it from the platform hook to measure it.</span>
   </div>
   <div class="controls hide" id="dropControls">
-    <button class="btn peach big" id="btnDrop">▶ OFFICIAL DROP</button>
+    <button class="btn peach big" id="btnDrop">▶ Official drop</button>
     <button class="btn ghost" id="btnReplay" disabled>↺ Replay in slow motion</button>
     <button class="btn ghost hide" id="btnBackCal">← Back to calibration</button>
     <span class="hint" id="dropHint">Jumper on the platform at 3.00 m. One drop counts. Ready?</span>
   </div>
   <div class="scrub hide" id="scrubBox">
-    <span class="lab">SCRUB THE VIDEO</span>
+    <span class="lab">Scrub the video</span>
     <input type="range" id="scrub" min="0" max="1000" value="0">
     <span class="tm" id="scrubT">t = 0.000 s</span>
   </div>
@@ -195,7 +196,7 @@ canvas{display:block;width:100%;height:auto}
   </div>
 
   <div class="card" id="calCard">
-    <h2>3 · Calibration (Phase 1)</h2>
+    <h2>3. Calibration (Phase 1)</h2>
     <div class="note" id="calNote">Hang the cord from the hook and read the tape measure with the zoom lens. Then hang the jumper and read it again. Type both in <b>meters</b> (example: 148 cm = <b>1.48</b>).</div>
     <div class="field"><label>Unstretched length L<sub>o</sub></label><input id="inLo" type="number" step="0.01" placeholder="0.00" disabled><span class="u">m</span></div>
     <div class="field"><label>Stretched length L<sub>s</sub> (jumper hanging)</label><input id="inLs" type="number" step="0.01" placeholder="0.00" disabled><span class="u">m</span></div>
@@ -205,7 +206,7 @@ canvas{display:block;width:100%;height:auto}
   </div>
 
   <div class="card" id="predCard">
-    <h2>4 · Prediction (Phase 2)</h2>
+    <h2>4. Prediction (Phase 2)</h2>
     <div class="note">Platform height <b>3.00 m</b>, g = 9.8 m/s². Do the math on your sheet, then type it here. Your jumper's length (ankles to top of head) is on the tag by the scale.</div>
     <div class="field"><label>Initial energy PE<sub>g</sub> = m × 9.8 × 3.0</label><input id="inPE" type="number" step="0.01" placeholder="0.00" disabled><span class="u">J</span></div>
     <div class="field"><label>Predicted max stretch x (from ½kx² = PE<sub>g</sub>)</label><input id="inX" type="number" step="0.01" placeholder="0.00" disabled><span class="u">m</span></div>
@@ -215,8 +216,8 @@ canvas{display:block;width:100%;height:auto}
   </div>
 
   <div class="card hide" id="readCard">
-    <h2>5 · Read the stop point (Phase 3)</h2>
-    <div class="note">Scrub the slow-motion video to the LOWEST point of the fall. The dashed line marks the top of the jumper's head. Read its height above the floor off the wall tape, to the nearest centimeter.</div>
+    <h2>5. Read the stop point (Phase 3)</h2>
+    <div class="note">Scrub the slow-motion video to the lowest point of the fall. The dashed line marks the top of the jumper's head. Read its height above the floor off the wall tape, to the nearest centimeter.</div>
     <div class="field"><label>Lowest point of the head above the floor</label><input id="inLow" type="number" step="1" placeholder="0" disabled><span class="u">cm</span></div>
     <div style="display:flex;gap:8px"><button class="btn mint" id="btnLow" disabled>✓ Record reading</button><button class="btn ghost sm" id="btnLowHint">Hint</button></div>
     <div id="lowMsg"></div>
@@ -229,7 +230,7 @@ canvas{display:block;width:100%;height:auto}
   </div>
 </section>
 </main>
-<div class="foot">Bungee Safety Challenge · EasyPrep STEM · The simulated cord loses a little energy to heat as it stretches, so the real stop point sits a hair above the math. That is on purpose: it is what rubber does.</div>
+<div class="foot">Bungee Safety Challenge by EasyPrep STEM. The simulated cord loses a little energy to heat as it stretches, so the real stop point sits a hair above the math. That is on purpose: it is what rubber does.</div>
 </div>
 
 <!-- START -->
@@ -256,7 +257,7 @@ canvas{display:block;width:100%;height:auto}
     <p><b>Your completion code</b>: paste it into the box at the top of your lab sheet:</p>
     <div class="code" id="repCode">—</div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
-      <button class="btn mint" id="copyCode">Copy code</button>
+      <button class="btn mint" id="copyCode">Copy completion code</button>
       <button class="btn ghost" id="printRep">Print / save PDF</button>
       <button class="btn ghost" id="closeRep">Back to the lab</button>
       <button class="btn lemon hide" id="playBtn">🎮 Open free play</button>
@@ -368,7 +369,7 @@ function drawRoom(){
   ctx.fillStyle="#EADFCE"; ctx.fillRect(0,floorY-6,W,8);
   // danger zone stripes under the drop line
   ctx.save(); ctx.beginPath(); ctx.rect(anchorX-70,floorY+2,140,H-floorY-2); ctx.clip(); ctx.fillStyle="rgba(255,232,138,.9)"; ctx.fillRect(anchorX-70,floorY+2,140,H); ctx.strokeStyle="#3D3356"; ctx.lineWidth=8; for(let x=anchorX-90;x<anchorX+90;x+=24){ ctx.beginPath(); ctx.moveTo(x,H); ctx.lineTo(x+40,floorY); ctx.stroke(); } ctx.restore();
-  rr(anchorX-38, floorY+28, 76, 16, 8, "rgba(255,255,255,.92)", "#EADFCE"); ctx.fillStyle="#6B5F80"; ctx.font="700 10px Fredoka, sans-serif"; ctx.textAlign="center"; ctx.fillText("DROP ZONE", anchorX, floorY+40);
+  rr(anchorX-38, floorY+28, 76, 16, 8, "rgba(255,255,255,.92)", "#EADFCE"); ctx.fillStyle="#6B5F80"; ctx.font="700 10px Fredoka, sans-serif"; ctx.textAlign="center"; ctx.fillText("Drop zone", anchorX, floorY+40);
   // tower (scaffold) on the right, deck at 3.00 m
   const deckY=anchorY, deckL=anchorX, deckR=W-20;
   ctx.strokeStyle="#8A7FA3"; ctx.lineWidth=7; [deckL+40, deckR-40].forEach(x=>{ ctx.beginPath(); ctx.moveTo(x,deckY+12); ctx.lineTo(x,floorY-4); ctx.stroke(); });
@@ -393,8 +394,8 @@ function drawRoom(){
   // kitchen scale + jumper tag
   const j=jumper(); rr(190,floorY-22,120,26,8,"#fff","#EADFCE"); rr(212,floorY-18,76,16,5,"#3D3356");
   ctx.fillStyle="#9FE6C4"; ctx.font="700 12px Nunito, monospace"; ctx.textAlign="center"; ctx.fillText(j? j.g+" g":"0 g", 250, floorY-6);
-  ctx.fillStyle="#9A8FB0"; ctx.font="700 10px Fredoka, sans-serif"; ctx.fillText("KITCHEN SCALE", 250, floorY-26);
-  if(j){ rr(186,floorY-64,128,30,8,"#FFF4B8","#F0DC8A"); ctx.fillStyle="#6B5F80"; ctx.font="700 11px Fredoka, sans-serif"; ctx.fillText(j.name, 250, floorY-52); ctx.font="600 10.5px Fredoka, sans-serif"; ctx.fillText("length "+Math.round(j.L*100)+" cm · "+fmt(j.g/1000,3)+" kg", 250, floorY-40); }
+  ctx.fillStyle="#9A8FB0"; ctx.font="700 10px Fredoka, sans-serif"; ctx.fillText("Kitchen scale", 250, floorY-26);
+  if(j){ rr(186,floorY-64,128,30,8,"#FFF4B8","#F0DC8A"); ctx.fillStyle="#6B5F80"; ctx.font="700 11px Fredoka, sans-serif"; ctx.fillText(j.name, 250, floorY-52); ctx.font="600 10.5px Fredoka, sans-serif"; ctx.fillText("length "+Math.round(j.L*100)+" cm, "+fmt(j.g/1000,3)+" kg", 250, floorY-40); }
 }
 // tape measure hanging from the anchor, 0 at the hook, cm going down
 function drawTapeMeasure(len){
@@ -402,7 +403,7 @@ function drawTapeMeasure(len){
   rr(tmX-13, top, 26, bot-top, 6, "#FFE88A", "#E8C94A");
   for(let cm=0; cm*PX/100 < bot-top-4; cm+=5){ const y=top+cm*PX/100; const major=cm%50===0, mid=cm%10===0; ctx.strokeStyle= major?"#4A3F5C":(mid?"#8A7FA3":"#B9A86A"); ctx.lineWidth=major?2:1.2; const l=major?12:(mid?8:4); ctx.beginPath(); ctx.moveTo(tmX+11-l,y); ctx.lineTo(tmX+11,y); ctx.stroke(); if(cm%50===0&&cm>0){ ctx.fillStyle="#4A3F5C"; ctx.font="700 9px Fredoka, sans-serif"; ctx.textAlign="right"; ctx.fillText(cm+"", tmX+11-l-2, y+3); } }
   ctx.fillStyle="#6B5F80"; ctx.font="700 9px Fredoka, sans-serif"; ctx.textAlign="center"; ctx.fillText("0", tmX-3, top+10);
-  rr(tmX+18, top+18, 84, 16, 6, "#fff","#EADFCE"); ctx.fillStyle="#6B5F80"; ctx.font="700 9.5px Fredoka, sans-serif"; ctx.textAlign="center"; ctx.fillText("TAPE MEASURE", tmX+60, top+30);
+  rr(tmX+18, top+18, 84, 16, 6, "#fff","#EADFCE"); ctx.fillStyle="#6B5F80"; ctx.font="700 9.5px Fredoka, sans-serif"; ctx.textAlign="center"; ctx.fillText("Tape measure", tmX+60, top+30);
 }
 // 4x lens showing a scale around value cmC. mode "wall": cm up from the floor; mode "tm": cm down from the hook
 function drawLens(cmC, mode, label){
@@ -423,7 +424,7 @@ function drawLens(cmC, mode, label){
   // title strip with a magnifying glass
   rr(x,y,w,28,18,"#F3EEF9"); ctx.fillStyle="#F3EEF9"; ctx.fillRect(x+3,y+14,w-6,14);
   ctx.strokeStyle="#6B5F80"; ctx.lineWidth=2.5; ctx.beginPath(); ctx.arc(x+18,y+13,6,0,Math.PI*2); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x+22.5,y+17.5); ctx.lineTo(x+28,y+23); ctx.stroke();
-  ctx.fillStyle="#6B5F80"; ctx.font="700 12px Fredoka, sans-serif"; ctx.textAlign="left"; ctx.fillText("ZOOM 4×  ·  "+(mode==="tm"?"tape measure, cm from the hook":"wall tape, cm above the floor"), x+36, y+18);
+  ctx.fillStyle="#6B5F80"; ctx.font="700 12px Fredoka, sans-serif"; ctx.textAlign="left"; ctx.fillText("Zoom 4×, "+(mode==="tm"?"tape measure, cm from the hook":"wall tape, cm above the floor"), x+36, y+18);
   ctx.fillStyle="#E0556C"; ctx.font="700 13px Fredoka, sans-serif"; ctx.fillText("← "+label, x+164, mode==="tm"? yc+20 : yc-10);
 }
 // the rubber band chain from the anchor down `len` metres (len >= L0). Each band is an ellipse scaled uniformly.
@@ -488,17 +489,17 @@ function jumperPose(t){
 function hookeLine(){
   if(hookeSay) return hookeSay;
   if(freeplay) return "Free play! Change the jumper or the cord and drop as many times as you like.";
-  if(finished) return "Report filed. Click Finish for your code, or open free play.";
+  if(finished) return "Report filed. Click Get my completion code, or open free play.";
   if(!jumperId) return "Hi! I'm Robert Hooke. Pick a jumper, then chain some rubber bands into a cord.";
   if(!nBands()) return "Now build the cord: add long and short bands with the + buttons.";
   if(view==="cal"){
-    if(!cal.done){ if(hang==="none") return "Hang the cord ALONE from the hook and read its length on the tape measure."; if(hang==="cord") return "That is L₀. Read where the bottom loop sits, then hang the jumper on it."; return "Stretched! Read Lₛ, then k = m g over the stretch. My law, by the way."; }
-    if(!pred.done) return "Calibrated! Now PREDICT on your sheet: PE_g, the stretch x, and the gap to the floor.";
+    if(!cal.done){ if(hang==="none") return "Hang the cord alone from the hook and read its length on the tape measure."; if(hang==="cord") return "That is L₀. Read where the bottom loop sits, then hang the jumper on it."; return "Stretched! Read Lₛ, then k = m g over the stretch. My law, by the way."; }
+    if(!pred.done) return "Calibrated! Now predict on your sheet: the energy, the stretch, and the gap to the floor.";
     if(!pred.cleared) return "Your math says this cord is not safe yet. Change the bands and calibrate again.";
     return "Cleared for launch! Head to the platform when you are ready.";
   }
   if(anim.on) return "Filming in slow motion. Watch the energy bars swap!";
-  if(drop && lowRead==null) return "Scrub to the LOWEST point and read the head's height on the wall tape.";
+  if(drop && lowRead==null) return "Scrub to the lowest point and read the head's height on the wall tape.";
   if(drop) return drop.crash? "Ouch. The cord was too long. Your report still counts: write up what went wrong." : "Stopped! Compare the real stop point with your prediction.";
   return "One official drop. Predict first, jump second. That is what real engineers do.";
 }
@@ -570,7 +571,7 @@ function draw(t, opts={}){
       } else { drawCord(p.s - (drop.Lj - 0) + 0, 0); /* cord from hook to ankles: length = s - Lj */ }
       drawJumper(p.cx,p.cy,p.ang,j);
       if(opts.guide){ const hy=yOf(p.headH); ctx.setLineDash([8,6]); ctx.strokeStyle="#E0556C"; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(tapeX-30, hy); ctx.lineTo(anchorX+40, hy); ctx.stroke(); ctx.setLineDash([]); ctx.fillStyle="#E0556C"; ctx.font="700 12px Fredoka, sans-serif"; ctx.textAlign="left"; ctx.fillText("top of head", anchorX+44, hy+4); drawLens(Math.max(0,p.headH*100), "wall", "head"); }
-      if(drop.crash && t>=drop.tBottom-0.02){ ctx.fillStyle="#E0556C"; ctx.font="800 26px Fredoka, sans-serif"; ctx.textAlign="center"; ctx.fillText("BONK!", anchorX, floorY-j.L*PX-30); ctx.strokeStyle="#F09A6B"; ctx.lineWidth=3; for(let i=0;i<6;i++){ const a=Math.PI+i*Math.PI/5; ctx.beginPath(); ctx.moveTo(anchorX+Math.cos(a)*20, floorY-4+Math.sin(a)*6); ctx.lineTo(anchorX+Math.cos(a)*44, floorY-4+Math.sin(a)*16); ctx.stroke(); } }
+      if(drop.crash && t>=drop.tBottom-0.02){ ctx.fillStyle="#E0556C"; ctx.font="800 26px Fredoka, sans-serif"; ctx.textAlign="center"; ctx.fillText("Bonk!", anchorX, floorY-j.L*PX-30); ctx.strokeStyle="#F09A6B"; ctx.lineWidth=3; for(let i=0;i<6;i++){ const a=Math.PI+i*Math.PI/5; ctx.beginPath(); ctx.moveTo(anchorX+Math.cos(a)*20, floorY-4+Math.sin(a)*6); ctx.lineTo(anchorX+Math.cos(a)*44, floorY-4+Math.sin(a)*16); ctx.stroke(); } }
     }
     drawHooke(hookeLine(), t);
     rr(W-150, floorY+12, 136, 26, 8, "rgba(255,255,255,.9)", "#EADFCE"); ctx.fillStyle="#6B5F80"; ctx.font="700 13px Nunito, monospace"; ctx.textAlign="center"; ctx.fillText("t = "+fmt(t||0,3)+" s", W-82, floorY+30);
@@ -596,7 +597,7 @@ $("btnCal").onclick=()=>{
   const fixm = v => v>5 ? v/100 : v;    // typed centimetres
   const okLo = !isNaN(Lo) && Math.abs(fixm(Lo)-tLo)<=0.0101, okLs = !isNaN(Ls) && Math.abs(fixm(Ls)-tLs)<=0.0101;
   let msg=[];
-  if(!okLo) msg.push(isNaN(Lo)?"Type L<sub>o</sub> (hang the cord alone and read the lens).":"L<sub>o</sub> is off. Hang the cord ALONE and read the tape at the bottom loop.");
+  if(!okLo) msg.push(isNaN(Lo)?"Type L<sub>o</sub> (hang the cord alone and read the lens).":"L<sub>o</sub> is off. Hang the cord alone and read the tape at the bottom loop.");
   if(!okLs) msg.push(isNaN(Ls)?"Type L<sub>s</sub> (hang the jumper and read the lens).":"L<sub>s</sub> is off. With the jumper hanging, read the tape at the ankles.");
   if(okLo&&okLs){ const xs=fixm(Ls)-fixm(Lo); const kExp = m*G/xs; const okK = !isNaN(k) && Math.abs(k-kExp)<=Math.max(0.05*kExp,0.05); if(!okK){ msg.push(isNaN(k)?"Now compute k = m g / x with x = L<sub>s</sub> − L<sub>o</sub> = "+fmt(xs,2)+" m.":"k is off. Use m in <b>kilograms</b> ("+fmt(m,3)+" kg), g = 9.8, and x = L<sub>s</sub> − L<sub>o</sub> = "+fmt(xs,2)+" m. Expect something near "+Math.round(kExp)+" N/m."); } else { cal={Lo:fixm(Lo),Ls:fixm(Ls),k:k,done:true}; } }
   if(cal.done){ hookeSay=null; $("calMsg").innerHTML='<div class="ok">Calibrated! L<sub>o</sub> = '+fmt(cal.Lo,2)+' m, L<sub>s</sub> = '+fmt(cal.Ls,2)+' m, x = '+fmt(cal.Ls-cal.Lo,2)+' m, k = '+fmt(cal.k,1)+' N/m. Write them on your sheet, then predict.</div>'; ["inLo","inLs","inK"].forEach(i=>$(i).disabled=true); $("btnCal").disabled=true; $("predCard").classList.remove("locked"); ["inPE","inX","inGap"].forEach(i=>$(i).disabled=false); $("btnPred").disabled=false; }
@@ -613,20 +614,20 @@ $("btnPred").onclick=()=>{
   const okPE=!isNaN(PE)&&Math.abs(PE-PEexp)<=0.03*PEexp, okX=!isNaN(x)&&Math.abs(x-xExp)<=0.03*xExp, okG=!isNaN(gap)&&Math.abs(gap-gapExp)<=2.5;
   let msg=[];
   if(!okPE) msg.push("PE<sub>g</sub> is off. PE<sub>g</sub> = m × 9.8 × 3.0 with m in kilograms ("+fmt(m,3)+" kg).");
-  if(!okX) msg.push("x is off. Set ½ k x² = PE<sub>g</sub> with YOUR k = "+fmt(cal.k,1)+" N/m, so x = √(2 PE<sub>g</sub> / k).");
+  if(!okX) msg.push("x is off. Set ½ k x² = PE<sub>g</sub> with your k = "+fmt(cal.k,1)+" N/m, so x = √(2 PE<sub>g</sub> / k).");
   if(!okG) msg.push("The gap is off. Gap = 3.00 − (L<sub>o</sub> + x + jumper length) = 3.00 − ("+fmt(cal.Lo,2)+" + x + "+fmt(Lj,2)+"), in centimeters.");
   if(msg.length){ hookeSay="The prediction does not balance yet. Check units: kg, meters, joules."; $("predMsg").innerHTML='<div class="bad">'+msg.join("<br>")+'</div>'; draw(0); return; }
   pred={PE,x,gap,done:true,cleared:(gap>=0 && gap<=5)};
   hookeSay=null;
-  if(pred.cleared){ $("predMsg").innerHTML='<div class="ok">Prediction checks out: x = '+fmt(x,2)+' m, head stops about <b>'+Math.round(gap)+' cm</b> above the floor. <b>CLEARED FOR LAUNCH.</b> Tip: real rubber stops a little higher than the math, so a small predicted gap is the safe bet.</div>'; $("tagGo").classList.remove("hide"); $("stageHint").textContent="Cleared. Take the jumper up to the platform."; $("calControls").insertAdjacentHTML("beforeend",'<button class="btn peach" id="btnToPlatform">Go to the platform →</button>'); $("btnToPlatform").onclick=toDropView; }
-  else { const over = gap<0; $("predMsg").innerHTML='<div class="warn">Math checks out, but this cord is <b>not safe</b>: your prediction says the head '+(over?'hits the floor by about '+Math.abs(Math.round(gap))+' cm':'stops about '+Math.round(gap)+' cm up, outside the 5 cm window')+'. '+(over?'Take bands OFF':'Add bands')+' (a short band is a fine adjustment), then calibrate the new cord.</div>'; $("stageHint").textContent="Not cleared. Change the cord and calibrate again."; }
+  if(pred.cleared){ $("predMsg").innerHTML='<div class="ok">Prediction checks out: x = '+fmt(x,2)+' m, head stops about <b>'+Math.round(gap)+' cm</b> above the floor. <b>Cleared for launch.</b> Tip: real rubber stops a little higher than the math, so a small predicted gap is the safe bet.</div>'; $("tagGo").classList.remove("hide"); $("stageHint").textContent="Cleared. Take the jumper up to the platform."; $("calControls").insertAdjacentHTML("beforeend",'<button class="btn peach" id="btnToPlatform">Go to the platform →</button>'); $("btnToPlatform").onclick=toDropView; }
+  else { const over = gap<0; $("predMsg").innerHTML='<div class="warn">Math checks out, but this cord is <b>not safe</b>: your prediction says the head '+(over?'hits the floor by about '+Math.abs(Math.round(gap))+' cm':'stops about '+Math.round(gap)+' cm up, outside the 5 cm window')+'. '+(over?'Take bands off':'Add bands')+' (a short band is a fine adjustment), then calibrate the new cord.</div>'; $("stageHint").textContent="Not cleared. Change the cord and calibrate again."; }
   ["inPE","inX","inGap"].forEach(i=>$(i).disabled=true); $("btnPred").disabled=true;
   draw(0); renderSteps(); renderLedger(); save();
 };
 $("btnPredHint").onclick=()=>{ $("predMsg").innerHTML='<div class="note">Hint: PE<sub>g</sub> = m g h with h = 3.0 m. At the bottom all of it is elastic: ½ k x² = PE<sub>g</sub>, so x = √(2 PE<sub>g</sub> ÷ k). The head stops at 3.00 − L<sub>o</sub> − x − (jumper length). No scale? Notice m cancels: x = √(2 h x<sub>cal</sub>).</div>'; };
 
 /* ---------- views ---------- */
-function toDropView(){ view="drop"; hang="none"; $("calControls").classList.add("hide"); $("dropControls").classList.remove("hide"); $("btnBackCal").classList.toggle("hide", !!drop && !freeplay); $("btnDrop").disabled = !(pred.cleared || freeplay) || (!!drop && !freeplay); $("dropHint").textContent = freeplay ? "Free play: drop as often as you like." : "Jumper on the platform at 3.00 m. ONE drop counts. Ready?"; draw(0); save(); }
+function toDropView(){ view="drop"; hang="none"; $("calControls").classList.add("hide"); $("dropControls").classList.remove("hide"); $("btnBackCal").classList.toggle("hide", !!drop && !freeplay); $("btnDrop").disabled = !(pred.cleared || freeplay) || (!!drop && !freeplay); $("dropHint").textContent = freeplay ? "Free play: drop as often as you like." : "Jumper on the platform at 3.00 m. One drop counts. Ready?"; draw(0); save(); }
 function toCalView(){ if(drop && !freeplay) return; view="cal"; $("calControls").classList.remove("hide"); $("dropControls").classList.add("hide"); $("scrubBox").classList.add("hide"); const b=$("btnToPlatform"); if(b && !pred.cleared) b.remove(); draw(0); save(); }
 $("btnBackCal").onclick=toCalView;
 
@@ -661,8 +662,8 @@ $("btnLow").onclick=()=>{
   if(v<=3.2 && String($("inLow").value).includes(".")) v=v*100;   // typed meters
   const tru=drop.lowTrue*100;
   if(drop.crash){ if(v<=1){ accept(0);} else { $("lowMsg").innerHTML='<div class="bad">Look again at the end of the video.</div>'; } return; }
-  if(Math.abs(v-tru)<=1.01) accept(Math.round(v)); else { const hi=v>tru; hookeSay='Not quite. You read '+(hi?'too HIGH':'too LOW')+'. Find the frame where the jumper stops falling.'; draw(scrubT,{guide:true}); $("lowMsg").innerHTML='<div class="bad">That is not the lowest point. Scrub more carefully: you read '+(hi?'too high':'too low')+'. Use the dashed line at the TOP of the head.</div>'; }
-  function accept(cm){ lowRead=cm; hookeSay=null; finished=true; $("inLow").disabled=true; $("btnLow").disabled=true; const gap=cm, inWin=!drop.crash&&gap<=5; $("lowMsg").innerHTML= drop.crash? '<div class="bad">Recorded: the head hit the floor. Survived: NO. Your prediction said '+Math.round(pred.gap)+' cm. Write the audit on your sheet.</div>' : '<div class="'+(inWin?'ok':'warn')+'">Recorded: lowest point '+cm+' cm above the floor. Survived: YES. '+(inWin?'Inside the 5 cm window!':'Outside the 5 cm window (too high).')+' Prediction was '+Math.round(pred.gap)+' cm, so your accuracy is '+Math.abs(cm-Math.round(pred.gap))+' cm.</div>'; $("finishBtn").disabled=false; $("dropHint").textContent="Report ready. Click Finish for your code."; draw(scrubT,{guide:true}); renderSteps(); renderLedger(); save(); }
+  if(Math.abs(v-tru)<=1.01) accept(Math.round(v)); else { const hi=v>tru; hookeSay='Not quite. You read '+(hi?'too high':'too low')+'. Find the frame where the jumper stops falling.'; draw(scrubT,{guide:true}); $("lowMsg").innerHTML='<div class="bad">That is not the lowest point. Scrub more carefully: you read '+(hi?'too high':'too low')+'. Use the dashed line at the top of the head.</div>'; }
+  function accept(cm){ lowRead=cm; hookeSay=null; finished=true; $("inLow").disabled=true; $("btnLow").disabled=true; const gap=cm, inWin=!drop.crash&&gap<=5; $("lowMsg").innerHTML= drop.crash? '<div class="bad">Recorded: the head hit the floor. Survived: no. Your prediction said '+Math.round(pred.gap)+' cm. Write the audit on your sheet.</div>' : '<div class="'+(inWin?'ok':'warn')+'">Recorded: lowest point '+cm+' cm above the floor. Survived: yes. '+(inWin?'Inside the 5 cm window!':'Outside the 5 cm window (too high).')+' Prediction was '+Math.round(pred.gap)+' cm, so your accuracy is '+Math.abs(cm-Math.round(pred.gap))+' cm.</div>'; $("finishBtn").disabled=false; $("dropHint").textContent="Report ready. Click Get my completion code."; draw(scrubT,{guide:true}); renderSteps(); renderLedger(); save(); }
 };
 $("btnLowHint").onclick=()=>{ $("lowMsg").innerHTML='<div class="note">Hint: move the slider slowly until the jumper stops going down and starts coming back up. That frame is the lowest point. Read the wall tape where the dashed line touches it, in centimeters above the floor. Arrow keys nudge the slider.</div>'; };
 
@@ -670,7 +671,7 @@ $("btnLowHint").onclick=()=>{ $("lowMsg").innerHTML='<div class="note">Hint: mov
 function jumperSVG(j){ return '<svg viewBox="0 0 44 56"><rect x="14" y="20" width="16" height="18" rx="5" fill="'+j.col+'" stroke="'+j.acc+'" stroke-width="2"/><rect x="5" y="22" width="8" height="14" rx="3" fill="'+j.col+'" stroke="'+j.acc+'" stroke-width="2"/><rect x="31" y="22" width="8" height="14" rx="3" fill="'+j.col+'" stroke="'+j.acc+'" stroke-width="2"/><rect x="15" y="38" width="6" height="12" fill="'+j.acc+'"/><rect x="23" y="38" width="6" height="12" fill="'+j.acc+'"/><circle cx="22" cy="12" r="9" fill="#FFD9C2"/><circle cx="19" cy="11" r="1.3" fill="#3D3356"/><circle cx="25" cy="11" r="1.3" fill="#3D3356"/><path d="M19 15q3 3 6 0" stroke="#3D3356" stroke-width="1.3" fill="none"/><path d="M13 12a9 9 0 0 1 18 0z" fill="'+j.acc+'"/></svg>'; }
 function refreshShelf(){
   const lock = calLocked || !!drop;
-  $("shelf").innerHTML = JUMPERS.map(j=>'<div class="jump'+(j.id===jumperId?' active':'')+(lock?' lockedj':'')+'" data-id="'+j.id+'">'+jumperSVG(j)+'<div class="nm">'+j.name+'</div><div class="fm">'+j.g+' g · '+Math.round(j.L*100)+' cm</div></div>').join("");
+  $("shelf").innerHTML = JUMPERS.map(j=>'<div class="jump'+(j.id===jumperId?' active':'')+(lock?' lockedj':'')+'" data-id="'+j.id+'">'+jumperSVG(j)+'<div class="nm">'+j.name+'</div><div class="fm">'+j.g+' g, '+Math.round(j.L*100)+' cm</div></div>').join("");
   [...$("shelf").children].forEach(el=>el.onclick=()=>{ if(jumperId===el.dataset.id) return; jumperId=el.dataset.id; const j=jumper(); $("tagJ").textContent=j.name; $("tagM").textContent=j.g+" g = "+fmt(j.g/1000,3)+" kg"; $("jumpNote").innerHTML="<b>"+j.name+"</b>: mass <b>"+j.g+" g</b> = <b>"+fmt(j.g/1000,3)+" kg</b>, length <b>"+Math.round(j.L*100)+" cm</b> from ankles to the top of the head. Write both on your sheet."; if(cal.done||hang!=="none") resetCal("New jumper, so the calibration starts over."); hookeSay=null; refreshShelf(); renderSteps(); draw(0); save(); });
   $("lCount").textContent=nLong; $("sCount").textContent=nShort; $("tagCord").textContent=nBands()+" band"+(nBands()===1?"":"s");
   ["lMinus","lPlus","sMinus","sPlus"].forEach(i=>$(i).disabled = !!drop && !freeplay);
@@ -680,12 +681,12 @@ function changeBands(dl,ds){ nLong=Math.max(0,Math.min(26,nLong+dl)); nShort=Mat
 $("lMinus").onclick=()=>changeBands(-1,0); $("lPlus").onclick=()=>changeBands(1,0); $("sMinus").onclick=()=>changeBands(0,-1); $("sPlus").onclick=()=>changeBands(0,1);
 function renderSteps(){
   const items=[
-    ["Pick a jumper","Mass and length go on your sheet.", !!jumperId],
-    ["Build the cord","Chain long and short bands.", nBands()>0],
-    ["Calibrate","Hang it, read L₀ and Lₛ, compute k.", cal.done],
-    ["Predict","PE_g, stretch x, and the gap to the floor.", pred.done && pred.cleared],
+    ["Pick a jumper","Write the mass in kilograms and the length in meters on your sheet.", !!jumperId],
+    ["Build the cord","Chain long and short rubber bands together.", nBands()>0],
+    ["Calibrate","Hang the cord and read its length, L₀. Hang the jumper on it and read the stretched length, Lₛ. Then calculate k.", cal.done],
+    ["Predict","Calculate the gravitational potential energy, the stretch and the gap to the floor before you drop.", pred.done && pred.cleared],
     ["Official drop","One drop from 3.00 m, filmed in slow motion.", !!drop],
-    ["Read the stop point","Lowest point of the head on the wall tape.", lowRead!=null],
+    ["Read the stop point","Read the lowest point of the head on the wall tape.", lowRead!=null],
   ];
   let nowIdx=items.findIndex(i=>!i[2]);
   $("steps").innerHTML=items.map((it,i)=>'<div class="step'+(it[2]?' done':(i===nowIdx?' now':''))+'"><div class="n">'+(it[2]?'✓':i+1)+'</div><div class="t"><b>'+it[0]+'</b>'+it[1].replace("PE_g","PE<sub>g</sub>")+'</div></div>').join("");
@@ -704,7 +705,7 @@ function renderLedger(){
     ["Predicted x", pred.done? fmt(pred.x,2)+" m" : hid],
     ["Predicted gap", pred.done? Math.round(pred.gap)+" cm" : hid],
     ["Actual lowest point", lowRead!=null? lowRead+" cm" : hid],
-    ["Survived?", lowRead!=null? (drop.crash?"NO":"YES"+(lowRead<=5?" · in window":" · too high")) : hid],
+    ["Survived?", lowRead!=null? (drop.crash?"NO":"YES"+(lowRead<=5?", in window":", too high")) : hid],
     ["Accuracy", lowRead!=null&&pred.done? Math.abs(lowRead-Math.round(pred.gap))+" cm" : hid],
   ];
   $("ledger").innerHTML=rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>').join("");
@@ -720,15 +721,15 @@ function makeCode(){
 $("finishBtn").onclick=()=>{
   if(lowRead==null) return; const j=jumper();
   const inWin=!drop.crash&&lowRead<=5;
-  $("repWho").innerHTML="<b>"+studentName+"</b> · platform 3.00 m · g = 9.8 m/s² · "+new Date().toLocaleDateString();
+  $("repWho").innerHTML="<b>"+studentName+"</b>, platform 3.00 m, g = 9.8 m/s², "+new Date().toLocaleDateString();
   $("repBody").innerHTML='<div class="verdict '+(drop.crash?'crash':(inWin?'good':'meh'))+'">'+(drop.crash?'💥 The jumper hit the floor. Survived: NO':(inWin?'✅ Survived, '+lowRead+' cm above the floor: inside the 5 cm window':'🟡 Survived, '+lowRead+' cm above the floor: safe, but outside the 5 cm window'))+'</div>'+
-    '<table><tr><th>Phase 1 · Calibration</th><th></th></tr><tr><td>Jumper</td><td>'+j.name+'</td></tr><tr><td>Mass m</td><td>'+fmt(j.g/1000,3)+' kg</td></tr><tr><td>Jumper length (ankles to head)</td><td>'+fmt(j.L,2)+' m</td></tr><tr><td>Cord</td><td>'+nLong+' long + '+nShort+' short bands</td></tr><tr><td>L<sub>o</sub></td><td>'+fmt(cal.Lo,2)+' m</td></tr><tr><td>L<sub>s</sub></td><td>'+fmt(cal.Ls,2)+' m</td></tr><tr><td>Stretch x<sub>cal</sub> = L<sub>s</sub> − L<sub>o</sub></td><td>'+fmt(cal.Ls-cal.Lo,2)+' m</td></tr><tr><td>Spring constant k</td><td>'+fmt(cal.k,1)+' N/m</td></tr>'+
-    '<tr><th>Phase 2 · Prediction</th><th></th></tr><tr><td>PE<sub>g</sub> = m g (3.0 m)</td><td>'+fmt(pred.PE,2)+' J</td></tr><tr><td>Predicted max stretch x</td><td>'+fmt(pred.x,2)+' m</td></tr><tr><td>Predicted gap to the floor</td><td>'+Math.round(pred.gap)+' cm</td></tr>'+
-    '<tr><th>Phase 3 · The test</th><th></th></tr><tr><td>Actual lowest point (head)</td><td>'+lowRead+' cm</td></tr><tr><td>Survived?</td><td>'+(drop.crash?'NO':'YES')+'</td></tr><tr><td>Accuracy (predicted − actual)</td><td>'+Math.abs(lowRead-Math.round(pred.gap))+' cm</td></tr></table>'+
-    '<p>Copy these onto your lab sheet. Phase 4 (negative work, the energy leak, and the factor of safety) is YOUR audit to write.</p>';
+    '<table><tr><th>Phase 1: Calibration</th><th></th></tr><tr><td>Jumper</td><td>'+j.name+'</td></tr><tr><td>Mass m</td><td>'+fmt(j.g/1000,3)+' kg</td></tr><tr><td>Jumper length (ankles to head)</td><td>'+fmt(j.L,2)+' m</td></tr><tr><td>Cord</td><td>'+nLong+' long + '+nShort+' short bands</td></tr><tr><td>L<sub>o</sub></td><td>'+fmt(cal.Lo,2)+' m</td></tr><tr><td>L<sub>s</sub></td><td>'+fmt(cal.Ls,2)+' m</td></tr><tr><td>Stretch x<sub>cal</sub> = L<sub>s</sub> − L<sub>o</sub></td><td>'+fmt(cal.Ls-cal.Lo,2)+' m</td></tr><tr><td>Spring constant k</td><td>'+fmt(cal.k,1)+' N/m</td></tr>'+
+    '<tr><th>Phase 2: Prediction</th><th></th></tr><tr><td>PE<sub>g</sub> = m g (3.0 m)</td><td>'+fmt(pred.PE,2)+' J</td></tr><tr><td>Predicted max stretch x</td><td>'+fmt(pred.x,2)+' m</td></tr><tr><td>Predicted gap to the floor</td><td>'+Math.round(pred.gap)+' cm</td></tr>'+
+    '<tr><th>Phase 3: The test</th><th></th></tr><tr><td>Actual lowest point (head)</td><td>'+lowRead+' cm</td></tr><tr><td>Survived?</td><td>'+(drop.crash?'NO':'YES')+'</td></tr><tr><td>Accuracy (predicted − actual)</td><td>'+Math.abs(lowRead-Math.round(pred.gap))+' cm</td></tr></table>'+
+    '<p>Copy these onto your lab sheet. Phase 4 (negative work, the energy leak, and the factor of safety) is your audit to write.</p>';
   $("repCode").textContent=makeCode(); $("playBtn").classList.remove("hide"); $("ovReport").classList.add("on"); save();
 };
-$("copyCode").onclick=()=>{ const c=$("repCode").textContent; (navigator.clipboard?navigator.clipboard.writeText(c):Promise.reject()).then(()=>{$("copyCode").textContent="Copied ✓"; setTimeout(()=>$("copyCode").textContent="Copy code",1500);}).catch(()=>{ const r=document.createRange(); r.selectNodeContents($("repCode")); const s=getSelection(); s.removeAllRanges(); s.addRange(r); }); };
+$("copyCode").onclick=()=>{ const c=$("repCode").textContent; (navigator.clipboard?navigator.clipboard.writeText(c):Promise.reject()).then(()=>{$("copyCode").textContent="Copied ✓"; setTimeout(()=>$("copyCode").textContent="Copy completion code",1500);}).catch(()=>{ const r=document.createRange(); r.selectNodeContents($("repCode")); const s=getSelection(); s.removeAllRanges(); s.addRange(r); }); };
 $("printRep").onclick=()=>window.print();
 $("closeRep").onclick=()=>$("ovReport").classList.remove("on");
 $("playBtn").onclick=()=>{ freeplay=true; $("ovReport").classList.remove("on"); $("lvlPill").textContent="Free play"; $("jumpCard").classList.remove("locked"); $("buildCard").classList.remove("locked"); $("readCard").classList.add("hide"); $("calCard").classList.add("locked"); $("predCard").classList.add("locked"); $("tagGo").classList.add("hide"); drop=null; view="drop"; $("calControls").classList.add("hide"); $("dropControls").classList.remove("hide"); $("btnDrop").textContent="▶ Drop (free play)"; $("btnDrop").disabled=false; $("btnBackCal").classList.add("hide"); $("scrubBox").classList.add("hide"); $("dropHint").textContent="Free play: change the jumper or the bands and drop. Watch the energy bars."; refreshShelf(); draw(0); save(); };
@@ -743,15 +744,161 @@ function begin(resume){
     if(cal.done){ $("inLo").value=fmt(cal.Lo,2); $("inLs").value=fmt(cal.Ls,2); $("inK").value=fmt(cal.k,1); $("predCard").classList.remove("locked"); if(!pred.done){ ["inPE","inX","inGap"].forEach(i=>$(i).disabled=false); $("btnPred").disabled=false; } }
     if(pred.done){ $("inPE").value=fmt(pred.PE,2); $("inX").value=fmt(pred.x,2); $("inGap").value=Math.round(pred.gap); if(pred.cleared){ $("tagGo").classList.remove("hide"); if(!drop){ $("calControls").insertAdjacentHTML("beforeend",'<button class="btn peach" id="btnToPlatform">Go to the platform →</button>'); $("btnToPlatform").onclick=toDropView; } } }
     if(freeplay){ $("playBtn").click(); return; }
-    if(drop){ view="drop"; $("calControls").classList.add("hide"); $("dropControls").classList.remove("hide"); $("btnDrop").disabled=true; $("jumpCard").classList.add("locked"); $("buildCard").classList.add("locked"); onRecorded(); if(lowRead!=null){ $("inLow").value=lowRead; $("inLow").disabled=true; $("btnLow").disabled=true; $("finishBtn").disabled=false; $("playBtn").classList.remove("hide"); $("dropHint").textContent="Report ready. Click Finish for your code."; } }
+    if(drop){ view="drop"; $("calControls").classList.add("hide"); $("dropControls").classList.remove("hide"); $("btnDrop").disabled=true; $("jumpCard").classList.add("locked"); $("buildCard").classList.add("locked"); onRecorded(); if(lowRead!=null){ $("inLow").value=lowRead; $("inLow").disabled=true; $("btnLow").disabled=true; $("finishBtn").disabled=false; $("playBtn").classList.remove("hide"); $("dropHint").textContent="Report ready. Click Get my completion code."; } }
     else if(view==="drop") toDropView();
   }
   draw(0); save();
 }
-$("btnStart").onclick=()=>{ const n=$("inName").value.trim(); if(n.split(/\s+/).length<2){ $("startErr").textContent="Please type your first AND last name."; $("startErr").style.color="#C23B52"; return; } studentName=n; begin(false); };
+$("btnStart").onclick=()=>{ const n=$("inName").value.trim(); if(n.split(/\s+/).length<2){ $("startErr").textContent="Please type your first and last name."; $("startErr").style.color="#C23B52"; return; } studentName=n; begin(false); };
 $("btnResume").onclick=()=>{ const d=load(); if(!d) return; ({studentName,jumperId,nLong,nShort,cal,pred,view,drop,lowRead,finished,freeplay,calLocked}=d); hang="none"; begin(true); };
 $("btnWipe").onclick=()=>{ localStorage.removeItem("bungeeLab"); $("btnResume").classList.add("hide"); $("btnWipe").classList.add("hide"); $("inName").value=""; };
 (function init(){ const d=load(); if(d&&d.studentName){ $("btnResume").classList.remove("hide"); $("btnWipe").classList.remove("hide"); $("inName").value=d.studentName; $("btnResume").textContent="Continue as "+d.studentName; } refreshShelf(); renderSteps(); renderLedger(); $("predCard").classList.add("locked"); draw(0); })();
+</script>
+<style id="win-css">
+/* ---------- win moment ---------- */
+#winfx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:80}
+.winwash{position:fixed;inset:0;pointer-events:none;z-index:78;opacity:0;background:radial-gradient(60% 55% at 50% 42%,rgba(255,203,61,.55),transparent 70%),linear-gradient(115deg,rgba(47,85,200,.75),rgba(94,199,154,.7) 45%,rgba(255,203,61,.7) 75%,rgba(226,83,58,.6))}
+.winwash.go{animation:winwash 1.15s ease-out}
+.winwash.big{animation:winwash 1.9s ease-out}
+@keyframes winwash{0%{opacity:0}14%{opacity:1}100%{opacity:0}}
+.stage.winlit{animation:winlit 1.3s ease-out}
+@keyframes winlit{0%{box-shadow:0 6px 0 var(--line),0 0 0 0 rgba(94,240,190,.95)}18%{box-shadow:0 6px 0 var(--line),0 0 0 7px rgba(94,240,190,.95),0 0 60px 16px rgba(255,203,61,.8)}100%{box-shadow:0 6px 0 var(--line),0 0 0 30px rgba(94,240,190,0),0 0 0 0 rgba(255,203,61,0)}}
+.stage .winsweep{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:inherit;z-index:5}
+.stage .winsweep:before{content:"";position:absolute;top:-30%;bottom:-30%;width:46%;left:-60%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),rgba(255,240,190,.85),rgba(142,240,198,.7),transparent)}
+.stage .winsweep.go:before{animation:winsweep .85s cubic-bezier(.3,.1,.3,1)}
+@keyframes winsweep{to{left:125%}}
+.winstrip{display:flex;align-items:center;gap:12px;border-radius:16px;padding:12px 14px;margin-top:10px;color:#fff;font-weight:700;font-size:21px;line-height:1.1;background:linear-gradient(100deg,#1F8F6B,#2FBF8A 45%,#27A37A);background-size:220% 100%;box-shadow:0 5px 0 #17694F;overflow:hidden;position:relative;scroll-margin:14px}
+.winstrip svg{flex:0 0 40px;width:40px;height:40px}
+.winstrip circle{fill:rgba(255,255,255,.2);stroke:#fff;stroke-width:4;stroke-dasharray:145}
+.winstrip path{fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:46}
+.winstrip.go{animation:winpop .62s cubic-bezier(.2,1.7,.4,1),winbg .9s ease-out}
+.winstrip.go:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#1B2440 0,#2F55C8 30%,#5BC0EB 48%,#FFE88A 62%,transparent 80%);background-size:300% 100%;animation:winswitch .75s ease-out forwards}
+.winstrip.go circle{animation:windraw .5s .08s ease-out backwards}.winstrip.go path{animation:windraw2 .34s .32s ease-out backwards}
+.winstrip>*{position:relative;z-index:1}
+@keyframes winpop{0%{transform:scale(.86)}100%{transform:none}}
+@keyframes winbg{0%{background-position:100% 0}100%{background-position:0 0}}
+@keyframes winswitch{0%{background-position:0 0;opacity:1}100%{background-position:-160% 0;opacity:0}}
+@keyframes windraw{from{stroke-dashoffset:145}}@keyframes windraw2{from{stroke-dashoffset:46}}
+.winstrip.part{background:linear-gradient(100deg,#2F55C8,#3E7BE8 45%,#2FBF8A);box-shadow:0 5px 0 #21418F}
+.winstrip.end{background:linear-gradient(100deg,#C5432B,#F09A3B 40%,#F3B62F 70%,#2FBF8A);box-shadow:0 5px 0 #9A3522}
+.winpips{display:flex;gap:5px;margin-left:auto}.winpips i{width:20px;height:9px;border-radius:9px;background:rgba(255,255,255,.32)}.winpips i.on{background:#FFE88A;box-shadow:0 0 10px #FFE88A}
+.winnext{display:block;width:100%;margin-top:10px;border:0;border-radius:16px;padding:14px 16px;font:inherit;font-weight:700;font-size:17px;color:#fff;cursor:pointer;background:linear-gradient(100deg,#2F55C8,#7A5BE0,#E2533A,#F09A3B,#2F55C8);background-size:320% 100%;box-shadow:0 5px 0 #21418F;animation:winflow 5s linear infinite}
+.winnext:active{transform:translateY(3px);box-shadow:0 2px 0 #21418F}
+.winnext:focus-visible{outline:3px solid #1B2440;outline-offset:3px}
+@keyframes winflow{to{background-position:-320% 0}}
+#finishBtn.winready{color:#fff;background:linear-gradient(100deg,#C5432B,#F09A3B,#2FA37A,#2F55C8,#C5432B);background-size:320% 100%;animation:winflow 5s linear infinite}
+.winbadge{position:fixed;left:50%;top:44%;z-index:82;pointer-events:none;text-align:center;color:#fff;opacity:0;transform:translate(-50%,-50%) scale(.6);width:min(86vw,430px);border-radius:32px;padding:26px 24px 24px;background:radial-gradient(120% 120% at 15% 0,#4A6BE0,transparent 60%),radial-gradient(120% 120% at 100% 100%,#E2533A,transparent 55%),#1B2440;box-shadow:0 30px 80px -20px rgba(10,14,40,.75),inset 0 0 0 2px rgba(255,255,255,.22)}
+.winbadge.go{animation:winbadge 2.1s cubic-bezier(.2,1.4,.4,1)}.winbadge.go.end{animation-duration:3s}
+@keyframes winbadge{0%{opacity:0;transform:translate(-50%,-50%) scale(.55)}16%{opacity:1;transform:translate(-50%,-50%) scale(1)}80%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-58%) scale(.96)}}
+.winbadge svg{width:104px;height:104px;display:block;margin:0 auto 10px}.winbadge b{display:block;font-size:34px;line-height:1.05}.winbadge span{display:block;font-size:17px;margin-top:6px;color:#FFE88A;font-weight:600}
+.winnudge{animation:winnudge .34s ease-in-out}@keyframes winnudge{25%{transform:translateX(-6px)}60%{transform:translateX(5px)}85%{transform:translateX(-2px)}}
+.winsnd{border:0;background:#EEF5FF;color:#2A3A66;border-radius:12px;width:40px;height:40px;display:grid;place-items:center;cursor:pointer;flex:0 0 auto}.winsnd svg{width:22px;height:22px}
+.winsnd:focus-visible{outline:3px solid #2F55C8;outline-offset:2px}
+@media(max-width:640px){.winstrip{font-size:19px}.winbadge b{font-size:28px}.winbadge svg{width:84px;height:84px}}
+@media(prefers-reduced-motion:reduce){.winwash,.winsweep{display:none}.stage.winlit,.winstrip.go,.winstrip.go *,.winnext,#finishBtn.winready,.winnudge{animation:none!important}.winstrip.go:after{display:none}.winbadge.go{animation:winstill 2s linear}@keyframes winstill{0%,90%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0;transform:translate(-50%,-50%)}}}
+@media print{#winfx,.winwash,.winbadge,.winstrip,.winnext,.winsnd{display:none!important}}
+</style>
+<script id="win-js">
+/* The win moment for every EasyPrep STEM lab. It watches the lab's message boxes: a green message is a right answer. A newly opened part, or the completion code button, makes it bigger. Labs with other boxes are at the end, or call WIN.win('right' | 'part' | 'end', element, {text, sub}). The sounds are Reach's, made in the browser. */
+window.WIN=(function(){
+var $=function(i){return document.getElementById(i)},fin=$('finishBtn')||document.querySelector('header [data-act=code]'),stage=document.querySelector('.stage'),still=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches,ac=null,on=true,pick='level',look='light',wins=0;
+try{on=localStorage.getItem('epSound')!=='off'}catch(e){}
+function el(t,c,h){var e=document.createElement(t);e.className=c;if(h)e.innerHTML=h;return e}
+var CHECK='<svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23"/><path d="M15 27l8 8 15-17"/></svg>';
+var cv=el('canvas',''),wash=el('div','winwash'),badge=el('div','winbadge'),sweep=el('div','winsweep'),sb=el('button','winsnd');
+cv.id='winfx';cv.setAttribute('aria-hidden','true');badge.setAttribute('aria-hidden','true');sb.type='button';
+document.body.append(wash,cv,badge);if(stage)stage.append(sweep);if(fin)fin.parentNode.insertBefore(sb,fin);
+function face(){sb.setAttribute('aria-label',on?'Sound is on. Turn it off':'Sound is off. Turn it on');sb.title=on?'Sound on':'Sound off';sb.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9Z" fill="currentColor"/>'+(on?'<path d="M16 9q2.5 3 0 6M18.5 6.500q4.500 5.500 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>':'<path d="M16.500 9.500l5 5m0-5l-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>')+'</svg>'}
+face();sb.onclick=function(){on=!on;try{localStorage.setItem('epSound',on?'on':'off')}catch(e){}face();if(on)play('win',1)};
+function wake(){if(!on)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state!='running')ac.resume()}catch(e){}}
+['pointerdown','touchend','keydown'].forEach(function(n){document.addEventListener(n,wake,{passive:true})});
+function hz(m){return 440*Math.pow(2,(m-69)/12)}
+function rack(c,out,t){var m=c.createGain(),k=c.createDynamicsCompressor(),d=c.createDelay(1),f=c.createGain(),w=c.createGain(),h=c.createBiquadFilter();m.gain.value=.8;k.threshold.value=-14;k.ratio.value=5;d.delayTime.value=.145;f.gain.value=.38;w.gain.value=.5;h.type='highpass';h.frequency.value=700;m.connect(k);k.connect(out);w.connect(h);h.connect(d);d.connect(f);f.connect(d);d.connect(m);return{c:c,dry:m,wet:w,t:t}}
+function env(g,t,a,p,d){g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(p,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+d)}
+function bell(r,m,at,p,d,ix){var c=r.c,t=r.t+at,o=c.createOscillator(),u=c.createOscillator(),ug=c.createGain(),g=c.createGain(),F=hz(m);o.frequency.value=F;u.frequency.value=F*2;ug.gain.setValueAtTime(F*(ix||1.6),t);ug.gain.exponentialRampToValueAtTime(F*.02,t+d*.7);u.connect(ug);ug.connect(o.frequency);env(g,t,.004,p,d);o.connect(g);g.connect(r.dry);g.connect(r.wet);o.start(t);u.start(t);o.stop(t+d+.1);u.stop(t+d+.1)}
+function pad(r,ms,at,p,d,f0,f1){var c=r.c,t=r.t+at,l=c.createBiquadFilter(),g=c.createGain();l.type='lowpass';l.Q.value=5;l.frequency.setValueAtTime(f0,t);l.frequency.exponentialRampToValueAtTime(f1,t+d*.28);l.frequency.exponentialRampToValueAtTime(300,t+d);env(g,t,.012,p,d);l.connect(g);g.connect(r.dry);g.connect(r.wet);ms.forEach(function(m){[-9,0,9].forEach(function(x){var o=c.createOscillator();o.type='sawtooth';o.frequency.value=hz(m);o.detune.value=x;o.connect(l);o.start(t);o.stop(t+d+.1)})})}
+function sub(r,at,a,b,p,d){var c=r.c,t=r.t+at,o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(a,t);o.frequency.exponentialRampToValueAtTime(b,t+d*.6);env(g,t,.005,p,d);o.connect(g);g.connect(r.dry);o.start(t);o.stop(t+d+.1)}
+function air(r,at,d,a,b,p){var c=r.c,t=r.t+at,n=Math.ceil(c.sampleRate*d),bf=c.createBuffer(1,n,c.sampleRate),x=bf.getChannelData(0),s=c.createBufferSource(),l=c.createBiquadFilter(),g=c.createGain();for(var i=0;i<n;i++)x[i]=Math.random()*2-1;s.buffer=bf;l.type='bandpass';l.Q.value=1.4;l.frequency.setValueAtTime(a,t);l.frequency.exponentialRampToValueAtTime(b,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(p,t+d*.85);g.gain.linearRampToValueAtTime(.0001,t+d);s.connect(l);l.connect(g);g.connect(r.dry);g.connect(r.wet);s.start(t)}
+function zip(r,at,a,b,d,p){var c=r.c,t=r.t+at,o=c.createOscillator(),g=c.createGain(),l=c.createBiquadFilter();o.type='sawtooth';l.type='lowpass';l.frequency.setValueAtTime(500,t);l.frequency.exponentialRampToValueAtTime(5200,t+d);o.frequency.setValueAtTime(a,t);o.frequency.exponentialRampToValueAtTime(b,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(p,t+d*.9);g.gain.linearRampToValueAtTime(.0001,t+d);o.connect(l);l.connect(g);g.connect(r.dry);o.start(t);o.stop(t+d+.05)}
+var V={
+level:function(r,k,big){air(r,0,.16,500,6000,.16);sub(r,.1,150,50,.55,.34);pad(r,[48+k,60+k,64+k,67+k,71+k],.1,.075,.95,500,5200);[72,76,79,83,86].forEach(function(m,i){bell(r,m+k,.1+i*.062,.2,.5)});if(big){sub(r,.56,170,50,.6,.5);pad(r,[53,60,65,69,72,76],.56,.085,1.7,600,7000);[77,81,84,88,91,96].forEach(function(m,i){bell(r,m,.56+i*.07,.19,.95)})}else bell(r,91+k,.44,.12,.8)},
+power:function(r,k,big){air(r,0,.3,250,7500,.3);zip(r,0,hz(36+k),hz(60+k),.3,.14);sub(r,.3,190,41,.8,.55);pad(r,[48+k,55+k,62+k,64+k,67+k,74+k],.3,.1,big?1.9:1.15,900,8000);[86,91,98].forEach(function(m,i){bell(r,m+k,.32+i*.09,.1,.6,2.4)});if(big){zip(r,.72,hz(48),hz(72),.2,.1);sub(r,.92,200,41,.8,.6);pad(r,[53,60,65,67,72,76,79],.92,.1,1.9,900,9000);[89,93,96,101].forEach(function(m,i){bell(r,m,.95+i*.08,.1,.8,2.4)})}},
+glass:function(r,k,big){sub(r,0,120,62,.4,.18);bell(r,79+k,0,.26,.28,2.2);bell(r,84+k,.095,.32,.75,2.2);bell(r,96+k,.1,.08,.6,1);pad(r,[60+k,67+k,72+k],.09,.05,.5,900,4200);if(big){[79,84,88,91,96].forEach(function(m,i){bell(r,m,.36+i*.075,.27,i==4?1.3:.35,2.2)});sub(r,.66,140,55,.5,.4);pad(r,[48,60,64,67,72],.66,.075,1.4,900,5200)}},
+miss:function(r){[[57,0],[55,.11]].forEach(function(n){var c=r.c,t=r.t+n[1],o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.value=hz(n[0]);env(g,t,.01,.2,.2);o.connect(g);g.connect(r.dry);o.start(t);o.stop(t+.3)})},
+tick:function(r){bell(r,84,0,.16,.3,1.2)}};
+var LV={level:big0(.95,.8),power:big0(.68,.62),glass:big0(1.5,1.1),miss:big0(2,2),tick:big0(3,3)};function big0(a,b){return[a,b]}
+LV.t_wand=[1.8,1.8];LV.d_wand=[1.5,1.5];LV.g_wand=[2,2];LV.x_wand=[1.4,1.4];
+(function(){
+/* Wand, Polo's pick of Dec 28: press (t_), drops landing (d_), reading recorded (g_), wrong answer (x_). All made here, no samples */
+var TP='wand',sq=0,PN=[0,2,4,7,9,7,4,2],IR=null;
+function room(r){if(r.vb)return r.vb;var c=r.c;if(!IR||IR.sampleRate!=c.sampleRate){var n=Math.ceil(c.sampleRate*.7);IR=c.createBuffer(2,n,c.sampleRate);for(var q=0;q<2;q++){var x=IR.getChannelData(q),p=0;for(var i=0;i<n;i++){var w=(Math.random()*2-1)*Math.pow(1-i/n,3.2);x[i]=w-p*.75;p=w}}}var v=c.createConvolver(),g=c.createGain();v.buffer=IR;g.gain.value=.34;v.connect(g);g.connect(r.dry);return r.vb=v}
+function out(r,g,pan,wet){var e=g;if(pan&&r.c.createStereoPanner){e=r.c.createStereoPanner();e.pan.value=pan;g.connect(e)}e.connect(r.dry);if(wet)e.connect(room(r))}
+/* fm bell */
+function fm(r,m,at,p,d,ra,ix,pan){var c=r.c,t=r.t+at,F=hz(m),o=c.createOscillator(),u=c.createOscillator(),h=c.createGain(),g=c.createGain();o.frequency.value=F;u.frequency.value=F*ra;h.gain.setValueAtTime(F*ix,t);h.gain.exponentialRampToValueAtTime(F*.01,t+d*.6);u.connect(h);h.connect(o.frequency);env(g,t,.002,p,d);o.connect(g);out(r,g,pan,1);o.start(t);u.start(t);o.stop(t+d+.05);u.stop(t+d+.05)}
+/* glitter: tiny high pings scattered left and right, all in the scale */
+function gli(r,at,n,len,p,top){for(var i=0;i<n;i++){var m=(top||100)+[0,2,4,7,9,12,14,16][Math.floor(Math.random()*8)],a=at+len*i/n+Math.random()*len/n;fm(r,m,a,p*(1-.65*i/n)*(.6+Math.random()*.4),.09+Math.random()*.12,1,.15,Math.random()*1.6-.8)}}
+function run(r,ms,at,gap,f){ms.forEach(function(m,i){f(m,at+i*gap,i)})}
+var S={
+wand:{t:function(r,m){run(r,[100,96,93,91,88,91,96,103],0,.022,function(n,a,i){fm(r,n+m-5,a,.1+i*.012,.2,1,.35,i*.22-.77)});gli(r,.14,10,.34,.07)},
+d:function(r,m,a,v){run(r,[91,96,100],a,.025,function(n,b){fm(r,n+m,b,.15*v,.2,1,.4)});gli(r,a+.05,4,.18,.055*v)},
+g:function(r){run(r,[79,81,84,86,88,91,93,96,98,100,103],.03,.028,function(n,a,i){fm(r,n,a,.13,i>9?.6:.24,1,.4,i*.15-.75)});gli(r,.3,18,.6,.075)}}};
+/* wrong answer: goes down, soft and short, no glitter */
+function lo(r,a,b,at,p,d){var c=r.c,t=r.t+at,o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.setValueAtTime(a,t);o.frequency.exponentialRampToValueAtTime(b,t+d*.8);env(g,t,.006,p,d);o.connect(g);out(r,g,0,1);o.start(t);o.stop(t+d+.05)}
+S.wand.x=function(r){run(r,[86,83,79,76,71],0,.05,function(n,a,i){fm(r,n,a,.17,.24+i*.05,1,.3,.6-i*.3)});lo(r,hz(59),hz(50),.2,.17,.34)};
+var TG={wand:[1.8,1.5,2,1.4]};
+Object.keys(S).forEach(function(n){V['t_'+n]=function(r){S[n].t(r,PN[sq++%8])};V['g_'+n]=function(r){S[n].g(r)};V['x_'+n]=function(r){S[n].x(r)};V['d_'+n]=function(r,k,big){var w=big||1;for(var i=0;i<w;i++)S[n].d(r,PN[i%5]+(i>4?5:0)-(w<2?0:3),.32+i*.07,w>1?.62:1)}});
+})();
+
+function voice(c,out,t,n,k,big){var o=c.createGain();o.gain.value=LV[n][big?1:0];o.connect(out);V[n](rack(c,o,t),[0,2,4][(k-1)%3]||0,big)}
+var lastRes=0;
+function play(n,k,big){if(n=='miss')n='x_wand';var press=/^t_/.test(n);if(!press)lastRes=Date.now();try{document.dispatchEvent(new CustomEvent('ep-sound',{detail:{k:press?0:big?2:1,n:n}}))}catch(e){}if(!on)return;wake();if(!ac)return;var g=function(){try{voice(ac,ac.destination,ac.currentTime+.02,n=='win'?pick:n,k||1,big)}catch(e){}};if(ac.state=='running')g();else ac.resume().then(g,function(){})}
+
+/* one quiet click for a wire, and a warm rise when a bulb lights */
+V.tap=function(r){bell(r,79,0,.12,.1,.8)};V.glow=function(r){pad(r,[55,62,67],0,.07,.75,400,3600);bell(r,83,.08,.13,.6,1.1)};LV.tap=[2.4,2.4];LV.glow=[1.5,1.5];
+/* ---- light ---- */
+var ps=[],rg=[],raf=0,C=['#FFCB3D','#5EF0BE','#C9D2FF','#E4572E','#FFFFFF','#5B8CFF'];
+function spray(x,y,n,s,up){for(var i=0;i<n;i++){var a=up?-Math.PI/2+(Math.random()-.5)*2.6:Math.random()*6.28,v=(240+Math.random()*620)*s;ps.push({x:x,y:y,u:Math.cos(a)*v,v:Math.sin(a)*v,r:Math.random()*6,w:(Math.random()-.5)*14,s:5+Math.random()*7,c:C[i%C.length],k:look=='light'?1:i%4,l:1+Math.random()*.9})}}
+function ring(x,y,R,d,c){rg.push({x:x,y:y,R:R,t:-d,c:c})}
+function run(){if(raf)return;var z=Math.min(1.5,window.devicePixelRatio||1),g=cv.getContext('2d'),last=0;cv.width=innerWidth*z;cv.height=innerHeight*z;
+function f(t){var d=last?Math.min(.034,(t-last)/1000):.016;last=t;g.setTransform(z,0,0,z,0,0);g.clearRect(0,0,innerWidth,innerHeight);
+rg=rg.filter(function(q){q.t+=d;var u=q.t/.8;if(u>0&&u<1){g.globalAlpha=(1-u)*.85;g.lineWidth=9*(1-u)+1;g.strokeStyle=q.c;g.beginPath();g.arc(q.x,q.y,14+q.R*(1-Math.pow(1-u,3)),0,6.3);g.stroke()}return u<1});
+ps=ps.filter(function(p){p.l-=d;p.v+=(p.k==1&&look=='light'?120:880)*d;p.u*=1-1.6*d;p.v*=1-.9*d;p.x+=p.u*d;p.y+=p.v*d;p.r+=p.w*d;if(p.l<=0||p.y>innerHeight+30)return false;g.globalAlpha=Math.min(1,p.l*2);g.fillStyle=p.c;g.save();g.translate(p.x,p.y);g.rotate(p.r);if(p.k==0){g.beginPath();g.arc(0,0,p.s*.5,0,6.3);g.fill()}else if(p.k==1){var s=p.s*1.15;g.beginPath();g.moveTo(0,-s);g.quadraticCurveTo(0,0,s,0);g.quadraticCurveTo(0,0,0,s);g.quadraticCurveTo(0,0,-s,0);g.quadraticCurveTo(0,0,0,-s);g.fill()}else{var c=Math.abs(Math.cos(p.r*1.7));g.fillRect(-p.s*.5,-p.s*.3*c-.6,p.s,p.s*.6*c+1.2)}g.restore();return true});
+if(ps.length||rg.length)raf=requestAnimationFrame(f);else{g.clearRect(0,0,innerWidth,innerHeight);raf=0}}raf=requestAnimationFrame(f)}
+function re(e,c){if(!e)return;e.classList.remove(c);void e.offsetWidth;e.classList.add(c)}
+function mid(e){var r=e.getBoundingClientRect();return[r.left+r.width/2,r.top+Math.min(r.height/2,40),r]}
+/* ---- which parts are open, read just before each press ---- */
+function tabs(){return[].filter.call(document.querySelectorAll('button[id^="tab"]'),function(b){return/^tab\d$/.test(b.id)})}
+function state(){return{n:tabs().filter(function(b){return!b.disabled}).length,f:!!fin&&!fin.disabled}}
+var st=state();document.addEventListener('click',function(){var t=tabs()[0];if(!t||!t.disabled)st=state()},true);var W=['Correct!','You got it!','That is right!'];
+function show(kind,part,box,o){o=o||{};var n=tabs().length,total=n||1,T=o.text||(kind=='end'?(n?'All parts complete!':'Lab complete!'):kind=='part'?'Part '+part+' complete!':W[wins%3]),done=kind=='end'?total:part;wins++;
+var s=el('div','winstrip go'+(kind=='right'?'':' '+kind),CHECK+'<span>'+T+'</span>'+(n?'<span class="winpips" aria-hidden="true">'+Array.from({length:total},function(_,i){return'<i class="'+(i<done?'on':'')+'"></i>'}).join('')+'</span>':''));
+if(box){o.before?box.before(s):box.prepend(s);if(kind!='right'&&!o.quiet){var b=el('button','winnext');b.type='button';b.textContent=kind=='end'?(fin&&/result|report/i.test(fin.textContent)?'See my results':'Get my completion code'):'Go to Part '+(part+1);b.onclick=function(){if(kind=='end')fin.click();else{$('tab'+(part+1)).click();var c=$('taskCard')||document.querySelector('main');c&&c.scrollIntoView({block:'start',behavior:still?'auto':'smooth'})}};o.before?s.after(b):box.append(b)}
+var r=s.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight-10)s.scrollIntoView({block:'nearest',behavior:'auto'})}
+if(kind!='right'){badge.className='winbadge';badge.innerHTML='<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="11"/><circle cx="60" cy="60" r="50" fill="none" stroke="#FFCB3D" stroke-width="11" stroke-linecap="round" stroke-dasharray="'+(314*done/total).toFixed(0)+' 400" transform="rotate(-90 60 60)"/><path d="M40 62l14 14 27-31" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg><b>'+T+'</b><span>'+(o.sub||(kind=='end'?'Your results are ready.':(total-done)+(total-done==1?' part to go':' parts to go')))+'</span>';re(badge,'go');if(kind=='end')badge.classList.add('end')}
+if(kind=='end'&&fin)fin.classList.add('winready');
+if(stage){re(stage,'winlit');re(sweep,'go')}
+var P=box&&box.offsetParent?mid(s):[innerWidth/2,innerHeight*.45],big=kind!='right';
+if(!still){if(big){wash.className='winwash';re(wash,'go');if(kind=='end')wash.classList.add('big')}
+var R=Math.min(innerWidth,700)*.55,n=look=='light'?.45:1;ring(P[0],P[1],R*.7,0,'#5EF0BE');ring(P[0],P[1],R,.12,'#FFCB3D');spray(P[0],P[1],70*n|0,.9,1);
+if(big){var x=innerWidth/2,y=innerHeight*.44;ring(x,y,R*1.3,.05,'#FFFFFF');ring(x,y,R*1.6,.2,'#FFCB3D');spray(x,y,90*n|0,1.05);if(kind=='end'){[.15,.85,.5].forEach(function(q,i){setTimeout(function(){spray(innerWidth*q,innerHeight*.35,60*n|0,1);ring(innerWidth*q,innerHeight*.35,R*.8,0,C[i]);run()},420+i*330)})}}run()}
+play('win',big?part:wins,big);try{if(navigator.vibrate)navigator.vibrate(big?[30,50,30,50,60]:[25,40,35])}catch(e){}}
+/* ---- one watcher for each message box ---- */
+function quietly(m){return/^(Type|Choose|Answer|Run all|Finish the|Those two|Fill in|Pick one|Go in order|Recorded)/.test(m.textContent.trim())}
+function watch(fb){var seen='',keep=null,busy=0;function go(){var m=fb.querySelector('.ok,.warn,.bad'),t=m?m.className+m.textContent:'',now=state();if(!m){seen='';var t1=tabs()[0];if(!t1||!t1.disabled)st=now;return}
+if(t===seen){/* the page drew the same message again: put the bar back, without the show */if(m.classList.contains('ok')&&keep&&!fb.querySelector('.winstrip'))keep.forEach(function(k){k[0].classList.remove('go');k[1]?fb.append(k[0]):fb.prepend(k[0])});return}
+seen=t;if(m.classList.contains('ok')){var kind=now.f&&!st.f?'end':now.n>st.n?'part':'right',part=kind=='part'?now.n-1:now.n;st=now;show(kind,kind=='right'?Math.max(0,now.f?now.n:now.n-1):part,fb);keep=[[fb.querySelector('.winstrip'),0]];var b=fb.querySelector('.winnext');if(b)keep.push([b,1])}
+else if(now.f&&!st.f&&m.classList.contains('warn')){st=now;show('end',now.n,fb)}else{st=now;if(!quietly(m)){play('miss');if(!still)re(m,'winnudge')}}}
+new MutationObserver(function(){if(busy)return;busy=1;go();busy=0}).observe(fb,{childList:true})}
+['fb','readMsg','auditMsg','calMsg','predMsg','lowMsg','resMsg','cmpMsg'].forEach(function(i){if($(i))watch($(i))});
+/* ---- labs with other boxes ---- */
+var res=$('result'),bv=$('btnVerify'),prog=$('progTxt');function all(){var m=/(\d+)\s*\/\s*(\d+)/.exec(prog?prog.textContent:'');return!!m&&m[1]===m[2]}
+/* orders on a balance */if(res&&bv)bv.addEventListener('click',function(){if(res.classList.contains('pass'))show(all()?'end':'right',1,res,all()?{text:'Every order delivered!',before:1}:{text:'Order filled!',before:1});else if(res.classList.contains('fail')){play('miss');if(!still)re(res,'winnudge')}});
+/* seven readings, nothing to get wrong */var br=$('btnRecord'),cb=$('codeBanner'),full=0;if(br&&cb){br.addEventListener('click',function(){var a=all();if(a&&!full)show('end',1,cb,{text:'All readings recorded!',before:1});else play('glow');full=a});document.addEventListener('click',function(e){if(e.target!==br)full=all()},true)}
+/* potato battery: the whole panel is drawn again each time */var pn=$('panel');if(pn&&$('pv')){var old={},lk=0;new MutationObserver(function(){if(lk)return;var now={},hit=null,no=null;pn.querySelectorAll('.fb').forEach(function(f){var t=f.textContent;if(!t)return;now[t]=1;if(!old[t]){if(f.classList.contains('ok'))hit=f;else no=f}});old=now;if(hit){lk=1;var t=hit.textContent;/^All five/.test(t)?show('end',1,hit,{before:1,quiet:1,sub:'Your completion code is ready.'}):/^Recorded!/.test(t)?show('part',1,hit,{before:1,quiet:1,sub:'Part 3 is open.'}):show('right',1,hit,{before:1});lk=0}else if(no){play('miss');if(!still)re(no,'winnudge')}}).observe(pn,{childList:true})}
+
+/* v4: a press on the next button of a message is taken here, at the window, before the page's own scripts hear it, and the same for its copy beside the pressed button on a phone. The page's phone script (near-js) took this button for a button of the lab and set the copy inside the message, which then copied itself without end (QC, Dec 28). Now no page has to change its near-js by hand *//* v5: every button makes the press sound. When the press brings a result at once (a right or wrong answer, a recorded reading), only the result is heard */window.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button,[role=button],summary');if(!b||b.disabled||e.isTrusted===false||b.classList.contains('winsnd'))return;var t0=Date.now();setTimeout(function(){if(lastRes<t0)play('t_wand',1)},70)},true);
+window.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.winnext');if(!b)return;var r=b.closest('.fbnear')?[].filter.call(document.querySelectorAll('.winnext'),function(x){return!x.closest('.fbnear')})[0]:b;e.stopPropagation();if(r&&typeof r.onclick=='function')r.onclick.call(r,e)},true);
+return{play:function(n){play(n,1)},tap:function(){play('tap')},glow:function(){play('glow')},miss:function(){play('miss')},rec:function(){play('g_wand',1)},drop:function(n){play('d_wand',1,n||0)},win:show,set:function(a,b){if(a)pick=a;if(b)look=b}}})();
 </script>
 </body>
 </html>

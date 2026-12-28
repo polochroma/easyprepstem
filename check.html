@@ -196,6 +196,12 @@ const LABS=[
     const k=+m[1], j=+m[2], a=+m[3], b=+m[4]; if(k!==h31(name)%10||j!==h37(name)%16) return null;
     if(L(k*7+j*3+a*11+b*5+h31(name)+487)!==m[5] || L2(name,k*1009+j*31+a*7+b+15916)!==m[6]) return null;
     return "All 12 answers right with "+(a-1)+(a-1===1?" hint":" hints")+" and "+(b-1)+(b>=9?"+":"")+(b-1===1?" check":" checks")+" that had a wrong answer."; }},
+ {lab:"Ionic and Covalent Bonds Lab", re:/^BOND-(\d{2})(\d{2})([1-9])([1-9])-([A-Z])([A-Z])([A-Z])$/, f(m,name){
+   const k=+m[1], j=+m[2], a=+m[3], b=+m[4]; if(k!==h31(name)%10||j!==h37(name)%16) return null;
+   if(L(k*7+j*3+a*11+b*5+h31(name)+277)!==m[5] || L2(name,k*1009+j*31+a*7+b+2957)!==m[6] || L(h31(name)*7+k*3+j*5+a*9+b+35)!==m[7]) return null;
+   const A=[["Na and Cl",236,412],["Na and Br",250,363],["Li and Cl",202,469],["Li and Br",217,419]][k%4], B=[["H and Cl",127,431],["Cl and Cl",199,243],["H and Br",141,366],["H and H",74,436]][j%4], q=Math.floor(j/4);
+   const I=[["potassium chloride",771],["potassium iodide",681],["sodium bromide",747],["sodium fluoride",996]][(k*3+j)%4], M=[["xylitol",93],["erythritol",121],["urea",133],["mannitol",167]][(k+q)%4], J=(k+j+q)%2===0?[I,M]:[M,I];
+   return "Finished Part 1 in "+a+(a>=9?"+":"")+(a===1?" check":" checks")+". "+A[0]+": "+A[1]+" pm, "+A[2]+" kJ/mol, ionic. "+B[0]+": "+B[1]+" pm, "+B[2]+" kJ/mol, covalent. Wax melts at "+(52+j%8)+" °C. Jar A: "+J[0][0]+", "+J[0][1]+" °C. Jar B: "+J[1][0]+", "+J[1][1]+" °C. Extra tries in Parts 2 and 3: "+(b-1)+(b>=9?"+":"")+"."; }},
  {lab:"Kinetic and Potential Energy Pixel Art", re:/^PXKE-(\d{2})(\d{2})([1-9])([1-9])-([A-Z])([A-Z])$/, f(m,name){
     const k=+m[1], j=+m[2], a=+m[3], b=+m[4]; if(k!==h31(name)%10||j!==h37(name)%16) return null;
     if(L(k*7+j*3+a*11+b*5+h31(name)+488)!==m[5] || L2(name,k*1009+j*31+a*7+b+15979)!==m[6]) return null;

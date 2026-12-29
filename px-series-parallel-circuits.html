@@ -108,7 +108,7 @@ const ART={"w":32,"h":32,"palette":["#1E4E7A","#24306A","#2A2933","#2C6A9A","#3B
    WORKED BANK (for QC):
    A series: Rt = R1 + R2; I = V ÷ Rt; V1 = I × R1.
    B parallel at 12.0 V: I1 = 12.0 ÷ R1; It = 12.0 ÷ R1 + 12.0 ÷ R2; Req = 1 ÷ (1/R1 + 1/R2).
-   C four equal motors in parallel: I1 = V ÷ R; It = 4 × I1; Req = R ÷ 4.
+   C four equal heaters in parallel: I1 = V ÷ R; It = 4 × I1; Req = R ÷ 4.
    D two speakers in parallel, then in series with the volume resistor, 5.00 V: Rp = 1 ÷ (1/Rs1 + 1/Rs2); Rt = Rp + Rv; I = 5.00 ÷ Rt.  */
 const PACK={
   id:"sp", prefix:"PXSP", c1:386, c2:8424, ls:"easyprep-pixel-sp-v1",
@@ -139,14 +139,14 @@ const PACK={
        {html:`The left headlight is <b>${f3(b1)}&nbsp;Ω</b>. What current flows through it?`,unit:"A",ans:12.0/b1,tol:T},
        {html:`The right headlight is <b>${f3(b2)}&nbsp;Ω</b>. What total current do both headlights draw?`,unit:"A",ans:12.0/b1+12.0/b2,tol:T},
        {html:`What is the equivalent resistance of the <b>${f3(b1)}&nbsp;Ω and ${f3(b2)}&nbsp;Ω</b> headlights together?`,unit:"Ω",ans:par(b1,b2),tol:T}]},
-     {t:"Racing drone", story:"A racing drone's battery runs its four motors side by side, so each motor gets the full battery voltage.",
+     {t:"Tire warmers", story:"A crew warms the four tires of a radio controlled race car. One battery runs four equal heaters side by side, so each heater gets the full battery voltage.",
       eq:"I = V ÷ R<br>four equal branches",
-      eqsub:"parallel: each motor has the full battery voltage",
-      hint:"Each motor is its own branch with the full voltage. One motor's current is V ÷ R. Four equal branches draw four times that current, and four equal resistors in parallel have one fourth the resistance of one.",
+      eqsub:"parallel: each heater has the full battery voltage",
+      hint:"Each heater is its own branch with the full voltage. One heater's current is V ÷ R. Four equal branches draw four times that current, and four equal resistors in parallel have one fourth the resistance of one.",
       qs:[
-       {html:`The battery is <b>${f3(vC)}&nbsp;V and each motor is ${f3(rC)}&nbsp;Ω</b>. What current flows through one motor?`,unit:"A",ans:vC/rC,tol:T},
-       {html:`With <b>${f3(vC)}&nbsp;V across each ${f3(rC)}&nbsp;Ω motor</b>, what total current do all four motors draw from the battery?`,unit:"A",ans:4*vC/rC,tol:T},
-       {html:`What is the equivalent resistance of the four <b>${f3(rC)}&nbsp;Ω</b> motors together?`,unit:"Ω",ans:rC/4,tol:T}]},
+       {html:`The battery is <b>${f3(vC)}&nbsp;V and each heater is ${f3(rC)}&nbsp;Ω</b>. What current flows through one heater?`,unit:"A",ans:vC/rC,tol:T},
+       {html:`With <b>${f3(vC)}&nbsp;V across each ${f3(rC)}&nbsp;Ω heater</b>, what total current do all four heaters draw from the battery?`,unit:"A",ans:4*vC/rC,tol:T},
+       {html:`What is the equivalent resistance of the four <b>${f3(rC)}&nbsp;Ω</b> heaters together?`,unit:"Ω",ans:rC/4,tol:T}]},
      {t:"Gaming headset", story:"A gaming headset runs from a 5.00 V USB port. Its volume control is one resistor in the main wire, and the two ear speakers are wired side by side after it.",
       eq:"1/R<sub>p</sub> = 1/R<sub>1</sub> + 1/R<sub>2</sub><br>R<sub>total</sub> = R<sub>p</sub> + R<sub>volume</sub><br>V = IR",
       eqsub:"the speakers are in parallel, and that pair is in series with the volume resistor",

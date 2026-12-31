@@ -1,0 +1,10 @@
+@font-face{font-family:"EP Title";font-weight:400 900;font-style:normal;font-display:swap;src:url(/fonts/title.woff2) format("woff2")}
+@font-face{font-family:"EP Text";font-weight:400 500;font-style:normal;font-display:swap;src:url(/fonts/text-500.woff2) format("woff2")}
+@font-face{font-family:"EP Text";font-weight:600;font-style:normal;font-display:swap;src:url(/fonts/text-600.woff2) format("woff2")}
+@font-face{font-family:"EP Text";font-weight:700;font-style:normal;font-display:swap;src:url(/fonts/text-700.woff2) format("woff2")}
+@font-face{font-family:"EP Text";font-weight:800 900;font-style:normal;font-display:swap;src:url(/fonts/text-800.woff2) format("woff2")}
+@font-face{font-family:"EP Accent";font-weight:400 900;font-style:italic;font-display:swap;src:url(/fonts/accent.woff2) format("woff2")}
+@font-face{font-family:"EP Numbers";font-weight:400 900;font-style:normal;font-display:swap;size-adjust:97%;src:url(/fonts/numbers.woff2) format("woff2")}
+@font-face{font-family:"EP Symbols";font-weight:400 900;font-style:normal;font-display:swap;src:url(/fonts/symbols.woff2) format("woff2")}
+:root{--ep-title:"EP Title","EP Symbols","EP Text",sans-serif;--ep-text:"EP Text","EP Symbols",system-ui,sans-serif;--ep-accent:"EP Accent",Georgia,serif;--ep-numbers:"EP Numbers","EP Symbols",monospace}
+h1,h2,h3{font-family:var(--ep-title)}h1{letter-spacing:-.02em}h1 em,h2 em,h3 em{font-family:var(--ep-accent)}

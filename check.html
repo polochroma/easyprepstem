@@ -5,20 +5,18 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EasyPrep STEM Completion Code Checker and Class Report</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 :root{--navy:#1B2440;--ivory:#F5EEDF;--red:#C7412A;--green:#1E7A53;--line:#D9D0BC}
 *{box-sizing:border-box}
-body{margin:0;font-family:'Jost',Arial,sans-serif;background:var(--ivory);color:var(--navy);font-size:17px;line-height:1.45}
+body{margin:0;font-family:EP Text,EP Symbols,Arial,sans-serif;background:var(--ivory);color:var(--navy);font-size:17px;line-height:1.45}
 main{max-width:900px;margin:0 auto;padding:40px 22px 70px}
 h1{font-size:34px;margin:0 0 6px;letter-spacing:-.4px}
 h1 i{font-weight:400}
 p{margin:0 0 14px}
 .card{background:#fff;border:2px solid var(--navy);border-radius:16px;padding:22px;margin:18px 0}
 label{display:block;font-weight:700;margin-bottom:6px}
-textarea{width:100%;min-height:150px;font:16px/1.4 ui-monospace,Consolas,monospace;padding:12px;border:2px solid var(--navy);border-radius:10px;background:#FFFDF8;color:var(--navy);resize:vertical}
-button{font:700 17px 'Jost',Arial,sans-serif;background:var(--navy);color:var(--ivory);border:0;border-radius:10px;padding:12px 22px;cursor:pointer;margin-top:12px}
+textarea{width:100%;min-height:150px;font:16px/1.4 EP Numbers,monospace;padding:12px;border:2px solid var(--navy);border-radius:10px;background:#FFFDF8;color:var(--navy);resize:vertical}
+button{font:700 17px EP Text,EP Symbols,Arial,sans-serif;background:var(--navy);color:var(--ivory);border:0;border-radius:10px;padding:12px 22px;cursor:pointer;margin-top:12px}
 button.ghost{background:#fff;color:var(--navy);border:2px solid var(--navy);margin-left:8px}
 button:focus-visible,textarea:focus-visible{outline:3px solid #3D74C9;outline-offset:2px}
 table{width:100%;border-collapse:collapse;margin-top:6px}
@@ -26,13 +24,13 @@ th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);verti
 th{font-size:13px;letter-spacing:1px;text-transform:uppercase}
 .ok{color:var(--green);font-weight:700}
 .no{color:var(--red);font-weight:700}
-.mono{font-family:ui-monospace,Consolas,monospace;font-size:15px;white-space:nowrap}
+.mono{font-family:EP Numbers,monospace;font-size:15px;white-space:nowrap}
 .small{font-size:15px;color:#3b4460}
 .wrap{overflow-x:auto}
 details{margin-top:6px}
 summary{cursor:pointer;font-weight:700}
 main{max-width:1060px}
-.two{display:grid;grid-template-columns:1.35fr 1fr;gap:18px}@media(max-width:760px){.two{grid-template-columns:1fr}main{padding:24px 14px 50px}h1{font-size:27px}.card{padding:16px}button.ghost{margin-left:0;margin-right:6px}}
+.two{display:grid;grid-template-columns:1.35fr 1fr;gap:18px}@media(max-width:760px){.two{grid-template-columns:1fr}main{padding:24px 14px 50px}h1{font-size:21px}.card{padding:16px}button.ghost{margin-left:0;margin-right:6px}}
 .two textarea{min-height:190px}
 label span{font-weight:400}
 .sum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}.sum div{border-radius:12px;padding:10px 14px;font-weight:700;line-height:1.2}.sum b{display:block;font-size:32px;line-height:1.05}
@@ -41,7 +39,7 @@ label span{font-weight:400}
 .bar{height:12px;border-radius:12px;background:#EEE9DC;overflow:hidden;margin:7px 0}.bar i{display:block;height:100%;background:var(--green)}
 td.st{font-weight:700;white-space:nowrap}.done{color:var(--green)}.look{color:var(--red)}.none{color:#5B607A}
 tr.r-look td{background:#FDF4F1}tr.r-none td{background:#FAF7EE}
-.grade{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}.grade input{width:74px;font:700 16px 'Jost',Arial,sans-serif;padding:9px;border:2px solid var(--navy);border-radius:9px;color:var(--navy)}.grade button{margin:0}
+.grade{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}.grade input{width:74px;font:700 16px EP Text,EP Symbols,Arial,sans-serif;padding:9px;border:2px solid var(--navy);border-radius:9px;color:var(--navy)}.grade button{margin:0}
 #tbl td:nth-child(4){min-width:210px}
 .said{font-size:15px;color:#3b4460}
 @media print{.noprint{display:none!important}body{background:#fff;font-size:13px}.card{border:0;padding:0}main{max-width:none;padding:0}}
@@ -49,6 +47,8 @@ tr.r-look td{background:#FDF4F1}tr.r-none td{background:#FAF7EE}
 @media(max-width:700px){#out tr:first-child{display:none}#out,#out tbody,#out tr,#out td{display:block;width:100%}#out tr{border:2px solid var(--line);border-radius:12px;padding:8px 10px;margin-bottom:8px;position:relative}#out td{border:0;padding:2px 0;min-width:0!important}#out td:empty{display:none}#out td.st{position:absolute;right:10px;top:8px;width:auto}.rep{display:inline}.sum div{padding:9px 10px;font-size:14.5px}.sum b{font-size:26px}}
 .said a{color:#2A5DB8;font-weight:700}
 </style>
+<link rel="preload" href="/fonts/title.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/set2.css">
 </head>
 <body>
 <main>
